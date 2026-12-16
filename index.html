@@ -728,6 +728,9 @@ function renderMetric(title, current, limit, note) {
 function syncUI() {
   const rule = RULES[state.type];
 
+  // 유형·가구원수 등이 바뀌면 옛 요약은 닫는다
+  document.getElementById("summaryBox").style.display = "none";
+
   // 최소 가구원수 보정 (SH 신혼은 2인부터)
   if (state.size < rule.minSize) state.size = rule.minSize;
   if (state.size > 5) state.size = 5;

@@ -16,6 +16,9 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-PESCXLC4MK');
+  function trackTabNav(to, from) {
+    if (typeof gtag === 'function') gtag('event', 'navigate_tab', { tab: to, from: from });
+  }
 </script>
 
 <!-- 검색엔진 구조화 데이터 -->
@@ -119,7 +122,7 @@
     border-bottom: 1px solid var(--border);
     padding: 18px 18px 14px;
     position: sticky;
-    top: 0;
+    top: var(--site-nav-h);
     z-index: 20;
   }
   .header-inner {
@@ -158,7 +161,7 @@
       align-items: start;
       padding: 22px 20px;
     }
-    .sticky-col { position: sticky; top: 96px; }
+    .sticky-col { position: sticky; top: calc(96px + var(--site-nav-h)); }
   }
   .card {
     background: var(--surface);
@@ -477,9 +480,69 @@
     color: var(--text-sub);
     line-height: 1.6;
   }
+
+  /* ---------- 공통 상단 네비게이션 (계산기 · 지도) ---------- */
+  :root { --site-nav-h: 46px; }
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    height: calc(var(--site-nav-h) + env(safe-area-inset-top));
+    padding-top: env(safe-area-inset-top);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .site-nav-inner {
+    max-width: 1040px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 12px;
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .site-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    text-decoration: none;
+    color: #6b7280;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+  .site-nav-link:hover { color: #1d4ed8; background: #f8fafc; }
+  .site-nav-link:focus-visible { outline: 2px solid #1d4ed8; outline-offset: -3px; }
+  .site-nav-link[aria-current="page"] { color: #1d4ed8; font-weight: 800; background: #eff6ff; }
+  .site-nav-link[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: #1d4ed8;
+  }
+  @media (max-width: 520px) {
+    .site-nav-inner { padding: 0 8px; gap: 2px; }
+    .site-nav-link { padding: 0 10px; font-size: 12.5px; }
+  }
 </style>
 </head>
 <body>
+<nav class="site-nav" aria-label="사이트 바로가기">
+  <div class="site-nav-inner">
+    <a href="./" class="site-nav-link" aria-current="page">소득·자산 자가진단</a>
+    <a href="map/" class="site-nav-link" onclick="trackTabNav('map','calc')">주택 위치 지도</a>
+  </div>
+</nav>
 <header>
   <div class="header-inner">
     <div>

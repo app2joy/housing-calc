@@ -16,6 +16,9 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-PESCXLC4MK');
+  function trackTabNav(to, from) {
+    if (typeof gtag === 'function') gtag('event', 'navigate_tab', { tab: to, from: from });
+  }
 </script>
 
 <!-- 검색엔진 구조화 데이터 -->
@@ -73,6 +76,7 @@
     --surface:#ffffff; --text:#111827; --sub:#6b7280; --border:#e5e7eb;
     --i:#2563eb; --i-soft:#dbeafe; --ii:#ea580c; --ii-soft:#ffedd5;
     --topbar-h:130px;
+    --site-nav-h:46px;
     --shadow:0 4px 18px rgba(17,24,39,.14);
   }
   *{box-sizing:border-box}
@@ -82,8 +86,17 @@
   #map{position:fixed;inset:0;z-index:1;background:#e5e7eb}
   .leaflet-container{font-family:inherit}
 
+  /* ---------- 공통 상단 네비게이션 (계산기 · 지도) ---------- */
+  .site-nav{position:fixed;top:0;left:0;right:0;z-index:1110;height:calc(var(--site-nav-h) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #e5e7eb}
+  .site-nav-inner{max-width:1040px;height:100%;margin:0 auto;padding:0 12px;display:flex;align-items:stretch;gap:4px}
+  .site-nav-link{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;text-decoration:none;color:#6b7280;font-size:13px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;transition:color .15s ease,background .15s ease}
+  .site-nav-link:hover{color:#1d4ed8;background:#f8fafc}
+  .site-nav-link:focus-visible{outline:2px solid #1d4ed8;outline-offset:-3px}
+  .site-nav-link[aria-current="page"]{color:#1d4ed8;font-weight:800;background:#eff6ff}
+  .site-nav-link[aria-current="page"]::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;border-radius:2px 2px 0 0;background:#1d4ed8}
+
   /* ---------- 상단 바 ---------- */
-  .topbar{position:fixed;inset:0 0 auto 0;z-index:1100;padding:10px 12px 0;pointer-events:none}
+  .topbar{position:fixed;inset:var(--site-nav-h) 0 auto 0;z-index:1100;padding:10px 12px 0;pointer-events:none}
   .topbar-inner{pointer-events:auto;max-width:1440px;margin:0 auto;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(17,24,39,.08);border-radius:16px;box-shadow:var(--shadow);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
   .top-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:9px;min-width:0}
@@ -159,7 +172,7 @@
   #map[data-zoom="mid"] .poi-label{font-size:10px;padding:1.5px 4px 1.5px 3.5px;gap:3.5px}
 
   /* ---------- 상세 패널 ---------- */
-  .panel{position:fixed;z-index:1200;top:calc(var(--topbar-h) + 10px);right:12px;bottom:14px;width:min(390px,calc(100vw - 24px));background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(15,23,42,.25);border:1px solid rgba(17,24,39,.08);display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));transition:transform .22s ease,opacity .2s ease;opacity:0;pointer-events:none;overflow:hidden}
+  .panel{position:fixed;z-index:1200;top:calc(var(--site-nav-h) + var(--topbar-h) + 10px);right:12px;bottom:14px;width:min(390px,calc(100vw - 24px));background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(15,23,42,.25);border:1px solid rgba(17,24,39,.08);display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));transition:transform .22s ease,opacity .2s ease;opacity:0;pointer-events:none;overflow:hidden}
   .panel.open{transform:none;opacity:1;pointer-events:auto}
   .panel-head{padding:14px 16px 12px;border-bottom:1px solid var(--border);position:relative;background:linear-gradient(180deg,#fff,#f8fafc);flex:none}
   .panel-close{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:14px;color:#6b7280;line-height:1;display:grid;place-items:center}
@@ -212,7 +225,10 @@
     .filter-select{height:26px;font-size:11px;flex:1 1 0;max-width:46%;min-width:0;padding:0 22px 0 8px;background-position:right 6px center}
     .search-wrap{flex:1 1 0;min-width:0;max-width:none;margin-left:0}
     .search-input{height:26px;font-size:11.5px;padding:0 24px 0 26px;background-position:8px center;background-size:13px}
-    .legend{left:8px;bottom:18px;padding:6px 8px;font-size:10.5px}
+    .site-nav-inner{padding:0 8px;gap:2px}
+    .site-nav-link{padding:0 10px;font-size:12.5px}
+    .legend{left:8px;bottom:calc(31px + env(safe-area-inset-bottom));padding:6px 8px;font-size:10.5px}
+    .leaflet-control-attribution{max-width:calc(100vw - 130px);font-size:10px;line-height:1.35}
     .legend-note{display:none}
     body.panel-open .legend{display:none}
     .panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:66vh;border-radius:18px 18px 0 0;transform:translateY(105%);border-left:0;border-right:0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}
@@ -227,6 +243,13 @@
 </style>
 </head>
 <body>
+
+<nav class="site-nav" aria-label="사이트 바로가기">
+  <div class="site-nav-inner">
+    <a href="../" class="site-nav-link" onclick="trackTabNav('calc','map')">소득·자산 자가진단</a>
+    <a href="./" class="site-nav-link" aria-current="page">주택 위치 지도</a>
+  </div>
+</nav>
 
 <header class="topbar">
   <div class="topbar-inner">

@@ -3,8 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>청약 소득·자산 자가진단기 | 2026 SH 장기안심 · LH 매입임대</title>
-<meta name="description" content="2026년 SH 장기안심주택 및 LH 신혼·신생아 매입임대 소득·자산·차량 기준 자가진단 계산기">
+<title>청약 소득·자산 자가진단기 | 2026 SH 장기안심 · LH 신혼·신생아 매입임대</title>
+<meta name="description" content="2026년 공고 기준 SH 장기안심주택과 LH 신혼·신생아 매입임대 Ⅰ·Ⅱ형의 소득·총자산·자동차 기준을 바로 계산합니다. 예비신혼부부 2인 가구부터, 출산 자녀 완화 기준까지.">
+<link rel="canonical" href="https://app2joy.github.io/housing-calc/">
+<meta name="theme-color" content="#1d4ed8">
+
+<!-- 공유 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="청약 소득·자산 자가진단기">
+<meta property="og:title" content="청약 소득·자산 자가진단기 | 2026 SH·LH 기준">
+<meta property="og:description" content="SH 장기안심 · LH 신혼·신생아 매입임대 Ⅰ·Ⅱ형 소득·총자산·자동차 기준을 3초 만에 확인. 출산 자녀 완화 기준 반영, 입력값은 브라우저 밖으로 나가지 않습니다.">
+<meta property="og:url" content="https://app2joy.github.io/housing-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="청약 소득·자산 자가진단기 | 2026 SH·LH 기준">
+<meta name="twitter:description" content="SH 장기안심 · LH 신혼·신생아 매입임대 Ⅰ·Ⅱ형 소득·총자산·자동차 기준 자가진단. 출산 자녀 완화 기준 반영.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M32 13 52 29v22H38V39H26v12H12V29z' fill='%23ffffff'/%3E%3Cpath d='M40 20.5 52 29H28z' fill='%23bfdbfe'/%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #f4f6f9;
@@ -45,7 +60,7 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
-    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.5;
@@ -96,10 +111,7 @@
       align-items: start;
       padding: 22px 20px;
     }
-    .sticky-col {
-      position: sticky;
-      top: 96px;
-    }
+    .sticky-col { position: sticky; top: 96px; }
   }
   .card {
     background: var(--surface);
@@ -130,7 +142,7 @@
     background: var(--surface-sub);
     color: var(--text);
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: border-color 0.15s ease, background 0.15s ease;
   }
   .tab-btn.active {
     border-color: var(--primary);
@@ -147,8 +159,9 @@
     margin-bottom: 6px;
     gap: 8px;
   }
+  .field-label { font-size: 13px; font-weight: 600; }
   label { font-size: 13px; font-weight: 600; }
-  .hint { font-size: 11.5px; color: var(--text-sub); }
+  .hint { font-size: 11.5px; color: var(--text-sub); font-weight: 500; }
   .grid-2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -176,8 +189,13 @@
     font-weight: 600;
     outline: none;
     text-align: right;
+    appearance: textfield;
+    -moz-appearance: textfield;
   }
-  .unit { font-size: 12.5px; color: var(--text-sub); margin-left: 6px; white-space: nowrap; }
+  .input-row input::-webkit-outer-spin-button,
+  .input-row input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .unit { font-size: 12.5px; color: var(--text-sub); margin-left: 6px; white-space: nowrap; font-weight: 500; }
+  .unit.lead { margin-left: 0; margin-right: 6px; }
   .seg {
     display: flex;
     gap: 6px;
@@ -197,11 +215,12 @@
     border-radius: 7px;
     cursor: pointer;
   }
-  .seg button.active {
+  .seg button[aria-pressed="true"] {
     background: var(--surface);
     color: var(--text);
     box-shadow: 0 1px 4px rgba(0,0,0,0.08);
   }
+  .seg button[hidden] { display: none; }
   .quick-chips {
     display: flex;
     flex-wrap: wrap;
@@ -217,7 +236,7 @@
     color: var(--text-sub);
     cursor: pointer;
   }
-  .chip:hover { border-color: var(--primary); color: var(--primary); }
+  .chip:hover, .chip:focus-visible { border-color: var(--primary); color: var(--primary); }
 
   .verdict-banner {
     border-radius: 14px;
@@ -241,6 +260,7 @@
     align-items: center;
     font-size: 13px;
     margin-bottom: 5px;
+    gap: 8px;
   }
   .metric-name { font-weight: 600; }
   .badge {
@@ -248,10 +268,11 @@
     font-weight: 700;
     padding: 2px 8px;
     border-radius: 999px;
+    white-space: nowrap;
   }
   .badge.pass { background: var(--pass-bg); color: var(--pass); }
   .badge.fail { background: var(--fail-bg); color: var(--fail); }
-  .badge.na { background: var(--surface-sub); color: var(--text-sub); }
+  .badge.na { background: var(--surface-sub); color: var(--text-sub); border: 1px solid var(--border); }
   .bar-bg {
     height: 8px;
     background: var(--surface-sub);
@@ -272,7 +293,9 @@
     font-size: 11.5px;
     color: var(--text-sub);
     margin-top: 4px;
+    gap: 8px;
   }
+  .metric-note { font-size: 11.5px; color: var(--text-sub); margin-top: 3px; }
 
   .actions {
     display: grid;
@@ -306,16 +329,27 @@
   }
   summary { font-weight: 700; cursor: pointer; color: var(--text); }
   details ul { margin: 8px 0 0; padding-left: 16px; }
-  details li { margin-bottom: 4px; }
+  details li { margin-bottom: 5px; }
+  details table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: 11.5px; }
+  details th, details td { border: 1px solid var(--border); padding: 4px 6px; text-align: right; }
+  details th:first-child, details td:first-child { text-align: left; }
+  footer {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 18px 8px;
+    font-size: 11.5px;
+    color: var(--text-sub);
+    line-height: 1.6;
+  }
 </style>
 </head>
 <body>
 <header>
   <div class="header-inner">
     <div>
-      <div class="brand-badge">2026년 최신 기준 · 1초 자가진단</div>
+      <div class="brand-badge">2026년 공고 기준 · 3초 자가진단</div>
       <h1>청약 소득·자산 자가진단기</h1>
-      <div class="subtitle">SH 장기안심주택 · LH 신혼·신생아 매입임대 한도 계산</div>
+      <div class="subtitle">SH 장기안심주택 · LH 신혼·신생아 매입임대 Ⅰ·Ⅱ형 한도 계산</div>
     </div>
   </div>
 </header>
@@ -323,112 +357,103 @@
 <main>
   <section class="col-inputs">
     <div class="card">
-      <div class="card-title">1. 청약 유형 선택</div>
-      <div class="tabs" id="typeTabs">
-        <button class="tab-btn active" data-type="sh_newlywed" onclick="selectType('sh_newlywed')">
+      <h2 class="card-title">1. 청약 유형 선택</h2>
+      <div class="tabs" id="typeTabs" role="group" aria-label="청약 유형">
+        <button type="button" class="tab-btn active" data-type="sh_newlywed" aria-pressed="true" onclick="selectType('sh_newlywed')">
           <span class="t-name">SH 장기안심 (신혼)</span>
-          <span class="t-sub">소득 120% · 맞벌이 180%</span>
+          <span class="t-sub">소득 120% · 맞벌이 180% · 2인부터</span>
         </button>
-        <button class="tab-btn" data-type="sh_youth" onclick="selectType('sh_youth')">
+        <button type="button" class="tab-btn" data-type="sh_youth" aria-pressed="false" onclick="selectType('sh_youth')">
           <span class="t-name">SH 장기안심 (청년·일반)</span>
           <span class="t-sub">소득 100% · 부동산 2.155억</span>
         </button>
-        <button class="tab-btn" data-type="lh_1" onclick="selectType('lh_1')">
+        <button type="button" class="tab-btn" data-type="lh_1" aria-pressed="false" onclick="selectType('lh_1')">
           <span class="t-name">LH 매입임대 Ⅰ형</span>
-          <span class="t-sub">총자산 3.45억 · 차량 합산</span>
+          <span class="t-sub">소득 70% · 맞벌이 90% · 총자산 3.45억</span>
         </button>
-        <button class="tab-btn" data-type="lh_2" onclick="selectType('lh_2')">
+        <button type="button" class="tab-btn" data-type="lh_2" aria-pressed="false" onclick="selectType('lh_2')">
           <span class="t-name">LH 매입임대 Ⅱ형</span>
-          <span class="t-sub">총자산 3.62억 · 차량 합산</span>
+          <span class="t-sub">소득 130% · 맞벌이 200% · 총자산 3.62억</span>
         </button>
       </div>
 
       <div class="field">
         <div class="field-head">
-          <label>가구원 수</label>
-          <span class="hint">예비신혼부부는 2인 이상</span>
+          <span class="field-label" id="sizeLabel">가구원 수</span>
+          <span class="hint" id="sizeHint">예비신혼부부는 2인 이상</span>
         </div>
-        <div class="seg" id="sizeSeg">
-          <button onclick="setSize(1)">1인</button>
-          <button class="active" onclick="setSize(2)">2인</button>
-          <button onclick="setSize(3)">3인</button>
-          <button onclick="setSize(4)">4인</button>
-          <button onclick="setSize(5)">5인</button>
+        <div class="seg" id="sizeSeg" role="group" aria-labelledby="sizeLabel">
+          <button type="button" data-size="1" aria-pressed="false" onclick="setSize(1)">1인</button>
+          <button type="button" data-size="2" aria-pressed="true" onclick="setSize(2)">2인</button>
+          <button type="button" data-size="3" aria-pressed="false" onclick="setSize(3)">3인</button>
+          <button type="button" data-size="4" aria-pressed="false" onclick="setSize(4)">4인</button>
+          <button type="button" data-size="5" aria-pressed="false" onclick="setSize(5)">5인</button>
         </div>
       </div>
 
       <div class="field" id="dualWrap">
         <div class="field-head">
-          <label>소득 유형</label>
-          <span class="hint">둘 다 근로·사업소득 있을 때 맞벌이</span>
+          <span class="field-label" id="dualLabel">소득 유형</span>
+          <span class="hint">둘 다 근로·사업소득이 있을 때 맞벌이</span>
         </div>
-        <div class="seg" id="dualSeg">
-          <button class="active" onclick="setDual(false)">외벌이 (120%)</button>
-          <button onclick="setDual(true)">맞벌이 (180%)</button>
+        <div class="seg" id="dualSeg" role="group" aria-labelledby="dualLabel">
+          <button type="button" data-dual="false" aria-pressed="true" onclick="setDual(false)">외벌이</button>
+          <button type="button" data-dual="true" aria-pressed="false" onclick="setDual(true)">맞벌이</button>
+        </div>
+      </div>
+
+      <div class="field" id="birthWrap" hidden>
+        <div class="field-head">
+          <span class="field-label" id="birthLabel">2023.3.28. 이후 출생 자녀</span>
+          <span class="hint">있으면 자산·차량 기준 완화</span>
+        </div>
+        <div class="seg" id="birthSeg" role="group" aria-labelledby="birthLabel">
+          <button type="button" data-child="0" aria-pressed="true" onclick="setChild(0)">없음</button>
+          <button type="button" data-child="1" aria-pressed="false" onclick="setChild(1)">1명</button>
+          <button type="button" data-child="2" aria-pressed="false" onclick="setChild(2)">2명 이상</button>
         </div>
       </div>
 
       <div class="field">
         <div class="field-head">
-          <label>세전 월평균 소득 (만 원)</label>
+          <span class="field-label" id="incomeLabel">세전 월평균 소득</span>
           <span class="hint">연봉 ÷ 12 (상여 포함)</span>
         </div>
         <div class="grid-2">
-          <div>
-            <div class="input-row">
-              <span class="unit">본인</span>
-              <input type="number" id="inc1" class="num" value="0" min="0" oninput="calc()">
-              <span class="unit">만</span>
-            </div>
+          <div class="input-row">
+            <label class="unit lead" for="inc1">본인</label>
+            <input type="number" id="inc1" class="num" value="0" min="0" step="1" inputmode="numeric" oninput="calc()">
+            <span class="unit">만</span>
           </div>
-          <div>
-            <div class="input-row">
-              <span class="unit">배우자</span>
-              <input type="number" id="inc2" class="num" value="0" min="0" oninput="calc()">
-              <span class="unit">만</span>
-            </div>
+          <div class="input-row">
+            <label class="unit lead" for="inc2">배우자</label>
+            <input type="number" id="inc2" class="num" value="0" min="0" step="1" inputmode="numeric" oninput="calc()">
+            <span class="unit">만</span>
           </div>
         </div>
         <div class="quick-chips">
-          <button class="chip" onclick="setQuickIncome(350, 0)">외벌이 예시(350만)</button>
-          <button class="chip" onclick="setQuickIncome(350, 280)">맞벌이 예시(630만)</button>
-          <button class="chip" onclick="setQuickIncome(400, 350)">고소득 예시(750만)</button>
+          <button type="button" class="chip" onclick="setQuickIncome(350, 0)">외벌이 예시(350만)</button>
+          <button type="button" class="chip" onclick="setQuickIncome(350, 280)">맞벌이 예시(630만)</button>
+          <button type="button" class="chip" onclick="setQuickIncome(400, 350)">고소득 예시(750만)</button>
         </div>
       </div>
     </div>
 
     <div class="card" style="margin-top: 16px;">
-      <div class="card-title">2. 보유 자산 · 차량 입력 <span class="hint" style="font-weight:500;">만 원 단위</span></div>
+      <h2 class="card-title">2. 보유 자산 · 차량 입력 <span class="hint">만 원 단위</span></h2>
 
       <div class="grid-2">
         <div class="field" style="margin-top:0;">
-          <div class="field-head"><label>현재 전·월세 보증금</label></div>
+          <div class="field-head"><label class="field-label" for="deposit">현재 전·월세 보증금</label></div>
           <div class="input-row">
-            <input type="number" id="deposit" class="num" value="0" min="0" oninput="calc()">
+            <input type="number" id="deposit" class="num" value="0" min="0" step="1" inputmode="numeric" oninput="calc()">
             <span class="unit">만</span>
           </div>
         </div>
         <div class="field" style="margin-top:0;">
-          <div class="field-head"><label>예금·적금·주식</label></div>
+          <div class="field-head"><label class="field-label" for="savings">예금·적금·주식</label></div>
           <div class="input-row">
-            <input type="number" id="savings" class="num" value="0" min="0" oninput="calc()">
-            <span class="unit">만</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid-2" style="margin-top:10px;">
-        <div class="field" style="margin-top:0;">
-          <div class="field-head"><label>부동산(토지·건물)</label></div>
-          <div class="input-row">
-            <input type="number" id="realEstate" class="num" value="0" min="0" oninput="calc()">
-            <span class="unit">만</span>
-          </div>
-        </div>
-        <div class="field" style="margin-top:0;">
-          <div class="field-head"><label>금융·학자금 부채 (-)</label></div>
-          <div class="input-row">
-            <input type="number" id="debt" class="num" value="0" min="0" oninput="calc()">
+            <input type="number" id="savings" class="num" value="0" min="0" step="1" inputmode="numeric" oninput="calc()">
             <span class="unit">만</span>
           </div>
         </div>
@@ -436,53 +461,106 @@
 
       <div class="grid-2" style="margin-top:10px;">
         <div class="field" style="margin-top:0;">
-          <div class="field-head"><label>차량 1 가액</label></div>
+          <div class="field-head"><label class="field-label" for="realEstate">부동산(토지·건물)</label></div>
           <div class="input-row">
-            <input type="number" id="car1" class="num" value="0" min="0" oninput="calc()">
+            <input type="number" id="realEstate" class="num" value="0" min="0" step="1" inputmode="numeric" oninput="calc()">
             <span class="unit">만</span>
           </div>
         </div>
         <div class="field" style="margin-top:0;">
-          <div class="field-head"><label>차량 2 가액 (배우자)</label></div>
+          <div class="field-head"><label class="field-label" for="debt">금융·학자금 부채 (-)</label></div>
           <div class="input-row">
-            <input type="number" id="car2" class="num" value="0" min="0" oninput="calc()">
+            <input type="number" id="debt" class="num" value="0" min="0" step="1" inputmode="numeric" oninput="calc()">
+            <span class="unit">만</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:10px;">
+        <div class="field" style="margin-top:0;">
+          <div class="field-head"><label class="field-label" for="car1">차량 1 가액</label></div>
+          <div class="input-row">
+            <input type="number" id="car1" class="num" value="0" min="0" step="1" inputmode="numeric" oninput="calc()">
+            <span class="unit">만</span>
+          </div>
+        </div>
+        <div class="field" style="margin-top:0;">
+          <div class="field-head"><label class="field-label" for="car2">차량 2 가액 (배우자)</label></div>
+          <div class="input-row">
+            <input type="number" id="car2" class="num" value="0" min="0" step="1" inputmode="numeric" oninput="calc()">
             <span class="unit">만</span>
           </div>
         </div>
       </div>
       <div class="hint" style="margin-top:8px; display:block;">
-        차량 2대 입력 시: SH 단독 기준엔 더 비싼 1대만, LH 총자산 기준엔 2대 합산액이 자동 반영됩니다.
+        SH·LH Ⅰ형은 차량 2대 중 더 비싼 1대를 단독 기준으로 봅니다. LH는 Ⅰ·Ⅱ형 모두 차량 가액을 총자산에 합산하고, Ⅱ형은 차량 단독 기준이 없습니다.
       </div>
     </div>
   </section>
 
   <section class="sticky-col">
     <div class="card">
-      <div class="card-title">진단 결과 <span class="hint" id="typeLabel">SH 장기안심 (신혼)</span></div>
+      <h2 class="card-title">진단 결과 <span class="hint" id="typeLabel">SH 장기안심 (신혼)</span></h2>
 
       <div class="verdict-banner pass" id="verdictBanner">
         <div>
           <div class="verdict-title" id="verdictTitle">기준 충족 · 신청 가능해요</div>
           <div class="verdict-desc" id="verdictDesc">입력하신 소득·자산이 공고 한도 안에 들어옵니다.</div>
         </div>
-        <div class="verdict-icon" id="verdictIcon">✅</div>
+        <div class="verdict-icon" id="verdictIcon" aria-hidden="true">✅</div>
       </div>
 
       <div id="metricsWrap"></div>
 
-      <!-- 카카오 애드핏 / 구글 애드센스 배너 삽입 위치 -->
-
       <div class="actions">
-        <button class="btn btn-sub" onclick="resetForm()">입력 초기화</button>
-        <button class="btn btn-primary" onclick="toggleSummary()">결과 요약 보기</button>
+        <button type="button" class="btn btn-sub" onclick="resetForm()">입력 초기화</button>
+        <button type="button" class="btn btn-primary" onclick="toggleSummary()">결과 요약 보기</button>
       </div>
       <div id="summaryBox" style="display:none; margin-top:10px; padding:10px 12px; background:var(--surface-sub); border:1px solid var(--border); border-radius:10px; font-size:12.5px; white-space:pre-line; user-select:text; -webkit-user-select:text;"></div>
 
       <details>
         <summary>적용 기준표 안내 (2026년 공고 기준)</summary>
         <ul>
-          <li>2026년 SH 제2차 보증금지원형 장기안심주택(공고일 26.11.25): 1인 457.6만 / 2인 645.3만(100%), 신혼 2인 762.6만(120%) · 맞벌이 1,114.6만(180%), 부동산 2억 1,550만, 자동차 4,542만 원.</li>
-          <li>LH 신혼·신생아 매입임대(26년 4차): 총자산 Ⅰ형 3억 4,500만 · Ⅱ형 3억 6,200만, 자동차 4,542만 원.</li>
+          <li><b>SH 2026년 제2차 보증금지원형 장기안심주택</b>(공고일 2026.11.25.)
+            <table>
+              <tr><th>가구원수</th><th>신혼 120%</th><th>맞벌이 180%</th><th>청년·일반 100%</th></tr>
+              <tr><td>1인</td><td>해당 없음</td><td>해당 없음</td><td>457.6만</td></tr>
+              <tr><td>2인</td><td>762.6만</td><td>1,114.6만</td><td>645.3만</td></tr>
+              <tr><td>3인</td><td>980.2만</td><td>1,470.3만</td><td>816.8만</td></tr>
+              <tr><td>4인</td><td>1,056.3만</td><td>1,584.4만</td><td>880.2만</td></tr>
+              <tr><td>5인</td><td>1,119.2만</td><td>1,678.9만</td><td>932.7만</td></tr>
+            </table>
+            신혼부부 공급은 2인 가구부터이며, 부동산 2억 1,550만 원·자동차 4,542만 원 이하입니다.
+          </li>
+          <li><b>LH 신혼·신생아 매입임대 Ⅰ형</b>(26년 4차, 공고일 2026.12.3.) — 소득 70%(맞벌이 90%) 이하, 총자산 3억 4,500만 원 이하, 자동차 4,542만 원 이하.
+            <table>
+              <tr><th>가구원수</th><th>70%</th><th>맞벌이 90%</th></tr>
+              <tr><td>1인</td><td>343.2만</td><td>419.5만</td></tr>
+              <tr><td>2인</td><td>469.3만</td><td>586.6만</td></tr>
+              <tr><td>3인</td><td>571.8만</td><td>735.2만</td></tr>
+              <tr><td>4인</td><td>616.2만</td><td>792.2만</td></tr>
+              <tr><td>5인</td><td>652.9만</td><td>839.4만</td></tr>
+            </table>
+          </li>
+          <li><b>LH 신혼·신생아 매입임대 Ⅱ형(전세형)</b>(26년 4차, 공고일 2026.12.3.) — 소득 130%(맞벌이 200%) 이하, 총자산 3억 6,200만 원 이하. <b>차량 단독 기준은 없고 차량 가액은 총자산에만 합산</b>됩니다.
+            <table>
+              <tr><th>가구원수</th><th>130%</th><th>맞벌이 200%</th></tr>
+              <tr><td>1인</td><td>572.0만</td><td>838.9만</td></tr>
+              <tr><td>2인</td><td>821.3만</td><td>1,231.9만</td></tr>
+              <tr><td>3인</td><td>1,061.9만</td><td>1,633.7만</td></tr>
+              <tr><td>4인</td><td>1,144.3만</td><td>1,760.4만</td></tr>
+              <tr><td>5인</td><td>1,212.5만</td><td>1,865.4만</td></tr>
+            </table>
+          </li>
+          <li><b>출산 자녀 완화</b>(2023.3.28. 이후 출생·입양·태아, 최대 2자녀)
+            <table>
+              <tr><th>구분</th><th>없음</th><th>1명</th><th>2명 이상</th></tr>
+              <tr><td>Ⅰ형 총자산</td><td>3억 4,500만</td><td>3억 7,900만</td><td>4억 1,300만</td></tr>
+              <tr><td>Ⅰ형 자동차</td><td>4,542만</td><td>4,996만</td><td>5,451만</td></tr>
+              <tr><td>Ⅱ형 총자산</td><td>3억 6,200만</td><td>3억 9,600만</td><td>4억 3,100만</td></tr>
+            </table>
+            출산 자녀가 있으면 그 이전에 태어난 미성년 자녀도 함께 세어 최대 2자녀로 인정합니다(신청자·배우자와 같은 주민등록표에 등재된 자녀만).
+          </li>
           <li>입력하신 모든 금액은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다.</li>
         </ul>
       </details>
@@ -490,74 +568,92 @@
   </section>
 </main>
 
+<footer>
+  최종 확인 2026-12-16 · 출처: LH 26년 4차 신혼·신생아 매입임대 Ⅰ·Ⅱ(전세형) 입주자 모집공고(공고일 2026.12.3.), SH 2026년 제2차 보증금지원형 장기안심주택 공고(공고일 2026.11.25.). 참고용 계산기이며 최종 자격은 공고기관 심사로 정해집니다.
+</footer>
+
 <script>
+/* ── 기준표 (만 원, 세전 월평균소득) ─────────────────────────────── */
 const RULES = {
   sh_newlywed: {
     name: "SH 장기안심 (신혼부부)",
-    income120: { 1: 457.6, 2: 762.6, 3: 980.2, 4: 1056.2, 5: 1119.2 },
-    income180: { 1: 457.6, 2: 1114.6, 3: 1470.3, 4: 1584.4, 5: 1678.9 },
+    minSize: 2,
+    dual: { on: "맞벌이 (180%)", off: "외벌이 (120%)" },
+    income: {
+      single: { 2: 762.6, 3: 980.2, 4: 1056.3, 5: 1119.2 },
+      dual:   { 2: 1114.6, 3: 1470.3, 4: 1584.4, 5: 1678.9 }
+    },
     realEstateMax: 21550,
     carMax: 4542,
-    totalAssetMax: null
+    totalAssetMax: null,
+    birth: null
   },
   sh_youth: {
     name: "SH 장기안심 (청년·일반)",
-    income100: { 1: 457.6, 2: 645.3, 3: 816.8, 4: 880.2, 5: 932.7 },
+    minSize: 1,
+    dual: null,
+    income: {
+      single: { 1: 457.6, 2: 645.3, 3: 816.8, 4: 880.2, 5: 932.7 }
+    },
     realEstateMax: 21550,
     carMax: 4542,
-    totalAssetMax: null
+    totalAssetMax: null,
+    birth: null
   },
   lh_1: {
-    name: "LH 매입임대 Ⅰ형",
-    incomeNote: "전년도 도시근로자 소득 70%(맞벌이 90%) 이하",
+    name: "LH 신혼·신생아 매입임대 Ⅰ형",
+    minSize: 1,
+    dual: { on: "맞벌이 (90%)", off: "외벌이 (70%)" },
+    income: {
+      single: { 1: 343.2, 2: 469.3, 3: 571.8, 4: 616.2, 5: 652.9 },
+      dual:   { 1: 419.5, 2: 586.6, 3: 735.2, 4: 792.2, 5: 839.4 }
+    },
     realEstateMax: null,
     carMax: 4542,
-    totalAssetMax: 34500
+    totalAssetMax: 34500,
+    birth: { car: [4542, 4996, 5451], totalAsset: [34500, 37900, 41300] }
   },
   lh_2: {
-    name: "LH 매입임대 Ⅱ형",
-    incomeNote: "전년도 도시근로자 소득 100%(맞벌이 120%) 이하",
+    name: "LH 신혼·신생아 매입임대 Ⅱ형 (전세형)",
+    minSize: 1,
+    dual: { on: "맞벌이 (200%)", off: "외벌이 (130%)" },
+    income: {
+      single: { 1: 572.0, 2: 821.3, 3: 1061.9, 4: 1144.3, 5: 1212.5 },
+      dual:   { 1: 838.9, 2: 1231.9, 3: 1633.7, 4: 1760.4, 5: 1865.4 }
+    },
     realEstateMax: null,
-    carMax: 4542,
-    totalAssetMax: 36200
+    carMax: null,          // Ⅱ형은 차량 단독 기준 없음
+    totalAssetMax: 36200,
+    birth: { car: null, totalAsset: [36200, 39600, 43100] }
   }
 };
 
+const INCOME_LABEL = { sh_newlywed: "120%/180%", sh_youth: "100%", lh_1: "70%/90%", lh_2: "130%/200%" };
+
 let state = {
-  type: localStorage.getItem("hc_pub_type") || "sh_newlywed",
-  size: Number(localStorage.getItem("hc_pub_size") || 2),
-  dual: localStorage.getItem("hc_pub_dual") === "true"
+  type: localStorage.getItem("hc2_type") || "sh_newlywed",
+  size: Number(localStorage.getItem("hc2_size") || 2),
+  dual: localStorage.getItem("hc2_dual") === "true",
+  child: Number(localStorage.getItem("hc2_child") || 0)
 };
+if (!RULES[state.type]) state.type = "sh_newlywed";
 
 function saveState() {
-  localStorage.setItem("hc_pub_type", state.type);
-  localStorage.setItem("hc_pub_size", String(state.size));
-  localStorage.setItem("hc_pub_dual", String(state.dual));
+  localStorage.setItem("hc2_type", state.type);
+  localStorage.setItem("hc2_size", String(state.size));
+  localStorage.setItem("hc2_dual", String(state.dual));
+  localStorage.setItem("hc2_child", String(state.child));
 }
 
-function selectType(t) {
-  state.type = t;
-  saveState();
-  syncUI();
-}
-
-function setSize(n) {
-  state.size = n;
-  saveState();
-  syncUI();
-}
-
-function setDual(d) {
-  state.dual = d;
-  saveState();
-  syncUI();
-}
+function selectType(t) { state.type = t; saveState(); syncUI(); }
+function setSize(n) { state.size = n; saveState(); syncUI(); }
+function setDual(d) { state.dual = d; saveState(); syncUI(); }
+function setChild(c) { state.child = c; saveState(); syncUI(); }
 
 function setQuickIncome(a, b) {
   document.getElementById("inc1").value = a;
   document.getElementById("inc2").value = b;
-  if (a > 0 && b > 0) state.dual = true;
-  else state.dual = false;
+  if (RULES[state.type].dual) state.dual = (a > 0 && b > 0);
   saveState();
   syncUI();
 }
@@ -566,17 +662,30 @@ function resetForm() {
   ["inc1", "inc2", "deposit", "savings", "realEstate", "debt", "car1", "car2"].forEach(id => {
     document.getElementById(id).value = 0;
   });
+  state.dual = false;
+  state.child = 0;
+  saveState();
   document.getElementById("summaryBox").style.display = "none";
-  calc();
+  syncUI();
 }
 
-function fmt(n) {
-  return Math.round(n).toLocaleString("ko-KR") + "만 원";
+function fmt(n) { return Math.round(n).toLocaleString("ko-KR") + "만 원"; }
+function fmt1(n) {
+  return (Math.round(n * 10) / 10).toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "만 원";
+}
+
+function limits() {
+  const rule = RULES[state.type];
+  const child = rule.birth ? state.child : 0;
+  const carLimit = rule.birth && rule.birth.car ? rule.birth.car[child] : rule.carMax;
+  const totalLimit = rule.birth && rule.birth.totalAsset ? rule.birth.totalAsset[child] : rule.totalAssetMax;
+  const table = (rule.dual && state.dual && rule.income.dual) ? rule.income.dual : rule.income.single;
+  return { rule, child, carLimit, totalLimit, incomeLimitRaw: table[state.size] };
 }
 
 function renderMetric(title, current, limit, note) {
   const ok = current <= limit;
-  const pct = Math.min(100, Math.round((current / limit) * 100));
+  const pct = limit > 0 ? Math.min(100, Math.round((current / limit) * 100)) : 100;
   const diff = Math.abs(limit - current);
   return `
     <div class="metric">
@@ -589,27 +698,71 @@ function renderMetric(title, current, limit, note) {
         <span class="num">현재 ${fmt(current)}</span>
         <span class="num">기준 ${fmt(limit)} 이하</span>
       </div>
-      ${note ? `<div class="hint" style="margin-top:3px;">${note}</div>` : ''}
+      ${note ? `<div class="metric-note">${note}</div>` : ''}
     </div>
   `;
 }
 
 function syncUI() {
+  const rule = RULES[state.type];
+
+  // 최소 가구원수 보정 (SH 신혼은 2인부터)
+  if (state.size < rule.minSize) state.size = rule.minSize;
+  if (state.size > 5) state.size = 5;
+
   document.querySelectorAll("#typeTabs .tab-btn").forEach(b => {
-    b.classList.toggle("active", b.dataset.type === state.type);
+    const on = b.dataset.type === state.type;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
   });
-  document.querySelectorAll("#sizeSeg button").forEach((b, i) => {
-    b.classList.toggle("active", i + 1 === state.size);
+
+  document.querySelectorAll("#sizeSeg button").forEach(b => {
+    const n = Number(b.dataset.size);
+    const hidden = n < rule.minSize;
+    b.hidden = hidden;
+    b.disabled = hidden;
+    b.setAttribute("aria-pressed", (!hidden && n === state.size) ? "true" : "false");
   });
-  const dualBtns = document.querySelectorAll("#dualSeg button");
-  dualBtns[0].classList.toggle("active", !state.dual);
-  dualBtns[1].classList.toggle("active", state.dual);
-  document.getElementById("dualWrap").style.display = state.type === "sh_newlywed" ? "block" : "none";
+  document.getElementById("sizeHint").textContent = rule.minSize === 2
+    ? "신혼부부 공급은 2인 이상"
+    : "본인·배우자·자녀 포함";
+
+  // 소득 유형
+  const dualWrap = document.getElementById("dualWrap");
+  if (rule.dual) {
+    dualWrap.hidden = false;
+    dualWrap.style.display = "block";
+    const btns = document.querySelectorAll("#dualSeg button");
+    btns[0].textContent = rule.dual.off;
+    btns[1].textContent = rule.dual.on;
+    btns.forEach(b => {
+      const on = (b.dataset.dual === "true") === state.dual;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  } else {
+    dualWrap.hidden = true;
+    dualWrap.style.display = "none";
+  }
+
+  // 출산 자녀 (LH Ⅰ·Ⅱ형만)
+  const birthWrap = document.getElementById("birthWrap");
+  if (rule.birth) {
+    birthWrap.hidden = false;
+    birthWrap.style.display = "block";
+    document.querySelectorAll("#birthSeg button").forEach(b => {
+      const on = Number(b.dataset.child) === state.child;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  } else {
+    birthWrap.hidden = true;
+    birthWrap.style.display = "none";
+  }
+
   calc();
 }
 
 function calc() {
-  const rule = RULES[state.type];
+  const { rule, child, carLimit, totalLimit, incomeLimitRaw } = limits();
   document.getElementById("typeLabel").textContent = rule.name;
 
   const inc1 = Number(document.getElementById("inc1").value || 0);
@@ -627,41 +780,65 @@ function calc() {
   const sumCar = car1 + car2;
   const totalAsset = Math.max(0, realEstate + deposit + savings + sumCar - debt);
 
+  const birthNote = rule.birth && child > 0
+    ? `출산 자녀 ${child === 2 ? '2명 이상' : '1명'} 완화 적용`
+    : "";
+
   let html = "";
   let allPass = true;
 
-  if (state.type === "sh_newlywed") {
-    const incLimit = state.dual ? rule.income180[state.size] : rule.income120[state.size];
-    if (totalInc > incLimit) allPass = false;
-    html += renderMetric(`월평균 합산 소득 (${state.size}인·${state.dual ? '맞벌이' : '외벌이'})`, totalInc, incLimit);
-  } else if (state.type === "sh_youth") {
-    const incLimit = rule.income100[state.size];
-    if (totalInc > incLimit) allPass = false;
-    html += renderMetric(`월평균 합산 소득 (${state.size}인·100%)`, totalInc, incLimit);
+  // 1) 소득
+  if (incomeLimitRaw) {
+    const dualTxt = rule.dual ? (state.dual ? "맞벌이" : "외벌이") : "100%";
+    const pctTxt = rule.dual ? (state.dual ? rule.dual.on.replace(/[^0-9%]/g, "").replace("만", "") : rule.dual.off.replace(/[^0-9%]/g, "")) : "100%";
+    if (totalInc > incomeLimitRaw) allPass = false;
+    html += renderMetric(
+      `월평균 합산 소득 (${state.size}인 · ${dualTxt})`,
+      totalInc, incomeLimitRaw,
+      `${state.size}인 가구 ${pctTxt} 기준 금액`
+    );
+  }
+
+  // 2) 부동산 단독 기준 (SH)
+  if (rule.realEstateMax !== null) {
+    if (realEstate > rule.realEstateMax) allPass = false;
+    html += renderMetric("부동산 가액", realEstate, rule.realEstateMax, "무주택세대구성원 전원 합산");
+  }
+
+  // 3) 총자산 (LH Ⅰ·Ⅱ)
+  if (totalLimit !== null) {
+    if (totalAsset > totalLimit) allPass = false;
+    html += renderMetric(
+      "총자산 (부동산 + 차량 + 보증금 + 금융 − 부채)",
+      totalAsset, totalLimit,
+      birthNote ? `${birthNote} · 기본 3억 ${state.type === 'lh_1' ? '4,500' : '6,200'}만 → ${fmt(totalLimit).replace('만 원', '만')}` : "자동차 2대 가액까지 모두 합산"
+    );
+  }
+
+  // 4) 자동차
+  if (carLimit !== null) {
+    if (maxCar > carLimit) allPass = false;
+    html += renderMetric(
+      "자동차 가액 (단독 기준)", maxCar, carLimit,
+      (car1 > 0 && car2 > 0 ? "2대 중 더 비싼 1대 기준 · " : "") +
+      (rule.totalAssetMax !== null ? "총자산에도 합산" : "부동산과 별도로 판정") +
+      (birthNote ? ` · ${birthNote}` : "")
+    );
   } else {
     html += `
       <div class="metric">
         <div class="metric-top">
-          <span class="metric-name">월평균 합산 소득</span>
-          <span class="badge na">현재 ${fmt(totalInc)}</span>
+          <span class="metric-name">자동차 가액 (단독 기준)</span>
+          <span class="badge na">단독 기준 없음</span>
         </div>
-        <div class="hint">${rule.incomeNote} (공고별 배점·소득 구간표 확인)</div>
+        <div class="metric-sub">
+          <span class="num">현재 ${fmt(sumCar)} (2대 합산)</span>
+          <span>총자산에만 합산</span>
+        </div>
+        <div class="metric-note">LH Ⅱ형은 차량 단독 한도가 없고, 차량 가액이 총자산에 포함되어 위 총자산 판정으로만 봅니다.</div>
       </div>
     `;
   }
-
-  if (rule.realEstateMax !== null) {
-    if (realEstate > rule.realEstateMax) allPass = false;
-    html += renderMetric("부동산 가액", realEstate, rule.realEstateMax);
-  }
-
-  if (rule.totalAssetMax !== null) {
-    if (totalAsset > rule.totalAssetMax) allPass = false;
-    html += renderMetric("총자산 (보증금+금융+부동산+차량 2대 합산-부채)", totalAsset, rule.totalAssetMax);
-  }
-
-  if (maxCar > rule.carMax) allPass = false;
-  html += renderMetric("자동차 가액 (단독 기준)", maxCar, rule.carMax, car1 > 0 && car2 > 0 ? "2대 중 더 비싼 1대 기준 적용" : "");
 
   document.getElementById("metricsWrap").innerHTML = html;
 
@@ -676,15 +853,25 @@ function calc() {
 
 function toggleSummary() {
   const box = document.getElementById("summaryBox");
-  if (box.style.display === "block") {
-    box.style.display = "none";
-    return;
-  }
-  const rule = RULES[state.type];
+  if (box.style.display === "block") { box.style.display = "none"; return; }
+
+  const { rule, child, carLimit, totalLimit, incomeLimitRaw } = limits();
   const title = document.getElementById("verdictTitle").textContent;
   const totalInc = Number(inc1.value) + Number(inc2.value);
-  const totalAsset = Math.max(0, Number(realEstate.value) + Number(deposit.value) + Number(savings.value) + Number(car1.value) + Number(car2.value) - Number(debt.value));
-  box.textContent = `[${rule.name}] ${title}\n- 월소득 합계: ${totalInc}만 원\n- 순자산 합계: ${totalAsset.toLocaleString("ko-KR")}만 원\n- 자동차(최고가): ${Math.max(Number(car1.value), Number(car2.value))}만 원`;
+  const sumCar = Number(car1.value) + Number(car2.value);
+  const totalAsset = Math.max(0, Number(realEstate.value) + Number(deposit.value) + Number(savings.value) + sumCar - Number(debt.value));
+  const lines = [
+    `[${rule.name}] ${title}`,
+    `- 가구원수: ${state.size}인` + (rule.dual ? ` · ${state.dual ? "맞벌이" : "외벌이"}` : ""),
+    rule.birth ? `- 2023.3.28. 이후 출생 자녀: ${child === 0 ? "없음" : child === 1 ? "1명" : "2명 이상"}` : null,
+    incomeLimitRaw ? `- 월소득 합계: ${totalInc}만 원 / 기준 ${fmt1(incomeLimitRaw)} 이하` : null,
+    totalLimit !== null ? `- 총자산: ${totalAsset.toLocaleString("ko-KR")}만 원 / 기준 ${fmt(totalLimit)} 이하` : null,
+    carLimit !== null
+      ? `- 자동차(최고가): ${Math.max(Number(car1.value), Number(car2.value)).toLocaleString("ko-KR")}만 원 / 기준 ${fmt(carLimit)} 이하`
+      : `- 자동차(합산): ${sumCar.toLocaleString("ko-KR")}만 원 / 단독 기준 없음(총자산 합산)`,
+    rule.realEstateMax !== null ? `- 부동산: ${Number(realEstate.value).toLocaleString("ko-KR")}만 원 / 기준 ${fmt(rule.realEstateMax)} 이하` : null
+  ].filter(Boolean);
+  box.textContent = lines.join("\n");
   box.style.display = "block";
 }
 

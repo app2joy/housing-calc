@@ -337,9 +337,19 @@
   summary { font-weight: 700; cursor: pointer; color: var(--text); }
   details ul { margin: 8px 0 0; padding-left: 16px; }
   details li { margin-bottom: 5px; }
-  details table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: 11.5px; }
-  details th, details td { border: 1px solid var(--border); padding: 4px 6px; text-align: right; }
+  .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 8px; }
+  details table { border-collapse: collapse; width: 100%; font-size: 11.5px; }
+  details th, details td { border: 1px solid var(--border); padding: 4px 6px; text-align: right; white-space: nowrap; }
   details th:first-child, details td:first-child { text-align: left; }
+  @media (max-width: 520px) {
+    main { padding: 12px; gap: 12px; }
+    .card { padding: 14px; border-radius: 14px; }
+    h1 { font-size: 17px; }
+    details table { font-size: 10.5px; }
+    details th, details td { padding: 3px 5px; }
+    .verdict-title { font-size: 16px; }
+    .quick-chips .chip { font-size: 11px; padding: 5px 8px; }
+  }
   footer {
     max-width: 1040px;
     margin: 0 auto;
@@ -529,43 +539,43 @@
         <summary>적용 기준표 안내 (2026년 공고 기준)</summary>
         <ul>
           <li><b>SH 2026년 제2차 보증금지원형 장기안심주택</b>(공고일 2026.11.25.)
-            <table>
+            <div class="tbl-scroll"><table>
               <tr><th>가구원수</th><th>신혼 120%</th><th>맞벌이 180%</th><th>청년·일반 100%</th></tr>
               <tr><td>1인</td><td>해당 없음</td><td>해당 없음</td><td>457.6만</td></tr>
               <tr><td>2인</td><td>762.6만</td><td>1,114.6만</td><td>645.3만</td></tr>
               <tr><td>3인</td><td>980.2만</td><td>1,470.3만</td><td>816.8만</td></tr>
               <tr><td>4인</td><td>1,056.3만</td><td>1,584.4만</td><td>880.2만</td></tr>
               <tr><td>5인</td><td>1,119.2만</td><td>1,678.9만</td><td>932.7만</td></tr>
-            </table>
+            </table></div>
             신혼부부 공급은 2인 가구부터이며, 부동산 2억 1,550만 원·자동차 4,542만 원 이하입니다.
           </li>
           <li><b>LH 신혼·신생아 매입임대 Ⅰ형</b>(26년 4차, 공고일 2026.12.3.) — 소득 70%(맞벌이 90%) 이하, 총자산 3억 4,500만 원 이하, 자동차 4,542만 원 이하.
-            <table>
+            <div class="tbl-scroll"><table>
               <tr><th>가구원수</th><th>70%</th><th>맞벌이 90%</th></tr>
               <tr><td>1인</td><td>343.2만</td><td>419.5만</td></tr>
               <tr><td>2인</td><td>469.3만</td><td>586.6만</td></tr>
               <tr><td>3인</td><td>571.8만</td><td>735.2만</td></tr>
               <tr><td>4인</td><td>616.2만</td><td>792.2만</td></tr>
               <tr><td>5인</td><td>652.9만</td><td>839.4만</td></tr>
-            </table>
+            </table></div>
           </li>
           <li><b>LH 신혼·신생아 매입임대 Ⅱ형(전세형)</b>(26년 4차, 공고일 2026.12.3.) — 소득 130%(맞벌이 200%) 이하, 총자산 3억 6,200만 원 이하. <b>차량 단독 기준은 없고 차량 가액은 총자산에만 합산</b>됩니다.
-            <table>
+            <div class="tbl-scroll"><table>
               <tr><th>가구원수</th><th>130%</th><th>맞벌이 200%</th></tr>
               <tr><td>1인</td><td>572.0만</td><td>838.9만</td></tr>
               <tr><td>2인</td><td>821.3만</td><td>1,231.9만</td></tr>
               <tr><td>3인</td><td>1,061.9만</td><td>1,633.7만</td></tr>
               <tr><td>4인</td><td>1,144.3만</td><td>1,760.4만</td></tr>
               <tr><td>5인</td><td>1,212.5만</td><td>1,865.4만</td></tr>
-            </table>
+            </table></div>
           </li>
           <li><b>출산 자녀 완화</b>(2023.3.28. 이후 출생·입양·태아, 최대 2자녀)
-            <table>
+            <div class="tbl-scroll"><table>
               <tr><th>구분</th><th>없음</th><th>1명</th><th>2명 이상</th></tr>
               <tr><td>Ⅰ형 총자산</td><td>3억 4,500만</td><td>3억 7,900만</td><td>4억 1,300만</td></tr>
               <tr><td>Ⅰ형 자동차</td><td>4,542만</td><td>4,996만</td><td>5,451만</td></tr>
               <tr><td>Ⅱ형 총자산</td><td>3억 6,200만</td><td>3억 9,600만</td><td>4억 3,100만</td></tr>
-            </table>
+            </table></div>
             출산 자녀가 있으면 그 이전에 태어난 미성년 자녀도 함께 세어 최대 2자녀로 인정합니다(신청자·배우자와 같은 주민등록표에 등재된 자녀만).
           </li>
           <li>입력하신 모든 금액은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다.</li>

@@ -406,7 +406,13 @@ function applyFilters(opts = {}){
   $('#resultCount').textContent = `${list.length}개 건물 · ${households}세대`;
   if (state.selectedId && !ids.has(state.selectedId)) selectPoi(null, false);
   scheduleDeclutter();
-  if (opts.fit) fitTo(list, !!opts.instant);
+  if (opts.fit){
+    fitTo(list, !!opts.instant);
+    if (state.selectedId && ids.has(state.selectedId)){
+      const sp = entryById.get(state.selectedId).poi;
+      setTimeout(() => ensureVisible(sp, false), 380);
+    }
+  }
 }
 
 function fitTo(list, instant = false){
@@ -516,21 +522,22 @@ function declutter(){
 map.on('moveend zoomend resize', scheduleDeclutter);
 
 /* ---------- 상세 패널 ---------- */
-function ensureVisible(poi){
+function ensureVisible(poi, forceCenter = false){
   const panel = $('#panel');
-  const panelRect = panel.getBoundingClientRect();
   const size = map.getSize();
   const pt = map.latLngToContainerPoint([poi.lat, poi.lng]);
   const top = $('.topbar').getBoundingClientRect().bottom;
   const isMobile = window.innerWidth <= 760;
-  if (isMobile){
-    if (pt.y > panelRect.top - 16){
-      const targetY = top + Math.max(60, (panelRect.top - top) / 2);
-      map.panBy([0, pt.y - targetY], { animate: true, duration: 0.3 });
-    }
-  } else if (pt.x > panelRect.left - 16){
-    const targetX = Math.max(160, panelRect.left / 2);
-    map.panBy([pt.x - targetX, 0], { animate: true, duration: 0.3 });
+  const panelW = panel.offsetWidth || 390;
+  const panelH = panel.offsetHeight || 300;
+  let right = size.x, bottom = size.y;
+  if (isMobile) bottom = Math.max(top + 100, size.y - panelH);
+  else right = Math.max(260, size.x - panelW - 12);
+  const cx = right / 2;
+  const cy = top + (bottom - top) / 2;
+  const comfortable = pt.x > 60 && pt.x < right - 80 && pt.y > top + 40 && pt.y < bottom - 40;
+  if (forceCenter || !comfortable){
+    map.panBy([pt.x - cx, pt.y - cy], { animate: true, duration: 0.3 });
   }
 }
 
@@ -621,6 +628,10 @@ function selectPoi(id, focus = true){
     panel.classList.remove('open');
     panel.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('panel-open');
+    $('#panelBody').innerHTML = '';
+    $('#panelTitle').textContent = '';
+    $('#panelLoc').textContent = '';
+    $('#panelAddr').textContent = '';
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     scheduleDeclutter();
     return;
@@ -635,8 +646,8 @@ function selectPoi(id, focus = true){
   panel.setAttribute('aria-hidden', 'false');
   document.body.classList.add('panel-open');
   history.replaceState(null, '', '#' + id);
-  if (focus) ensureVisible(e.poi);
-  else requestAnimationFrame(() => ensureVisible(e.poi));
+  if (focus) ensureVisible(e.poi, true);
+  else requestAnimationFrame(() => ensureVisible(e.poi, false));
   scheduleDeclutter();
   if (window.gtag) gtag('event', 'map_select_house', { house_id: id, house_type: e.poi.type, district: e.poi.district });
 }

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>청약 소득·자산 자가진단기 | 2026 SH 장기안심 · LH 신혼·신생아 매입임대</title>
-<meta name="description" content="2026년 공고 기준 SH 장기안심주택과 LH 신혼·신생아 매입임대 Ⅰ·Ⅱ형의 소득·총자산·자동차 기준을 바로 계산합니다. 예비신혼부부 2인 가구부터, 출산 자녀 완화 기준까지.">
+<meta name="description" content="2026년 공고 기준 SH 장기안심주택과 LH 신혼·신생아 매입임대 Ⅰ·Ⅱ형의 소득·총자산·자동차 기준을 바로 계산합니다. 기준 공고는 2026.12.14 접수 마감, 다음 공고 준비용 참고 계산기. 예비신혼부부 2인 가구부터, 출산 자녀 완화 기준까지.">
 <link rel="canonical" href="https://app2joy.github.io/housing-calc/">
 <meta name="theme-color" content="#1d4ed8">
 
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="청약 소득·자산 자가진단기">
 <meta property="og:title" content="청약 소득·자산 자가진단기 | 2026 SH·LH 기준">
-<meta property="og:description" content="SH 장기안심 · LH 신혼·신생아 매입임대 Ⅰ·Ⅱ형 소득·총자산·자동차 기준을 3초 만에 확인. 출산 자녀 완화 기준 반영, 입력값은 브라우저 밖으로 나가지 않습니다.">
+<meta property="og:description" content="SH 장기안심 · LH 신혼·신생아 매입임대 Ⅰ·Ⅱ형 소득·총자산·자동차 기준을 3초 만에 확인. 기준 공고 26.12.14 접수 마감(다음 공고 준비용). 출산 자녀 완화 기준 반영, 입력값은 브라우저 밖으로 나가지 않습니다.">
 <meta property="og:url" content="https://app2joy.github.io/housing-calc/">
 <meta property="og:image" content="https://app2joy.github.io/housing-calc/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -280,6 +280,56 @@
   .badge.pass { background: var(--pass-bg); color: var(--pass); }
   .badge.fail { background: var(--fail-bg); color: var(--fail); }
   .badge.na { background: var(--surface-sub); color: var(--text-sub); border: 1px solid var(--border); }
+
+  /* 공고 접수 상태(접수 중 / 마감) 표시 */
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text-sub);
+  }
+  .status-pill[hidden] { display: none; }
+  .status-pill.open { background: var(--pass-bg); color: var(--pass); border-color: transparent; }
+  .status-pill.urgent { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+  .status-strip {
+    max-width: 1040px;
+    margin: 12px auto 0;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--text-sub);
+    border-radius: 12px;
+    font-size: 12.5px;
+    color: var(--text-sub);
+    line-height: 1.5;
+    box-shadow: var(--shadow);
+  }
+  .status-strip b { color: var(--text); font-weight: 700; }
+  .t-status {
+    display: inline-block;
+    margin-left: 5px;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    vertical-align: 1px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text-sub);
+  }
+  .t-status.open { background: var(--pass-bg); color: var(--pass); border-color: transparent; }
+  .t-status.urgent { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
   .bar-bg {
     height: 8px;
     background: var(--surface-sub);
@@ -371,6 +421,7 @@
   details th:first-child, details td:first-child { text-align: left; }
   @media (max-width: 520px) {
     main { padding: 12px; gap: 12px; }
+    .status-strip { margin: 10px 12px 0; padding: 9px 12px; font-size: 12px; }
     .card { padding: 14px; border-radius: 14px; }
     h1 { font-size: 17px; }
     details table { font-size: 10.5px; }
@@ -399,25 +450,30 @@
   </div>
 </header>
 
+<div class="status-strip" id="statusStrip">
+  <span class="status-pill" id="stripPill">공고 상태</span>
+  <span id="stripText"></span>
+</div>
+
 <main>
   <section class="col-inputs">
     <div class="card">
       <h2 class="card-title">1. 청약 유형 선택</h2>
       <div class="tabs" id="typeTabs" role="group" aria-label="청약 유형">
         <button type="button" class="tab-btn active" data-type="sh_newlywed" aria-pressed="true" onclick="selectType('sh_newlywed')">
-          <span class="t-name">SH 장기안심 (신혼)</span>
+          <span class="t-name">SH 장기안심 (신혼)<span class="t-status" data-status="sh_newlywed"></span></span>
           <span class="t-sub">소득 120% · 맞벌이 180% · 2인부터</span>
         </button>
         <button type="button" class="tab-btn" data-type="sh_youth" aria-pressed="false" onclick="selectType('sh_youth')">
-          <span class="t-name">SH 장기안심 (청년·일반)</span>
+          <span class="t-name">SH 장기안심 (청년·일반)<span class="t-status" data-status="sh_youth"></span></span>
           <span class="t-sub">소득 100% · 부동산 2.155억</span>
         </button>
         <button type="button" class="tab-btn" data-type="lh_1" aria-pressed="false" onclick="selectType('lh_1')">
-          <span class="t-name">LH 매입임대 Ⅰ형</span>
+          <span class="t-name">LH 매입임대 Ⅰ형<span class="t-status" data-status="lh_1"></span></span>
           <span class="t-sub">소득 70% · 맞벌이 90% · 총자산 3.45억</span>
         </button>
         <button type="button" class="tab-btn" data-type="lh_2" aria-pressed="false" onclick="selectType('lh_2')">
-          <span class="t-name">LH 매입임대 Ⅱ형</span>
+          <span class="t-name">LH 매입임대 Ⅱ형<span class="t-status" data-status="lh_2"></span></span>
           <span class="t-sub">소득 130% · 맞벌이 200% · 총자산 3.62억</span>
         </button>
       </div>
@@ -545,7 +601,10 @@
 
   <section class="sticky-col">
     <div class="card">
-      <h2 class="card-title">진단 결과 <span class="hint" id="typeLabel">SH 장기안심 (신혼)</span></h2>
+      <h2 class="card-title">
+        <span>진단 결과 <span class="hint" id="typeLabel">SH 장기안심 (신혼)</span></span>
+        <span class="status-pill" id="resultPill"></span>
+      </h2>
 
       <div class="verdict-banner pass" id="verdictBanner">
         <div>
@@ -565,9 +624,9 @@
       <div id="summaryBox" style="display:none; margin-top:10px; padding:10px 12px; background:var(--surface-sub); border:1px solid var(--border); border-radius:10px; font-size:12.5px; white-space:pre-line; user-select:text; -webkit-user-select:text;"></div>
 
       <details>
-        <summary>적용 기준표 안내 (2026년 공고 기준)</summary>
+        <summary>적용 기준표 안내 (2026년 공고 기준) <span class="status-pill" data-deadline="2026-12-14">26.12.14 접수 마감</span></summary>
         <ul>
-          <li><b>SH 2026년 제2차 보증금지원형 장기안심주택</b>(공고일 2026.11.25.)
+          <li><b>SH 2026년 제2차 보증금지원형 장기안심주택</b>(공고일 2026.11.25.) <span class="status-pill" data-deadline="2026-12-14">26.12.14 접수 마감</span>
             <div class="tbl-scroll"><table>
               <tr><th>가구원수</th><th>신혼 120%</th><th>맞벌이 180%</th><th>청년·일반 100%</th></tr>
               <tr><td>1인</td><td>해당 없음</td><td>해당 없음</td><td>457.6만</td></tr>
@@ -578,7 +637,7 @@
             </table></div>
             신혼부부 공급은 2인 가구부터이며, 부동산 2억 1,550만 원·자동차 4,542만 원 이하입니다.
           </li>
-          <li><b>LH 신혼·신생아 매입임대 Ⅰ형</b>(26년 4차, 공고일 2026.12.3.) — 소득 70%(맞벌이 90%) 이하, 총자산 3억 4,500만 원 이하, 자동차 4,542만 원 이하.
+          <li><b>LH 신혼·신생아 매입임대 Ⅰ형</b>(26년 4차, 공고일 2026.12.3.) <span class="status-pill" data-deadline="2026-12-14">26.12.14 접수 마감</span> — 소득 70%(맞벌이 90%) 이하, 총자산 3억 4,500만 원 이하, 자동차 4,542만 원 이하.
             <div class="tbl-scroll"><table>
               <tr><th>가구원수</th><th>70%</th><th>맞벌이 90%</th></tr>
               <tr><td>1인</td><td>343.2만</td><td>419.5만</td></tr>
@@ -588,7 +647,7 @@
               <tr><td>5인</td><td>652.9만</td><td>839.4만</td></tr>
             </table></div>
           </li>
-          <li><b>LH 신혼·신생아 매입임대 Ⅱ형(전세형)</b>(26년 4차, 공고일 2026.12.3.) — 소득 130%(맞벌이 200%) 이하, 총자산 3억 6,200만 원 이하. <b>차량 단독 기준은 없고 차량 가액은 총자산에만 합산</b>됩니다.
+          <li><b>LH 신혼·신생아 매입임대 Ⅱ형(전세형)</b>(26년 4차, 공고일 2026.12.3.) <span class="status-pill" data-deadline="2026-12-14">26.12.14 접수 마감</span> — 소득 130%(맞벌이 200%) 이하, 총자산 3억 6,200만 원 이하. <b>차량 단독 기준은 없고 차량 가액은 총자산에만 합산</b>됩니다.
             <div class="tbl-scroll"><table>
               <tr><th>가구원수</th><th>130%</th><th>맞벌이 200%</th></tr>
               <tr><td>1인</td><td>572.0만</td><td>838.9만</td></tr>
@@ -607,6 +666,7 @@
             </table></div>
             출산 자녀가 있으면 그 이전에 태어난 미성년 자녀도 함께 세어 최대 2자녀로 인정합니다(신청자·배우자와 같은 주민등록표에 등재된 자녀만).
           </li>
+          <li>위 공고는 모두 접수가 마감되어 계산 결과는 <b>다음 공고 준비용 참고값</b>입니다. 새 공고가 올라오면 기준표와 마감일을 함께 갱신합니다.</li>
           <li>입력하신 모든 금액은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다.</li>
         </ul>
       </details>
@@ -615,7 +675,7 @@
 </main>
 
 <footer>
-  최종 확인 2026-12-16 · 출처: LH 26년 4차 신혼·신생아 매입임대 Ⅰ·Ⅱ(전세형) 입주자 모집공고(공고일 2026.12.3.), SH 2026년 제2차 보증금지원형 장기안심주택 공고(공고일 2026.11.25.). 참고용 계산기이며 최종 자격은 공고기관 심사로 정해집니다.
+  최종 확인 2026-12-16 · 기준 공고 26.12.14 접수 마감(다음 공고 준비용 참고) · 출처: LH 26년 4차 신혼·신생아 매입임대 Ⅰ·Ⅱ(전세형) 입주자 모집공고(공고일 2026.12.3.), SH 2026년 제2차 보증금지원형 장기안심주택 공고(공고일 2026.11.25.). 참고용 계산기이며 최종 자격은 공고기관 심사로 정해집니다.
 </footer>
 
 <script>
@@ -623,6 +683,8 @@
 const RULES = {
   sh_newlywed: {
     name: "SH 장기안심 (신혼부부)",
+    notice: "SH 2026년 제2차 보증금지원형 장기안심주택",
+    deadline: "2026-12-14",   /* 접수 마감일 — 새 공고가 나오면 이 값만 바꾸면 배지가 자동으로 바뀝니다 */
     minSize: 2,
     dual: { on: "맞벌이 (180%)", off: "외벌이 (120%)", onPct: "180%", offPct: "120%" },
     income: {
@@ -636,6 +698,8 @@ const RULES = {
   },
   sh_youth: {
     name: "SH 장기안심 (청년·일반)",
+    notice: "SH 2026년 제2차 보증금지원형 장기안심주택",
+    deadline: "2026-12-14",
     minSize: 1,
     dual: null,
     income: {
@@ -648,6 +712,8 @@ const RULES = {
   },
   lh_1: {
     name: "LH 신혼·신생아 매입임대 Ⅰ형",
+    notice: "LH 2026년 4차 신혼·신생아 매입임대 Ⅰ·Ⅱ형(서울)",
+    deadline: "2026-12-14",
     minSize: 1,
     dual: { on: "맞벌이 (90%)", off: "외벌이 (70%)", onPct: "90%", offPct: "70%" },
     income: {
@@ -661,6 +727,8 @@ const RULES = {
   },
   lh_2: {
     name: "LH 신혼·신생아 매입임대 Ⅱ형 (전세형)",
+    notice: "LH 2026년 4차 신혼·신생아 매입임대 Ⅰ·Ⅱ형(서울)",
+    deadline: "2026-12-14",
     minSize: 1,
     dual: { on: "맞벌이 (200%)", off: "외벌이 (130%)", onPct: "200%", offPct: "130%" },
     income: {
@@ -812,8 +880,87 @@ function renderMetric(title, current, limit, note) {
   `;
 }
 
+/* ── 공고 접수 상태 (마감일 ↔ 오늘 날짜 비교) ─────────────────── */
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+function deadlineInfo(iso) {
+  if (!iso) return null;
+  const p = iso.split("-").map(Number);
+  const end = new Date(p[0], p[1] - 1, p[2], 23, 59, 59);
+  const now = new Date();
+  if (now.getTime() > end.getTime()) return { iso, closed: true, days: 0 };
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const endDay = new Date(p[0], p[1] - 1, p[2]);
+  return { iso, closed: false, days: Math.round((endDay - today) / DAY_MS) };
+}
+
+function shortDate(iso) {
+  const p = iso.split("-");
+  return p[0].slice(2) + "." + p[1] + "." + p[2]; /* 2026-12-14 → 26.12.14 */
+}
+
+function statusClass(info) {
+  if (!info) return "";
+  if (info.closed) return "closed";
+  return info.days <= 3 ? "urgent" : "open";
+}
+
+function statusText(info, short) {
+  if (!info) return "";
+  if (short) {
+    if (info.closed) return "마감";
+    return info.days === 0 ? "오늘 마감" : "D-" + info.days;
+  }
+  if (info.closed) return shortDate(info.iso) + " 접수 마감";
+  if (info.days === 0) return "오늘 마감";
+  return "접수 중 · " + shortDate(info.iso) + " 마감";
+}
+
+function renderDeadline() {
+  const rule = RULES[state.type] || {};
+  const info = deadlineInfo(rule.deadline);
+
+  // 유형 탭의 짧은 배지
+  document.querySelectorAll("#typeTabs .t-status").forEach(el => {
+    const r = RULES[el.dataset.status];
+    const i = r ? deadlineInfo(r.deadline) : null;
+    el.textContent = statusText(i, true);
+    el.className = "t-status" + (statusClass(i) ? " " + statusClass(i) : "");
+  });
+
+  // 기준표 안내의 배지
+  document.querySelectorAll("[data-deadline]").forEach(el => {
+    const i = deadlineInfo(el.dataset.deadline);
+    el.textContent = statusText(i, false);
+    el.className = "status-pill" + (statusClass(i) ? " " + statusClass(i) : "");
+  });
+
+  // 진단 결과 카드의 배지
+  const pill = document.getElementById("resultPill");
+  if (info) {
+    pill.textContent = statusText(info, false);
+    pill.className = "status-pill" + (statusClass(info) ? " " + statusClass(info) : "");
+    pill.hidden = false;
+  } else {
+    pill.hidden = true;
+  }
+
+  // 상단 안내 띠
+  const stripPill = document.getElementById("stripPill");
+  const stripText = document.getElementById("stripText");
+  if (info) {
+    stripPill.textContent = statusText(info, false);
+    stripPill.className = "status-pill" + (statusClass(info) ? " " + statusClass(info) : "");
+    stripText.innerHTML = info.closed
+      ? "<b>" + rule.notice + "</b> 기준입니다. 접수는 " + shortDate(info.iso) + " 마감됐고, 기준표·계산기는 다음 공고 준비용으로 그대로 쓸 수 있습니다."
+      : "<b>" + rule.notice + "</b> 기준입니다. " + (info.days === 0 ? "오늘" : shortDate(info.iso)) + "까지 접수합니다.";
+  }
+}
+
 function syncUI() {
   const rule = RULES[state.type];
+
+  renderDeadline();
 
   // 유형·가구원수 등이 바뀌면 옛 요약은 닫는다
   document.getElementById("summaryBox").style.display = "none";
@@ -956,10 +1103,21 @@ function calc() {
 
   const banner = document.getElementById("verdictBanner");
   banner.className = "verdict-banner " + (allPass ? "pass" : "fail");
-  document.getElementById("verdictTitle").textContent = allPass ? "기준 충족 · 신청 가능해요" : "기준 초과 항목이 있어요";
+
+  const dl = deadlineInfo(rule.deadline);
+  const closed = !!(dl && dl.closed);
+  const closeNote = closed
+    ? "기준 공고 접수는 " + shortDate(dl.iso) + " 마감됐습니다. 다음 공고 준비용 참고 결과입니다."
+    : "";
+
+  document.getElementById("verdictTitle").textContent = allPass
+    ? (closed ? "기준 충족 · 참고용" : "기준 충족 · 신청 가능해요")
+    : "기준 초과 항목이 있어요";
   document.getElementById("verdictDesc").textContent = allPass
-    ? "입력하신 소득·자산이 공고 한도 안에 들어옵니다."
-    : "초과된 항목과 여유분 조정이 필요한지 확인해 보세요.";
+    ? (closed ? closeNote : "입력하신 소득·자산이 공고 한도 안에 들어옵니다.")
+    : (closed
+        ? "초과 항목과 여유분 조정이 필요한지 확인해 보세요. " + closeNote
+        : "초과된 항목과 여유분 조정이 필요한지 확인해 보세요.");
   document.getElementById("verdictIcon").textContent = allPass ? "✅" : "⚠️";
 }
 
@@ -969,11 +1127,13 @@ function toggleSummary() {
 
   const { rule, child, carLimit, totalLimit, incomeLimitRaw } = limits();
   const title = document.getElementById("verdictTitle").textContent;
+  const dl = deadlineInfo(rule.deadline);
   const totalInc = Number(inc1.value) + Number(inc2.value);
   const sumCar = Number(car1.value) + Number(car2.value);
   const totalAsset = Math.max(0, Number(realEstate.value) + Number(deposit.value) + Number(savings.value) + sumCar - Number(debt.value));
   const lines = [
     `[${rule.name}] ${title}`,
+    dl ? `- 기준 공고: ${rule.notice} (${statusText(dl, false)})` : null,
     `- 가구원수: ${state.size}인` + (rule.dual ? ` · ${state.dual ? "맞벌이" : "외벌이"}` : ""),
     rule.birth ? `- 2023.3.28. 이후 출생 자녀: ${child === 0 ? "없음" : child === 1 ? "1명" : "2명 이상"}` : null,
     incomeLimitRaw ? `- 월소득 합계: ${totalInc}만 원 / 기준 ${fmt1(incomeLimitRaw)} 이하` : null,

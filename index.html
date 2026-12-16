@@ -578,7 +578,7 @@ const RULES = {
   sh_newlywed: {
     name: "SH 장기안심 (신혼부부)",
     minSize: 2,
-    dual: { on: "맞벌이 (180%)", off: "외벌이 (120%)" },
+    dual: { on: "맞벌이 (180%)", off: "외벌이 (120%)", onPct: "180%", offPct: "120%" },
     income: {
       single: { 2: 762.6, 3: 980.2, 4: 1056.3, 5: 1119.2 },
       dual:   { 2: 1114.6, 3: 1470.3, 4: 1584.4, 5: 1678.9 }
@@ -603,7 +603,7 @@ const RULES = {
   lh_1: {
     name: "LH 신혼·신생아 매입임대 Ⅰ형",
     minSize: 1,
-    dual: { on: "맞벌이 (90%)", off: "외벌이 (70%)" },
+    dual: { on: "맞벌이 (90%)", off: "외벌이 (70%)", onPct: "90%", offPct: "70%" },
     income: {
       single: { 1: 343.2, 2: 469.3, 3: 571.8, 4: 616.2, 5: 652.9 },
       dual:   { 1: 419.5, 2: 586.6, 3: 735.2, 4: 792.2, 5: 839.4 }
@@ -616,7 +616,7 @@ const RULES = {
   lh_2: {
     name: "LH 신혼·신생아 매입임대 Ⅱ형 (전세형)",
     minSize: 1,
-    dual: { on: "맞벌이 (200%)", off: "외벌이 (130%)" },
+    dual: { on: "맞벌이 (200%)", off: "외벌이 (130%)", onPct: "200%", offPct: "130%" },
     income: {
       single: { 1: 572.0, 2: 821.3, 3: 1061.9, 4: 1144.3, 5: 1212.5 },
       dual:   { 1: 838.9, 2: 1231.9, 3: 1633.7, 4: 1760.4, 5: 1865.4 }
@@ -673,6 +673,11 @@ function fmt(n) { return Math.round(n).toLocaleString("ko-KR") + "만 원"; }
 function fmt1(n) {
   return (Math.round(n * 10) / 10).toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "만 원";
 }
+/* 정수면 그대로, 소수점이 있으면 소수 첫째 자리까지 (소득 한도는 469.3만 원처럼 표기) */
+function fmtN(n) {
+  const r = Math.round(n * 10) / 10;
+  return Number.isInteger(r) ? fmt(r) : fmt1(r);
+}
 
 function limits() {
   const rule = RULES[state.type];
@@ -691,12 +696,12 @@ function renderMetric(title, current, limit, note) {
     <div class="metric">
       <div class="metric-top">
         <span class="metric-name">${title}</span>
-        <span class="badge ${ok ? 'pass' : 'fail'}">${ok ? '충족 · ' + fmt(diff) + ' 여유' : '초과 · ' + fmt(diff) + ' 초과'}</span>
+        <span class="badge ${ok ? 'pass' : 'fail'}">${ok ? '충족 · ' + fmtN(diff) + ' 여유' : '초과 · ' + fmtN(diff) + ' 초과'}</span>
       </div>
       <div class="bar-bg"><div class="bar-fill ${ok ? 'pass' : 'fail'}" style="width:${pct}%"></div></div>
       <div class="metric-sub">
-        <span class="num">현재 ${fmt(current)}</span>
-        <span class="num">기준 ${fmt(limit)} 이하</span>
+        <span class="num">현재 ${fmtN(current)}</span>
+        <span class="num">기준 ${fmtN(limit)} 이하</span>
       </div>
       ${note ? `<div class="metric-note">${note}</div>` : ''}
     </div>
@@ -789,8 +794,8 @@ function calc() {
 
   // 1) 소득
   if (incomeLimitRaw) {
-    const dualTxt = rule.dual ? (state.dual ? "맞벌이" : "외벌이") : "100%";
-    const pctTxt = rule.dual ? (state.dual ? rule.dual.on.replace(/[^0-9%]/g, "").replace("만", "") : rule.dual.off.replace(/[^0-9%]/g, "")) : "100%";
+    const dualTxt = rule.dual ? (state.dual ? "맞벌이" : "외벌이") : "일반";
+    const pctTxt = rule.dual ? (state.dual ? rule.dual.onPct : rule.dual.offPct) : "100%";
     if (totalInc > incomeLimitRaw) allPass = false;
     html += renderMetric(
       `월평균 합산 소득 (${state.size}인 · ${dualTxt})`,
@@ -811,7 +816,7 @@ function calc() {
     html += renderMetric(
       "총자산 (부동산 + 차량 + 보증금 + 금융 − 부채)",
       totalAsset, totalLimit,
-      birthNote ? `${birthNote} · 기본 3억 ${state.type === 'lh_1' ? '4,500' : '6,200'}만 → ${fmt(totalLimit).replace('만 원', '만')}` : "자동차 2대 가액까지 모두 합산"
+      birthNote ? `${birthNote} · 기본 ${fmt(rule.totalAssetMax)} → ${fmt(totalLimit)}` : "자동차 2대 가액까지 모두 합산"
     );
   }
 

@@ -9,6 +9,15 @@
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1d4ed8">
 
+<!-- Google Analytics 4 (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PESCXLC4MK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PESCXLC4MK');
+</script>
+
 <!-- 검색엔진 구조화 데이터 -->
 <script type="application/ld+json">
 {
@@ -790,7 +799,17 @@ function saveState() {
   localStorage.setItem("hc2_child", String(state.child));
 }
 
-function selectType(t) { state.type = t; saveState(); syncUI(); }
+/* GA4 이벤트 헬퍼: gtag가 없거나 로드 전이면 조용히 건너뜀 */
+function track(name, params) {
+  if (typeof gtag === "function") gtag("event", name, params || {});
+}
+
+function selectType(t) {
+  state.type = t;
+  saveState();
+  syncUI();
+  track("select_housing_type", { housing_type: t });
+}
 function setSize(n) { state.size = n; saveState(); syncUI(); }
 function setDual(d) { state.dual = d; saveState(); syncUI(); }
 function setChild(c) { state.child = c; saveState(); syncUI(); }
@@ -801,6 +820,7 @@ function setQuickIncome(a, b) {
   if (RULES[state.type].dual) state.dual = (a > 0 && b > 0);
   saveState();
   syncUI();
+  track("apply_example", { income1: a, income2: b });
 }
 
 function resetForm() {
@@ -861,6 +881,7 @@ function onResetClick() {
     resetPhase = "idle";
     resetForm();
     paintResetBtn();
+    track("reset_inputs");
     return;
   }
   resetPhase = "wait";

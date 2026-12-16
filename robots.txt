@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://app2joy.github.io/housing-calc/sitemap.xml

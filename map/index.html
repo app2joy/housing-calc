@@ -51,6 +51,17 @@
 }
 </script>
 
+<!-- 사이트 이름(구글 검색 결과 사이트명) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "청약 소득·자산 자가진단기",
+  "alternateName": ["청약 자가진단기", "SH·LH 청약 계산기"],
+  "url": "https://app2joy.github.io/housing-calc/"
+}
+</script>
+
 <!-- 공유 미리보기 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="서울 청약 주택 위치 지도">
@@ -68,7 +79,11 @@
 <meta name="twitter:title" content="서울 청약 주택 위치 지도 | LH 신혼·신생아 매입임대 Ⅰ·Ⅱ">
 <meta name="twitter:description" content="LH 26년 4차 신혼·신생아 매입임대 Ⅰ·Ⅱ형 서울 공급주택 107개 건물을 무료 지도에 표시.">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M32 13 52 29v22H38V39H26v12H12V29z' fill='%23ffffff'/%3E%3Cpath d='M40 20.5 52 29H28z' fill='%23bfdbfe'/%3E%3C/svg%3E">
+<!-- 파비콘 (구글 검색 파비콘은 48의 배수 정사각형 PNG·ICO를 요구) -->
+<link rel="icon" href="/housing-calc/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/housing-calc/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/housing-calc/favicon-192.png">
+<link rel="apple-touch-icon" href="/housing-calc/apple-touch-icon.png">
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>

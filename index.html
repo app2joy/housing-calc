@@ -1582,6 +1582,13 @@ function calc() {
         : "초과된 항목과 여유분 조정이 필요한지 확인해 보세요." + openNote);
   document.getElementById("verdictIcon").textContent = allPass ? "✅" : "⚠️";
 
+  /* 입력한 가구원 수가 이 공고의 허용 범위를 벗어나 보정된 경우 그 사실을 알린다 */
+  if (state.size !== curSize) {
+    const descEl = document.getElementById("verdictDesc");
+    descEl.textContent = "이 공고는 " + curSize + "인 기준으로 계산했습니다(입력 " + state.size + "인). "
+      + descEl.textContent;
+  }
+
   renderCmp();
 }
 

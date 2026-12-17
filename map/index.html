@@ -147,6 +147,9 @@
     background-repeat:no-repeat;background-position:9px center;background-size:14px}
   .search-input:focus{border-color:#93c5fd;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
   .search-input::placeholder{color:#9ca3af}
+  /* 브라우저 기본 ✕를 숨긴다(사이트의 지우기 버튼과 겹침) */
+  .search-input::-webkit-search-cancel-button,
+  .search-input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
   .search-clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;color:#9ca3af;font-size:15px;cursor:pointer;padding:2px 5px;line-height:1;display:none}
   .search-clear.show{display:block}
   .search-suggest{position:absolute;top:calc(100% + 4px);left:0;right:0;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);max-height:290px;overflow:auto;display:none;z-index:1300}
@@ -169,6 +172,8 @@
   .legend-swatch.i{background:var(--i)}
   .legend-swatch.ii{background:var(--ii)}
   .legend-note{font-size:10.5px;color:var(--sub);font-weight:500}
+  .legend-link{display:inline-block;margin-top:2px;padding:4px 0;font-size:10.5px;font-weight:700;color:#1d4ed8;text-decoration:none;line-height:1.2}
+  .legend-link:hover{text-decoration:underline}
 
   /* ---------- 지도 POI 핀 + 이름 라벨 ---------- */
   .poi-marker{background:none!important;border:0!important;overflow:visible!important}
@@ -231,17 +236,17 @@
     .brand-mark{width:26px;height:26px;border-radius:7px}
     .brand-mark svg{width:17px;height:17px}
     .brand h1{font-size:13.5px}
-    .brand p{font-size:10px;max-width:52vw;margin-top:1px}
+    .brand p{font-size:10px;max-width:none;margin-top:1px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
     .top-actions{gap:5px}
-    .btn-ghost{padding:4px 8px;font-size:10.5px}
+    .btn-ghost{padding:5px 9px;font-size:11px;min-height:28px}
     .result-count{font-size:10px}
     .controls-row{gap:5px}
     .chips{gap:4px;flex:1 1 100%}
-    .chip{padding:4px 2px;font-size:10.5px;gap:4px;flex:1 1 0;justify-content:center}
-    .chip .cnt{font-size:9.5px}
-    .filter-select{height:26px;font-size:11px;flex:1 1 0;max-width:46%;min-width:0;padding:0 22px 0 8px;background-position:right 6px center}
+    .chip{padding:6px 3px;font-size:11px;gap:4px;flex:1 1 0;justify-content:center;min-height:30px}
+    .chip .cnt{font-size:10px}
+    .filter-select{height:30px;font-size:11.5px;flex:1 1 0;max-width:46%;min-width:0;padding:0 22px 0 8px;background-position:right 6px center}
     .search-wrap{flex:1 1 0;min-width:0;max-width:none;margin-left:0}
-    .search-input{height:26px;font-size:11.5px;padding:0 24px 0 26px;background-position:8px center;background-size:13px}
+    .search-input{height:30px;font-size:12px;padding:0 28px 0 26px;background-position:8px center;background-size:13px}
     .site-nav-inner{padding:0 8px;gap:2px}
     .site-nav-link{padding:0 10px;font-size:12.5px}
     .legend{left:8px;bottom:calc(31px + env(safe-area-inset-bottom));padding:6px 8px;font-size:10.5px}
@@ -782,7 +787,7 @@ function buildFilterUI(){
 
   $('#legend').innerHTML = TYPES.map(t =>
     `<div class="legend-item"><span class="legend-swatch" style="background:${esc(t.color)}"></span>${esc(t.label)}</div>`
-  ).join('') + '<div class="legend-note">핀 옆 라벨 = 주택명 · 탭하면 상세</div>';
+  ).join('') + '<div class="legend-note">핀 옆 라벨 = 주택명 · 탭하면 상세</div>' + '<a class="legend-link" href="../privacy/">개인정보·쿠키·출처</a>';
 
   const districts = Array.from(new Set(POIS.map(p => p.district))).sort((a, b) => a.localeCompare(b, 'ko'));
   const sel = $('#districtSel');

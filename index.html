@@ -567,8 +567,25 @@
     details table { font-size: 10.5px; }
     details th, details td { padding: 3px 5px; }
     .verdict-title { font-size: 16px; }
-    .quick-chips .chip { font-size: 11px; padding: 5px 8px; }
+    .quick-chips .chip { font-size: 11px; padding: 6px 9px; min-height: 30px; }
+    /* 좁은 화면: 머리글은 따라오지 않게 해 결과·입력이 먼저 보이게 한다 */
+    header { position: static; padding: 14px 16px 12px; }
+    .subtitle { font-size: 12px; }
+    .card-title { flex-wrap: wrap; row-gap: 2px; }
+    /* 손가락 터치 영역: 필터·구간 버튼 32px 이상 */
+    .fchip { min-height: 32px; padding: 6px 12px; }
+    .seg button { min-height: 38px; }
+    .notice-list { max-height: 300px; }
+    details a { display: inline-block; padding: 5px 0; }
+    footer { padding: 2px 16px 10px; }
   }
+  .notice-cue {
+    display: none;
+    margin-top: 2px;
+    font-size: 10.5px;
+    color: var(--text-sub);
+  }
+  .notice-cue.show { display: block; }
   footer {
     max-width: 1040px;
     margin: 0 auto;
@@ -576,7 +593,27 @@
     font-size: 11.5px;
     color: var(--text-sub);
     line-height: 1.6;
+    word-break: keep-all;
   }
+  footer p { margin: 0 0 6px; }
+  .foot-meta { font-weight: 600; }
+  .foot-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 0 0 8px;
+  }
+  .foot-box b { color: var(--text); }
+  .foot-box a, .foot-links a { color: var(--primary); font-weight: 700; text-decoration: none; }
+  .foot-box a { display: inline-block; padding: 4px 0; }
+  .foot-box a:hover, .foot-links a:hover { text-decoration: underline; }
+  footer details { margin-top: 0; }
+  footer details summary { padding: 4px 0; }
+  footer details ul { padding-left: 15px; }
+  footer details li { margin-bottom: 4px; word-break: keep-all; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0 0 4px; font-size: 11.5px; }
+  .foot-links a { display: inline-block; padding: 5px 0; }
 
   /* ---------- 공통 상단 네비게이션 (계산기 · 지도) ---------- */
   :root { --site-nav-h: 46px; }
@@ -672,6 +709,7 @@
           <button type="button" class="fchip" data-ag="LH" aria-pressed="false" onclick="setFilter('agency','LH')">LH</button>
         </div>
         <div class="notice-list" id="noticeList" role="group" aria-label="공고 선택"></div>
+        <div class="notice-cue" id="noticeCue" aria-hidden="true"></div>
       </div>
 
       <div class="field">
@@ -841,7 +879,30 @@
 </main>
 
 <footer>
-  최종 확인 2026-12-18 · 2026년 공고 7건(SH 3 · LH 4) 기준 · 출처: LH 26년 4차 신혼·신생아 매입임대 Ⅰ·Ⅱ·청년 매입임대(공고일 2026.12.3.), LH 행복주택 서울삼전·강동천호·LH수서1·2(2026.11.19.), SH 2026년 제2차 보증금지원형 장기안심주택(2026.11.25.), SH 제8차 장기전세주택2 미리내집(2026.8.21.), SH 2026년 국민임대(2026.8.20.). 참고용 계산기이며 최종 자격은 공고기관 심사로 정해집니다.
+  <p class="foot-meta">최종 확인 2026-12-18 · 2026년 공고 7건(SH 3 · LH 4) 기준 · 참고용 자가진단 도구</p>
+
+  <div class="foot-box" id="privacyNote">
+    <b>개인정보·쿠키</b> 입력한 소득·자산·차량 금액은 브라우저 안에서만 계산되고 서버로 전송되거나 저장되지 않습니다.
+    방문 통계를 위해 Google Analytics(GA4) 쿠키만 쓰고 있으며 입력값은 여기에도 포함되지 않습니다.
+    브라우저 설정에서 쿠키·추적을 차단해도 계산 결과는 그대로 나옵니다.
+    <a href="./privacy/">자세히 보기</a>
+  </div>
+
+  <details>
+    <summary>기준표 출처 (SH·LH 공개 입주자모집공고문)</summary>
+    <ul id="sourceList"></ul>
+    <p style="margin:6px 0 0;">
+      기준표는 SH 서울주택도시공사·LH 한국토지주택공사가 공개한 입주자모집공고문을 옮긴 것으로,
+      두 기관과 제휴하거나 공식 승인을 받은 <b>비공식 참고용 자가진단 도구</b>입니다.
+      최종 자격은 공고문 원문과 공고기관 심사로 정해집니다.
+    </p>
+  </details>
+
+  <div class="foot-links">
+    <a href="./privacy/">개인정보 처리·쿠키 안내</a>
+    <a href="./privacy/#sources">출처·저작권</a>
+    <a href="./privacy/#contact">문의</a>
+  </div>
 </footer>
 
 <script>
@@ -932,9 +993,11 @@ function paintPicker() {
   });
 
   const list = document.getElementById("noticeList");
+  const cue = document.getElementById("noticeCue");
   const vis = visibleKeys();
   if (!vis.length) {
     list.innerHTML = '<div class="ncard-empty">조건에 맞는 공고가 없습니다.<br><button type="button" class="fchip" onclick="resetFilter()">필터 해제</button></div>';
+    if (cue) { cue.textContent = ""; cue.classList.remove("show"); }
     return;
   }
   list.innerHTML = vis.map(k => {
@@ -946,6 +1009,12 @@ function paintPicker() {
         </button>`;
   }).join("");
   renderDeadline();
+  /* 목록이 잘려 스크롤이 생기면 넘겨 볼 수 있다는 것을 알려 준다 */
+  if (cue) {
+    const scrolls = list.scrollHeight > list.clientHeight + 4;
+    cue.textContent = scrolls ? `공고 ${vis.length}개 · 목록 안에서 위아래로 넘겨 보세요` : "";
+    cue.classList.toggle("show", scrolls);
+  }
 }
 
 function setFilter(kind, val) {
@@ -1045,6 +1114,23 @@ function renderDetails() {
   document.getElementById("detailsList").innerHTML = lis.join("");
 }
 
+/* 하단 “기준표 출처” 목록: notices.json의 source(공고문 링크)에서 그대로 만든다 */
+function renderSources() {
+  const ul = document.getElementById("sourceList");
+  if (!ul) return;
+  const seen = {};
+  ul.innerHTML = NOTICES.map(n => {
+    const s = n.source || {};
+    const label = s.label || n.title;
+    const key = label + "|" + (s.url || "");
+    if (seen[key]) return "";
+    seen[key] = true;
+    const date = String(n.published || "").replace(/-/g, ".");
+    const link = s.url ? ` — <a href="${esc(s.url)}" target="_blank" rel="noopener">공고문 보기</a>` : "";
+    return `<li>${esc(label)}${date ? ` (공고일 ${esc(date)})` : ""}${link}</li>`;
+  }).join("");
+}
+
 /* 기준표·공고를 불러와 화면을 시작한다 */
 async function init() {
   try {
@@ -1063,6 +1149,7 @@ async function init() {
     if (!RULES[state.type]) state.type = Object.keys(RULES)[0];
     paintPicker();
     renderDetails();
+    renderSources();
     syncUI();
   } catch (e) {
     const pill = document.getElementById("stripPill");

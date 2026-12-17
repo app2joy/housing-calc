@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>서울 청약 주택 위치 지도 | LH 신혼·신생아 매입임대 Ⅰ·Ⅱ</title>
-<meta name="description" content="LH 26년 4차 신혼·신생아 매입임대 Ⅰ·Ⅱ형 서울 공급주택 107개 건물을 무료 OpenStreetMap 지도에 표시합니다. 주택명 라벨, 유형·자치구 필터, 호별 전용면적·보증금·월임대료를 한눈에 확인하세요.">
+<title>서울 청약 주택 위치 지도 | 2026 SH·LH 공공임대 공고 5건</title>
+<meta name="description" content="2026년 SH·LH 공공임대 공고 5건(LH 신혼·신생아 매입임대 Ⅰ·Ⅱ, 청년 매입임대, 행복주택, SH 장기전세2 미리내집, 국민임대)의 서울 공급주택을 무료 OpenStreetMap 지도에 표시합니다. 공고 선택, 유형·자치구 필터, 전용면적·보증금·월임대료를 한눈에 확인하세요.">
 <link rel="canonical" href="https://app2joy.github.io/housing-calc/map/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1d4ed8">
@@ -26,9 +26,9 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "서울 청약 주택 위치 지도 (LH 신혼·신생아 매입임대 Ⅰ·Ⅱ)",
+  "name": "서울 청약 주택 위치 지도 (2026 SH·LH 공공임대 공고)",
   "url": "https://app2joy.github.io/housing-calc/map/",
-  "description": "LH 26년 4차 신혼·신생아 매입임대 Ⅰ·Ⅱ형 서울 공급주택을 무료 OpenStreetMap 지도에 표시하고, 주택명 라벨과 호별 임대조건을 확인할 수 있는 지도.",
+  "description": "2026년 SH·LH 공공임대 공고 5건의 서울 공급주택을 무료 OpenStreetMap 지도에 표시하고, 공고별 유형·자치구 필터와 전용면적·보증금·월임대료를 확인할 수 있는 지도.",
   "applicationCategory": "TravelApplication",
   "applicationSubCategory": "공공임대주택 위치 지도",
   "operatingSystem": "Any",
@@ -42,10 +42,11 @@
     "priceCurrency": "KRW"
   },
   "featureList": [
-    "LH 신혼·신생아 매입임대 Ⅰ·Ⅱ형 서울 공급주택 위치 표시",
+    "2026년 SH·LH 공공임대 공고 5건 공급주택 위치 표시",
+    "공고 선택 드롭다운으로 공고별 지도 전환",
     "지도 위 주택명 영구 라벨 표시",
-    "유형(Ⅰ·Ⅱ형)·자치구 필터 및 주택명 검색",
-    "호별 전용면적·보증금·월임대료 확인",
+    "공고별 유형·자치구 필터 및 주택명 검색",
+    "전용면적·보증금·월임대료 확인",
     "카카오맵·네이버지도 길찾기 링크"
   ]
 }
@@ -65,19 +66,19 @@
 <!-- 공유 미리보기 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="서울 청약 주택 위치 지도">
-<meta property="og:title" content="서울 청약 주택 위치 지도 | LH 신혼·신생아 매입임대 Ⅰ·Ⅱ">
-<meta property="og:description" content="LH 26년 4차 신혼·신생아 매입임대 Ⅰ·Ⅱ형 서울 공급주택 107개 건물을 무료 지도에 표시. 주택명 라벨과 호별 전용면적·보증금·월임대료를 확인하세요.">
+<meta property="og:title" content="서울 청약 주택 위치 지도 | 2026 SH·LH 공공임대 공고 5건">
+<meta property="og:description" content="2026년 SH·LH 공공임대 공고 5건의 서울 공급주택을 무료 지도에 표시. 공고 선택, 유형·자치구 필터, 전용면적·보증금·월임대료를 확인하세요.">
 <meta property="og:url" content="https://app2joy.github.io/housing-calc/map/">
 <meta property="og:image" content="https://app2joy.github.io/housing-calc/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="서울 청약 주택 위치 지도 — LH 신혼·신생아 매입임대 Ⅰ·Ⅱ형 공급주택">
+<meta property="og:image:alt" content="서울 청약 주택 위치 지도 — 2026 SH·LH 공공임대 공급주택">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://app2joy.github.io/housing-calc/og-image.png">
-<meta name="twitter:title" content="서울 청약 주택 위치 지도 | LH 신혼·신생아 매입임대 Ⅰ·Ⅱ">
-<meta name="twitter:description" content="LH 26년 4차 신혼·신생아 매입임대 Ⅰ·Ⅱ형 서울 공급주택 107개 건물을 무료 지도에 표시.">
+<meta name="twitter:title" content="서울 청약 주택 위치 지도 | 2026 SH·LH 공공임대 공고 5건">
+<meta name="twitter:description" content="2026년 SH·LH 공공임대 공고 5건의 서울 공급주택을 무료 지도에 표시.">
 
 <!-- 파비콘 (구글 검색 파비콘은 48의 배수 정사각형 PNG·ICO를 요구) -->
 <link rel="icon" href="/housing-calc/favicon.ico" sizes="any">
@@ -133,13 +134,11 @@
   .chip:hover{background:#f9fafb}
   .chip.active{background:var(--c,#111827);color:#fff;border-color:var(--c,#111827)}
   .chip.active .cnt{color:#d1d5db}
-  .chip[data-type="I"].active{background:var(--i);border-color:var(--i)}
-  .chip[data-type="II"].active{background:var(--ii);border-color:var(--ii)}
   .filter-select{border:1px solid var(--border);border-radius:10px;background:#fff;padding:0 26px 0 10px;font-size:12.5px;font-weight:600;color:#374151;appearance:none;-webkit-appearance:none;height:30px;max-width:250px;cursor:pointer;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.2 6 7.8l3.5-3.6' fill='none' stroke='%236b7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat:no-repeat;background-position:right 8px center;background-size:11px}
   .filter-select:focus{outline:none;border-color:#93c5fd;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
-  .notice-select{flex:0 1 auto;max-width:100%}
+  .notice-select{flex:0 1 auto;max-width:min(380px,100%);text-overflow:ellipsis}
   .notice-select[hidden]{display:none}
   .search-wrap{position:relative;flex:1 1 190px;min-width:160px;max-width:330px;margin-left:auto}
   .search-input{width:100%;height:30px;border:1px solid var(--border);border-radius:10px;padding:0 28px 0 30px;font-size:12.5px;background:#fff;color:var(--text);outline:none;
@@ -162,8 +161,6 @@
   .suggest-sub{font-size:11px;color:var(--sub);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .suggest-empty{padding:12px;font-size:12px;color:var(--sub);text-align:center}
   .type-pill{font-size:10px;font-weight:800;padding:2px 5px;border-radius:5px;flex:none;line-height:1.25}
-  .type-pill.I{background:var(--i-soft);color:#1d4ed8}
-  .type-pill.II{background:var(--ii-soft);color:#c2410c}
 
   /* ---------- 범례 ---------- */
   .legend{position:fixed;left:12px;bottom:26px;z-index:900;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:12px;box-shadow:0 2px 10px rgba(17,24,39,.12);padding:8px 10px;font-size:11.5px;color:#374151;display:flex;flex-direction:column;gap:5px;line-height:1.2}
@@ -178,10 +175,8 @@
   /* ---------- 지도 POI 핀 + 이름 라벨 ---------- */
   .poi-marker{background:none!important;border:0!important;overflow:visible!important}
   .poi-dot{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-sizing:border-box;background:var(--i);box-shadow:0 1px 4px rgba(0,0,0,.45);transition:width .12s,height .12s,left .12s,top .12s}
-  .poi-marker.type-II .poi-dot{background:var(--ii)}
   .poi-label{position:absolute;left:0;top:0;transform:translate(8px,-50%);white-space:nowrap;font-size:11px;font-weight:700;line-height:1.15;letter-spacing:-.02em;color:#111827;background:rgba(255,255,255,.96);border:1px solid #cbd5e1;border-radius:6px;padding:2px 5px 2px 4px;box-shadow:0 1px 4px rgba(15,23,42,.2);cursor:pointer;user-select:none;-webkit-user-select:none;display:inline-flex;align-items:center;gap:4px;pointer-events:auto}
   .poi-label::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--c,var(--i));flex:none;display:inline-block}
-  .poi-marker.type-II .poi-label::before{background:var(--ii)}
   .poi-marker.label-hidden .poi-label{opacity:0;pointer-events:none}
   .poi-label{transition:opacity .12s ease}
   .poi-marker:hover{z-index:100000!important}
@@ -194,7 +189,7 @@
   #map[data-zoom="mid"] .poi-label{font-size:10px;padding:1.5px 4px 1.5px 3.5px;gap:3.5px}
 
   /* ---------- 상세 패널 ---------- */
-  .panel{position:fixed;z-index:1200;top:calc(var(--site-nav-h) + var(--topbar-h) + 10px);right:12px;bottom:14px;width:min(390px,calc(100vw - 24px));background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(15,23,42,.25);border:1px solid rgba(17,24,39,.08);display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));transition:transform .22s ease,opacity .2s ease;opacity:0;pointer-events:none;overflow:hidden}
+  .panel{position:fixed;z-index:1200;top:calc(var(--site-nav-h) + var(--topbar-h) + 10px);right:12px;bottom:14px;width:min(420px,calc(100vw - 24px));background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(15,23,42,.25);border:1px solid rgba(17,24,39,.08);display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));transition:transform .22s ease,opacity .2s ease;opacity:0;pointer-events:none;overflow:hidden}
   .panel.open{transform:none;opacity:1;pointer-events:auto}
   .panel-head{padding:14px 16px 12px;border-bottom:1px solid var(--border);position:relative;background:linear-gradient(180deg,#fff,#f8fafc);flex:none}
   .panel-close{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:14px;color:#6b7280;line-height:1;display:grid;place-items:center}
@@ -212,14 +207,15 @@
   .cond-box label{font-size:11px;font-weight:700;color:#4b5563;white-space:nowrap}
   .cond-box select{flex:1;border:1px solid #d1d5db;border-radius:8px;background:#fff;font-size:12px;font-weight:600;padding:5px 8px;min-width:0;color:#111827}
   .units-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .units{width:100%;border-collapse:collapse;font-size:11.5px}
-  .units th{font-size:10.5px;color:var(--sub);font-weight:700;text-align:left;padding:0 4px 5px;border-bottom:1px solid var(--border);white-space:nowrap}
-  .units td{padding:7px 4px;border-bottom:1px solid #f1f5f9;vertical-align:top;line-height:1.3;white-space:nowrap}
+  .units{width:100%;border-collapse:collapse;font-size:11px}
+  .units th{font-size:10.5px;color:var(--sub);font-weight:700;text-align:left;padding:0 3px 5px;border-bottom:1px solid var(--border);white-space:nowrap}
+  .units td{padding:7px 3px;border-bottom:1px solid #f1f5f9;vertical-align:top;line-height:1.3;white-space:nowrap}
   .units th.num,.units td.num{text-align:right;font-variant-numeric:tabular-nums}
   .unit-ho{font-weight:800;font-size:12px}
-  .unit-sub{display:block;font-size:10px;color:var(--sub);font-weight:500;margin-top:1px}
-  .unit-dep{font-weight:700;font-size:11.5px}
-  .unit-rent{font-size:11.5px}
+  .unit-sub{display:block;font-size:9.5px;color:var(--sub);font-weight:500;margin-top:1px}
+  .unit-dep{font-weight:700;font-size:11px}
+  .unit-rent{font-size:11px}
+  .units-hint{font-size:10.5px;color:#6b7280;margin:6px 0 0;line-height:1.4}
   .links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 8px}
   .link-btn{display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;border-radius:10px;padding:10px 6px;font-size:12px;font-weight:800;border:1px solid transparent;white-space:nowrap}
   .link-kakao{background:#fee500;color:#191600}
@@ -260,7 +256,10 @@
     .panel-title{font-size:18px}
     .panel-body{padding:10px 14px 18px}
     .stat b{font-size:12px}
-    .units td{padding:6px 3px}
+    .units{font-size:10.5px}
+    .units th{padding:0 2px 5px}
+    .units td{padding:6px 2px}
+    .unit-dep,.unit-rent{font-size:10.5px}
   }
 </style>
 </head>
@@ -282,7 +281,7 @@
         </span>
         <div>
           <h1>서울 청약 주택 위치 지도</h1>
-          <p id="brandSub">LH 26년 4차 신혼·신생아 매입임대 Ⅰ·Ⅱ · 2026.12.03 공고 · 무료 지도</p>
+          <p id="brandSub">2026 SH·LH 공공임대 공급주택 · 무료 지도</p>
         </div>
       </div>
       <div class="top-actions">
@@ -358,13 +357,13 @@ function fmtDeposit(n){
 }
 function fmtDepositRange(min, max){
   if (min == null) return '-';
-  if (min === max) return fmtDeposit(min);
+  if (max == null || min === max) return fmtDeposit(min);
   return fmtDeposit(min).replace(/ 원$/, '') + '~' + fmtDeposit(max);
 }
 function fmtRent(n){ return n == null ? '-' : fmtNum(n) + '원'; }
 function fmtRentRange(min, max){
   if (min == null) return '-';
-  if (min === max) return fmtRent(min);
+  if (max == null || min === max) return fmtRent(min);
   return fmtNum(min) + '~' + fmtNum(max) + '원';
 }
 function fmtArea(v){ return (Math.round(v * 100) / 100).toString(); }
@@ -387,11 +386,20 @@ function condOptions(type){
   return (t && t.conditions) ? t.conditions : [];
 }
 function termsFor(unit, cond){
-  const t = unit.terms[cond.terms] || {};
-  return {
-    deposit: cond.conv ? t.convDeposit : t.deposit,
-    rent: cond.conv ? t.convRent : t.rent
-  };
+  const t = (unit.terms && unit.terms[cond.terms]) || {};
+  let deposit, depositMax, rent, rentMax;
+  if (cond.conv){
+    deposit = t.convDeposit != null ? t.convDeposit : (t.convDepositMin != null ? t.convDepositMin : null);
+    depositMax = t.convDepositMax != null ? t.convDepositMax : (t.convDeposit != null ? t.convDeposit : null);
+    rent = t.convRent != null ? t.convRent : (t.convRentMin != null ? t.convRentMin : null);
+    rentMax = t.convRentMax != null ? t.convRentMax : (t.convRent != null ? t.convRent : null);
+  } else {
+    deposit = t.deposit != null ? t.deposit : (t.depositMin != null ? t.depositMin : null);
+    depositMax = t.depositMax != null ? t.depositMax : (t.deposit != null ? t.deposit : null);
+    rent = t.rent != null ? t.rent : (t.rentMin != null ? t.rentMin : null);
+    rentMax = t.rentMax != null ? t.rentMax : (t.rent != null ? t.rent : null);
+  }
+  return { deposit, depositMax, rent, rentMax };
 }
 
 const state = {
@@ -451,7 +459,22 @@ function buildMarkers(){
 
 /* ---------- 필터 ---------- */
 function searchText(p){
-  return [p.label, p.name, p.complex, p.district, p.neighborhood, p.address].join(' ').toLowerCase();
+  return [p.label, p.name, p.complex, p.groupName, p.typeLabel, p.district, p.neighborhood, p.address].join(' ').toLowerCase();
+}
+/* 지구·단지 묶음 공급(SH 국민임대)은 묶음 합계를 한 번만 센다 */
+function totalHouseholds(list){
+  const seenGroups = new Set();
+  let total = 0;
+  for (const p of list){
+    if (p.group){
+      if (seenGroups.has(p.group)) continue;
+      seenGroups.add(p.group);
+      total += (p.groupHouseholds != null ? p.groupHouseholds : (p.households || 0));
+    } else {
+      total += p.households || 0;
+    }
+  }
+  return total;
 }
 function getFiltered(){
   const q = state.query.trim().toLowerCase();
@@ -474,8 +497,8 @@ function applyFilters(opts = {}){
     if (isActive) activeEntries.set(e.poi.id, e);
     else activeEntries.delete(e.poi.id);
   }
-  const households = list.reduce((s, p) => s + p.households, 0);
-  $('#resultCount').textContent = `${list.length}개 건물 · ${households}세대`;
+  const households = totalHouseholds(list);
+  $('#resultCount').textContent = `${list.length}개 건물 · ${households.toLocaleString('ko-KR')}세대`;
   if (state.selectedId && !ids.has(state.selectedId)) selectPoi(null, false);
   scheduleDeclutter();
   if (opts.fit){
@@ -626,30 +649,68 @@ function renderPanel(poi){
   const type = poi.type;
   const label = poi.label || poi.name;
   const t = typeDef(type);
-  const condList = condOptions(type);
+  const allConds = condOptions(type);
+  const present = allConds.filter(c => poi.units.some(u => u.terms && u.terms[c.terms] != null));
+  const condList = present.length ? present : allConds;
   let cond = state.cond[type];
-  if (!condList.some(c => c.id === cond)) cond = condList[0] ? condList[0].id : null;
-  const condDef = condList.find(c => c.id === cond) || condList[0] || { id: null, label: '', terms: 'general' };
+  if (!condList.some(c => c.id === cond)){
+    /* 처음 열 때는 이 주택에서 가장 많은 공급형에 적용되는 조건을 기본으로 고른다 */
+    let best = condList[0] || null, bestN = -1;
+    for (const c of condList){
+      const n = poi.units.filter(u => u.terms && u.terms[c.terms] != null).length;
+      if (n > bestN){ bestN = n; best = c; }
+    }
+    cond = best ? best.id : null;
+  }
+  const condDef = condList.find(c => c.id === cond) || condList[0] || { id: null, label: '', terms: 'base' };
+  let activeUnits = poi.units.filter(u => u.terms && u.terms[condDef.terms] != null);
+  if (!activeUnits.length) activeUnits = poi.units;
+  const aAreas = activeUnits.map(u => u.area).filter(v => v != null);
+  const aAreaMax = activeUnits.map(u => u.areaMax == null ? u.area : u.areaMax).filter(v => v != null);
+  const statAreaMin = aAreas.length ? Math.min(...aAreas) : poi.areaMin;
+  const statAreaMax = aAreaMax.length ? Math.max(...aAreaMax) : poi.areaMax;
+  const hasRent = activeUnits.some(u => { const p = termsFor(u, condDef); return p.rent != null || p.rentMax != null; });
+  const headers = Array.isArray(DATASET.unitHeaders) && DATASET.unitHeaders.length >= 5
+    ? DATASET.unitHeaders : ['동·호', '전용', '층', '임대보증금', '월임대료'];
+  const labels = DATASET.labels || {};
+  const depositLabel = labels.deposit || '임대보증금';
+  const rentLabel = labels.rent || '월임대료';
 
-  const rows = poi.units.map(u => {
+  const rows = activeUnits.map(u => {
     const p = termsFor(u, condDef);
-    const subParts = [];
-    if (u.htype) subParts.push(esc(u.htype));
-    if (u.elev === 'Y') subParts.push('승강기');
+    let subHtml;
+    if (u.sub != null && u.sub !== ''){
+      subHtml = esc(u.sub);
+    } else {
+      const subParts = [];
+      if (u.htype) subParts.push(esc(u.htype));
+      if (u.elev === 'Y') subParts.push('승강기');
+      subHtml = subParts.join(' · ');
+    }
+    const main = u.name != null ? esc(u.name) : esc(bldgHo(u));
+    const areaLabel = u.areaText ? esc(u.areaText) : fmtAreaRange(u.area, u.areaMax == null ? u.area : u.areaMax);
+    const mid = u.count != null ? fmtNum(u.count) + '호' : esc(u.floor || '-');
+    const rentTd = hasRent ? `<td class="num unit-rent">${fmtRentRange(p.rent, p.rentMax)}</td>` : '';
     return `<tr>
-      <td><span class="unit-ho">${esc(bldgHo(u))}</span><span class="unit-sub">${subParts.join(' · ')}</span></td>
-      <td class="num">${fmtArea(u.area)}㎡</td>
-      <td class="num">${esc(u.floor || '-')}</td>
-      <td class="num unit-dep">${fmtDeposit(p.deposit)}</td>
-      <td class="num unit-rent">${fmtRent(p.rent)}</td>
+      <td><span class="unit-ho">${main}</span>${subHtml ? `<span class="unit-sub">${subHtml}</span>` : ''}</td>
+      <td class="num">${areaLabel}</td>
+      <td class="num">${mid}</td>
+      <td class="num unit-dep">${fmtDepositRange(p.deposit, p.depositMax)}</td>
+      ${rentTd}
     </tr>`;
   }).join('');
 
   let depMin = Infinity, depMax = -Infinity, rentMin = Infinity, rentMax = -Infinity;
-  for (const u of poi.units){
+  for (const u of activeUnits){
     const p = termsFor(u, condDef);
-    if (p.deposit != null){ depMin = Math.min(depMin, p.deposit); depMax = Math.max(depMax, p.deposit); }
-    if (p.rent != null){ rentMin = Math.min(rentMin, p.rent); rentMax = Math.max(rentMax, p.rent); }
+    if (p.deposit != null){
+      depMin = Math.min(depMin, p.deposit);
+      depMax = Math.max(depMax, p.depositMax != null ? p.depositMax : p.deposit);
+    }
+    if (p.rent != null){
+      rentMin = Math.min(rentMin, p.rent);
+      rentMax = Math.max(rentMax, p.rentMax != null ? p.rentMax : p.rent);
+    }
   }
 
   const kakao = `https://map.kakao.com/link/to/${encodeURIComponent(label)},${poi.lat},${poi.lng}`;
@@ -657,39 +718,44 @@ function renderPanel(poi){
   const naverSearch = `https://map.naver.com/p/search/${encodeURIComponent(poi.address)}`;
   const sourceLine = (DATASET.source || '').replace('{type}', t.sourceLabel || t.short || type);
 
-  $('#panelTypePill').className = `type-pill type-${type}`;
-  $('#panelTypePill').style.background = t.softColor;
-  $('#panelTypePill').style.color = t.textColor;
+  $('#panelTypePill').className = 'type-pill';
+  $('#panelTypePill').style.background = t.softColor || '#dbeafe';
+  $('#panelTypePill').style.color = t.textColor || '#1d4ed8';
   $('#panelTypePill').textContent = t.label;
   $('#panelTitle').textContent = label;
-  $('#panelLoc').textContent = `${poi.district} ${poi.neighborhood}`;
-  $('#panelAddr').textContent = poi.address;
+  $('#panelLoc').textContent = [poi.district, poi.neighborhood].filter(Boolean).join(' ');
+  $('#panelAddr').textContent = poi.groupName ? `${poi.address} · ${poi.groupName}` : poi.address;
 
-  $('#panelBody').innerHTML = `
+  const statHtml = `
     <div class="stat-grid">
-      <div class="stat"><b>${poi.households}호</b><span>공급호수</span></div>
-      <div class="stat"><b>${fmtAreaRange(poi.areaMin, poi.areaMax)}</b><span>전용면적</span></div>
-      <div class="stat"><b>${fmtDepositRange(depMin, depMax)}</b><span>임대보증금</span></div>
-      <div class="stat"><b>${fmtRentRange(rentMin, rentMax)}</b><span>월임대료</span></div>
-    </div>
+      <div class="stat"><b>${fmtNum(poi.households)}호</b><span>공급호수${poi.householdsNote ? ' · ' + esc(poi.householdsNote) : ''}</span></div>
+      <div class="stat"><b>${fmtAreaRange(statAreaMin, statAreaMax)}</b><span>전용면적</span></div>
+      <div class="stat"><b>${fmtDepositRange(depMin === Infinity ? null : depMin, depMax === -Infinity ? null : depMax)}</b><span>${esc(depositLabel)}</span></div>
+      ${hasRent ? `<div class="stat"><b>${fmtRentRange(rentMin === Infinity ? null : rentMin, rentMax === -Infinity ? null : rentMax)}</b><span>${esc(rentLabel)}</span></div>` : ''}
+    </div>`;
+  const condBox = condList.length > 1 ? `
     <div class="cond-box">
       <label for="condSel">임대조건</label>
       <select id="condSel" aria-label="임대조건 기준 선택">
         ${condList.map(c => `<option value="${c.id}"${c.id === cond ? ' selected' : ''}>${esc(c.label)}</option>`).join('')}
       </select>
-    </div>
+    </div>` : '';
+
+  $('#panelBody').innerHTML = `
+    ${statHtml}
+    ${condBox}
     <div class="units-wrap">
       ${rows ? `<table class="units">
-        <thead><tr><th>동·호</th><th class="num">전용</th><th class="num">층</th><th class="num">보증금</th><th class="num">월임대료</th></tr></thead>
+        <thead><tr><th>${esc(headers[0])}</th><th class="num">${esc(headers[1])}</th><th class="num">${esc(headers[2])}</th><th class="num">${esc(headers[3])}</th>${hasRent ? `<th class="num">${esc(headers[4])}</th>` : ''}</tr></thead>
         <tbody>${rows}</tbody>
-      </table>` : '<div class="no-units">등록된 호 정보가 없습니다.</div>'}
+      </table>${activeUnits.length < poi.units.length ? `<p class="units-hint">선택한 임대조건에 해당하는 ${activeUnits.length}개 공급형만 표시합니다(전체 ${poi.units.length}개).</p>` : ''}` : '<div class="no-units">등록된 호 정보가 없습니다.</div>'}
     </div>
     <div class="links">
       <a class="link-btn link-kakao" href="${kakao}" target="_blank" rel="noopener">카카오맵 길찾기</a>
       <a class="link-btn link-naver" href="${naver}" target="_blank" rel="noopener">네이버지도 길찾기</a>
     </div>
-    <p class="note">출처: ${esc(sourceLine)}. 임대조건은 계약 시 달라질 수 있습니다.<br>
-    위치는 도로명주소 지오코딩 좌표로 실제 출입구와 다를 수 있습니다. · <a href="${naverSearch}" target="_blank" rel="noopener">네이버지도에서 주소 검색</a></p>
+    <p class="note">출처: ${esc(sourceLine)}. 임대조건은 계약 시 달라질 수 있습니다.${DATASET.note ? '<br>' + esc(DATASET.note) : ''}<br>
+    위치는 주소 지오코딩 좌표로 실제 출입구와 다를 수 있습니다. · <a href="${naverSearch}" target="_blank" rel="noopener">네이버지도에서 주소 검색</a></p>
   `;
   const sel = $('#condSel');
   if (sel){
@@ -814,6 +880,9 @@ function buildNoticeSelect(list){
     if (!n) return;
     if (window.gtag) gtag('event', 'map_notice_change', { notice: n.id });
     applyNotice(n);
+    const url = new URL(location.href);
+    url.searchParams.set('notice', n.id);
+    history.replaceState(null, '', url.pathname + url.search);
   };
 }
 
@@ -908,6 +977,9 @@ function applyNotice(notice){
 
   const brandSub = $('#brandSub');
   if (brandSub) brandSub.textContent = data.subtitle || notice.title;
+  const noticeSel = $('#noticeSel');
+  if (noticeSel && !noticeSel.hidden && notice.id) noticeSel.value = notice.id;
+  document.title = (data.title || '서울 청약 주택 위치 지도') + ' | 서울 청약 주택 위치 지도';
 
   buildMarkers();
   buildFilterUI();

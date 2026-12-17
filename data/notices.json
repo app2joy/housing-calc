@@ -47,6 +47,10 @@
           "신혼부부 공급은 2인 가구부터이며, 부동산 2억 1,550만 원·자동차 4,542만 원 이하입니다."
         ]
       },
+      "source": {
+        "label": "SH 2026년 제2차 보증금지원형 장기안심주택 입주자 모집공고",
+        "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/view.do?seq=313843"
+      },
       "map": null
     },
     {
@@ -84,6 +88,10 @@
           }
         ],
         "notes": []
+      },
+      "source": {
+        "label": "LH청약플러스 26년 4차 신혼·신생아 매입임대Ⅰ 예비입주자 모집공고",
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=10&ccrCnntSysDsCd=03&panId=2015122300021156&uppAisTpCd=06"
       },
       "map": {
         "file": "maps/lh-2026-4th-seoul.json",
@@ -126,10 +134,211 @@
         ],
         "notes": []
       },
+      "source": {
+        "label": "LH청약플러스 26년 4차 신혼·신생아 매입임대Ⅱ(전세형) 예비입주자 모집공고",
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=10&ccrCnntSysDsCd=03&panId=2015122300021157&uppAisTpCd=06"
+      },
       "map": {
         "file": "maps/lh-2026-4th-seoul.json",
         "label": "LH 26년 4차 매입임대 Ⅰ·Ⅱ (서울)"
       }
+    },
+    {
+      "id": "lh-2026-4-youth",
+      "agency": "LH",
+      "title": "LH 2026년 4차 청년 매입임대주택(서울)",
+      "region": "서울",
+      "published": "2026-12-03",
+      "applyFrom": "2026-12-14T10:00:00+09:00",
+      "applyTo": "2026-12-16T16:00:00+09:00",
+      "deadline": "2026-12-16T16:00:00+09:00",
+      "status": "closed",
+      "rules": "2026",
+      "variants": [
+        "lh_youth_r2",
+        "lh_youth_r3"
+      ],
+      "details": {
+        "title": "LH 26년 4차 청년 매입임대 (서울)",
+        "suffix": "공고일 2026.12.3., 접수 12.14 10:00~12.16 16:00, 193호",
+        "lead": "만 19~39세 무주택 미혼 청년·대학생·취업준비생. 2순위는 본인과 부모의 월평균소득 합산 100%·국민임대 자산기준, 3순위는 본인 1인 가구 소득 100%·행복주택(청년) 자산기준입니다. 1순위(수급자·한부모·차상위)는 소득·자산 금액 대신 자격 확인입니다.",
+        "tables": [
+          {
+            "columns": [
+              {
+                "label": "2순위 (본인+부모)",
+                "variant": "lh_youth_r2",
+                "profile": "single"
+              },
+              {
+                "label": "3순위 (본인)",
+                "variant": "lh_youth_r3",
+                "profile": "single"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "2순위 자산은 국민임대 기준(총자산 3억 4,500만·자동차 4,542만 원), 3순위 자산은 행복주택(청년) 기준(총자산 2억 5,100만·자동차 4,542만 원)입니다.",
+          "자동차는 가장 비싼 1대 가액으로 판정하며 총자산에도 합산합니다. 2순위는 부모 정보를 함께 기입해야 합니다."
+        ]
+      },
+      "source": {
+        "label": "LH청약플러스 26년 4차 청년 매입임대주택 예비입주자 모집공고(서울지역본부)",
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=10&ccrCnntSysDsCd=03&panId=2015122300021160&uppAisTpCd=06"
+      },
+      "map": null
+    },
+    {
+      "id": "lh-2026-11-happy",
+      "agency": "LH",
+      "title": "LH 행복주택 서울삼전·강동천호·LH수서1·2",
+      "region": "서울",
+      "published": "2026-11-19",
+      "applyFrom": "2026-11-30T10:00:00+09:00",
+      "applyTo": "2026-12-01",
+      "deadline": "2026-12-01",
+      "status": "closed",
+      "rules": "2026",
+      "variants": [
+        "lh_happy_youth",
+        "lh_happy_newlywed"
+      ],
+      "details": {
+        "title": "LH 행복주택 (서울삼전·강동천호·LH수서1·2)",
+        "suffix": "공고일 2026.11.19., 접수 11.30~12.1",
+        "lead": "청년 계층은 세대 월평균소득 100%(1인 120%·2인 110%)·총자산 2억 5,100만·자동차 4,542만 원, 신혼부부·한부모 계층은 100%(2인 110%, 맞벌이 120~130%)·총자산 3억 4,500만·자동차 4,542만 원 이하입니다.",
+        "tables": [
+          {
+            "columns": [
+              {
+                "label": "신혼 외벌이",
+                "variant": "lh_happy_newlywed",
+                "profile": "single"
+              },
+              {
+                "label": "신혼 맞벌이",
+                "variant": "lh_happy_newlywed",
+                "profile": "dual"
+              },
+              {
+                "label": "청년",
+                "variant": "lh_happy_youth",
+                "profile": "single"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "2023.3.28. 이후 출생 자녀가 1명이면 총자산·자동차 기준이 10%, 2명 이상이면 20% 완화됩니다. 소득 기준도 같은 %p로 가산되지만 이 계산기는 자산·자동차만 반영합니다.",
+          "청년 계층은 만 19~39세 무주택 미혼(사회초년생 포함)이고, 세대 기준 소득으로 판정합니다."
+        ]
+      },
+      "source": {
+        "label": "LH청약플러스 [정정공고] 서울삼전·강동천호·LH수서1·2 행복주택 예비입주자 모집공고(2026.11.19.)",
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=10&ccrCnntSysDsCd=03&panId=2015122300021131&uppAisTpCd=06"
+      },
+      "map": null
+    },
+    {
+      "id": "sh-2026-8-mirinae",
+      "agency": "SH",
+      "title": "SH 제8차 장기전세주택2(미리내집)",
+      "region": "서울",
+      "published": "2026-08-21",
+      "applyFrom": "2026-09-07T10:00:00+09:00",
+      "applyTo": "2026-09-09T17:00:00+09:00",
+      "deadline": "2026-09-09T17:00:00+09:00",
+      "status": "closed",
+      "rules": "2026",
+      "variants": [
+        "sh_mirinae_s",
+        "sh_mirinae_l"
+      ],
+      "details": {
+        "title": "SH 제8차 장기전세주택2(미리내집)",
+        "suffix": "공고일 2026.8.21., 접수 9.7 10:00~9.9 17:00, 496호",
+        "lead": "혼인 7년 이내 신혼부부·예비신혼부부(서울 거주 무주택세대구성원). 전용 60㎡ 이하는 소득 120%(맞벌이 180%), 60㎡ 초과는 150%(맞벌이 200%) 이하입니다.",
+        "tables": [
+          {
+            "columns": [
+              {
+                "label": "60㎡ 이하",
+                "variant": "sh_mirinae_s",
+                "profile": "single"
+              },
+              {
+                "label": "60㎡ 이하 맞벌이",
+                "variant": "sh_mirinae_s",
+                "profile": "dual"
+              }
+            ]
+          },
+          {
+            "columns": [
+              {
+                "label": "60㎡ 초과",
+                "variant": "sh_mirinae_l",
+                "profile": "single"
+              },
+              {
+                "label": "60㎡ 초과 맞벌이",
+                "variant": "sh_mirinae_l",
+                "profile": "dual"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "총자산 6억 6,200만 원·자동차 4,542만 원 이하이고, 2023.3.28. 이후 출생 자녀가 1명이면 총자산 7억 2,800만·자동차 4,996만 원, 2명 이상이면 7억 9,400만·5,451만 원으로 완화됩니다.",
+          "신청자와 배우자(예비배우자) 모두 최근 5년간 계속 주택을 소유하지 않았어야 합니다."
+        ]
+      },
+      "source": {
+        "label": "SH 제8차 장기전세주택2(미리내집) 입주자 모집공고(2026.8.21.)",
+        "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=308944"
+      },
+      "map": null
+    },
+    {
+      "id": "sh-2026-8-national",
+      "agency": "SH",
+      "title": "SH 2026년 국민임대주택",
+      "region": "서울",
+      "published": "2026-08-20",
+      "applyFrom": "2026-08-31T10:00:00+09:00",
+      "applyTo": "2026-09-03T17:00:00+09:00",
+      "deadline": "2026-09-03T17:00:00+09:00",
+      "status": "closed",
+      "rules": "2026",
+      "variants": [
+        "sh_national"
+      ],
+      "details": {
+        "title": "SH 2026년 국민임대주택",
+        "suffix": "공고일 2026.8.20., 접수 8.31 10:00~9.3 17:00, 1,973세대",
+        "lead": "무주택세대구성원. 전용 50~60㎡(59형)는 소득 70%(1인 90%·2인 80%) 이하이고, 50㎡ 미만(29·39·46·49형)은 50%(1인 70%·2인 60%) 이하인 사람에게 먼저 공급합니다.",
+        "tables": [
+          {
+            "columns": [
+              {
+                "label": "59형 70%",
+                "variant": "sh_national",
+                "profile": "single"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "총자산 3억 4,500만 원·자동차 4,542만 원 이하이며, 2023.3.28. 이후 출생 자녀가 있으면 총자산 3억 7,900만·4억 1,300만 원, 자동차 4,996만·5,451만 원으로 완화됩니다.",
+          "59형은 주택청약종합저축 24회 이상 납입자가 선순위입니다."
+        ]
+      },
+      "source": {
+        "label": "SH 2026년 국민임대주택 입주자 모집공고(2026.8.20.)",
+        "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=308340"
+      },
+      "map": null
     }
   ]
 }

@@ -923,7 +923,13 @@ function applyNotice(notice){
 async function init(){
   try {
     const index = await loadJson('../data/notices.json');
-    const list = (index.notices || []).filter(n => n.map && n.map.file);
+    /* 지도 파일 하나를 여러 공고(예: LH Ⅰ형·Ⅱ형)가 함께 쓰므로 파일 기준으로 한 번만 올린다 */
+    const seen = [];
+    const list = (index.notices || []).filter(n => n.map && n.map.file).filter(n => {
+      if (seen.indexOf(n.map.file) >= 0) return false;
+      seen.push(n.map.file);
+      return true;
+    });
     if (!list.length) throw new Error('지도가 있는 공고가 없습니다');
     for (const n of list){
       const file = n.map.file;

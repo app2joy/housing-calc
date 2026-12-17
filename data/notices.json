@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-18",
+  "ruleset": "2026",
+  "notices": [
+    {
+      "id": "sh-2026-2-longterm",
+      "agency": "SH",
+      "title": "SH 2026년 제2차 보증금지원형 장기안심주택",
+      "region": "서울",
+      "published": "2026-11-25",
+      "applyFrom": "2026-12-14T10:00:00+09:00",
+      "applyTo": "2026-12-16T17:00:00+09:00",
+      "deadline": "2026-12-16T17:00:00+09:00",
+      "status": "closed",
+      "rules": "2026",
+      "variants": [
+        "sh_newlywed",
+        "sh_youth"
+      ],
+      "details": {
+        "title": "SH 2026년 제2차 보증금지원형 장기안심주택",
+        "suffix": "공고일 2026.11.25.",
+        "lead": null,
+        "tables": [
+          {
+            "columns": [
+              {
+                "label": "신혼 120%",
+                "variant": "sh_newlywed",
+                "profile": "single"
+              },
+              {
+                "label": "맞벌이 180%",
+                "variant": "sh_newlywed",
+                "profile": "dual"
+              },
+              {
+                "label": "청년·일반 100%",
+                "variant": "sh_youth",
+                "profile": "single"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "신혼부부 공급은 2인 가구부터이며, 부동산 2억 1,550만 원·자동차 4,542만 원 이하입니다."
+        ]
+      },
+      "map": null
+    },
+    {
+      "id": "lh-2026-4-type1",
+      "agency": "LH",
+      "title": "LH 2026년 4차 신혼·신생아 매입임대 Ⅰ·Ⅱ형(서울)",
+      "region": "서울",
+      "published": "2026-12-03",
+      "applyFrom": "2026-12-14T10:00:00+09:00",
+      "applyTo": "2026-12-16T16:00:00+09:00",
+      "deadline": "2026-12-16T16:00:00+09:00",
+      "status": "closed",
+      "rules": "2026",
+      "variants": [
+        "lh_1"
+      ],
+      "details": {
+        "title": "LH 신혼·신생아 매입임대 Ⅰ형",
+        "suffix": "26년 4차, 공고일 2026.12.3.",
+        "lead": "소득 70%(맞벌이 90%) 이하, 총자산 3억 4,500만 원 이하, 자동차 4,542만 원 이하.",
+        "tables": [
+          {
+            "columns": [
+              {
+                "label": "70%",
+                "variant": "lh_1",
+                "profile": "single"
+              },
+              {
+                "label": "맞벌이 90%",
+                "variant": "lh_1",
+                "profile": "dual"
+              }
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "map": {
+        "file": "maps/lh-2026-4th-seoul.json",
+        "label": "LH 26년 4차 매입임대 Ⅰ·Ⅱ (서울)"
+      }
+    },
+    {
+      "id": "lh-2026-4-type2",
+      "agency": "LH",
+      "title": "LH 2026년 4차 신혼·신생아 매입임대 Ⅰ·Ⅱ형(서울)",
+      "region": "서울",
+      "published": "2026-12-03",
+      "applyFrom": "2026-12-14T10:00:00+09:00",
+      "applyTo": "2026-12-16T16:00:00+09:00",
+      "deadline": "2026-12-16T16:00:00+09:00",
+      "status": "closed",
+      "rules": "2026",
+      "variants": [
+        "lh_2"
+      ],
+      "details": {
+        "title": "LH 신혼·신생아 매입임대 Ⅱ형(전세형)",
+        "suffix": "26년 4차, 공고일 2026.12.3.",
+        "lead": "소득 130%(맞벌이 200%) 이하, 총자산 3억 6,200만 원 이하. <b>차량 단독 기준은 없고 차량 가액은 총자산에만 합산</b>됩니다.",
+        "tables": [
+          {
+            "columns": [
+              {
+                "label": "130%",
+                "variant": "lh_2",
+                "profile": "single"
+              },
+              {
+                "label": "맞벌이 200%",
+                "variant": "lh_2",
+                "profile": "dual"
+              }
+            ]
+          }
+        ],
+        "notes": []
+      },
+      "map": {
+        "file": "maps/lh-2026-4th-seoul.json",
+        "label": "LH 26년 4차 매입임대 Ⅰ·Ⅱ (서울)"
+      }
+    }
+  ]
+}

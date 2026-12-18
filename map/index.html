@@ -438,7 +438,7 @@ const state = {
   cond: {}
 };
 
-/* zoomSnap: 0 — 한 손 더블탭+드래그 줌에서 setZoom(animate:false) 으로 소수 단위까지 연속 확대·축소하기 위해 */
+/* zoomSnap: 0 — 한 손 더블탭+드래그 줌에서 setView(animate:false) 로 소수 단위까지 연속 확대·축소하기 위해 */
 const map = L.map('map', { zoomControl: false, minZoom: 9, maxZoom: 18, zoomSnap: 0, wheelPxPerZoomLevel: 110 });
 L.control.zoom({ position: 'bottomright' }).addTo(map);
 /* 서울시청 기준 초기 화면 — 배경 레이어를 붙이기 전에 뷰가 있어야 한다 */
@@ -676,7 +676,7 @@ function declutter(){
 /* ---------- 한 손 더블탭 + 위아래 드래그 줌(모바일) ----------
    네이버지도·카카오맵·구글지도와 같은 방향: 지도를 한 손가락으로 두 번 탭한 뒤
    손가락을 떼지 않고 아래로 끌면 확대(deltaY > 0), 위로 끌면 축소한다.
-   두 번째 탭만 하고 바로 떼면 Leaflet 기본 더블탭 확대가 그대로 동작한다. */
+   두 번째 탭만 하고 바로 떼면 화면 중앙이 아니라 그 더블탭한 지점을 고정한 채 +1단계 확대한다. */
 const oneFingerZoom = {
   lastTap: null,       /* 첫 번째 탭이 끝난 시각·위치 { time, x, y } */
   tapCandidate: null,  /* 지금 닿아 있는 탭 후보 { x, y } */
@@ -685,7 +685,9 @@ const oneFingerZoom = {
   startX: 0,
   startY: 0,
   startZoom: 0,
-  lastZoom: 0
+  lastZoom: 0,
+  anchorPoint: null,   /* 두 번째 탭 지점(지도 컨테이너 기준 px) — 줌하는 동안 이 자리를 고정한다 */
+  anchorLatLng: null   /* 같은 지점의 지리 좌표 — 매번 이 좌표와 anchorPoint 로 새 중심을 계산한다 */
 };
 const ONE_FINGER_ZOOM = {
   doubleTapMs: 320,     /* 두 탭 사이 최대 간격 */
@@ -705,11 +707,17 @@ function stopLeafletTouch(e){
   if (e.cancelable) e.preventDefault();
   e.stopImmediatePropagation();
 }
+function clearOneFingerAnchor(){
+  const zs = oneFingerZoom;
+  zs.anchorPoint = null;
+  zs.anchorLatLng = null;
+}
 function endOneFingerZoom(){
   const zs = oneFingerZoom;
   if (!zs.active) return;
   zs.active = false;
   zs.pending = false;
+  clearOneFingerAnchor();
   if (!map.dragging.enabled()) map.dragging.enable();
   scheduleDeclutter();
 }
@@ -717,6 +725,34 @@ function cancelOneFingerGesture(){
   const zs = oneFingerZoom;
   zs.pending = false;
   if (zs.active) endOneFingerZoom();
+  else clearOneFingerAnchor();
+}
+/* 더블탭한 지점(anchorLatLng)을 anchorPoint 에 고정한 채 targetZoom 으로 바꾼다.
+   현재 화면에서 한 번 더 계산하는 방식과 달리, 두 번째 탭 때 기록한 좌표에서 매번 직접
+   새 중심을 구하므로 반복 호출해도 픽셀 오차가 쌓이지 않는다. */
+function setZoomAroundOneFingerAnchor(targetZoom, animate){
+  const zs = oneFingerZoom;
+  const zoom = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), targetZoom));
+  if (!zs.anchorLatLng || !zs.anchorPoint){
+    map.setZoom(zoom, { animate: !!animate });
+    return;
+  }
+  const size = map.getSize();
+  const centerPx = map.project(zs.anchorLatLng, zoom)
+    .add(L.point(size.x / 2, size.y / 2))
+    .subtract(zs.anchorPoint);
+  map.setView(map.unproject(centerPx, zoom), zoom, { animate: !!animate });
+}
+/* 우리가 단순 더블탭(+1)을 직접 처리한 직후 브라우저가 보내는 dblclick(또는 Leaflet 이 click 두 번으로
+   합성하는 dblclick)이 Leaflet 기본 더블클릭 줌까지 한 번 더 실행하지 않도록 잠시 꺼 둔다. */
+let dblclickZoomResumeTimer = null;
+function suppressLeafletDblclickZoom(){
+  if (map.doubleClickZoom && map.doubleClickZoom.enabled()) map.doubleClickZoom.disable();
+  clearTimeout(dblclickZoomResumeTimer);
+  dblclickZoomResumeTimer = setTimeout(() => {
+    dblclickZoomResumeTimer = null;
+    if (map.doubleClickZoom && !map.doubleClickZoom.enabled()) map.doubleClickZoom.enable();
+  }, 600);
 }
 function applyOneFingerZoom(clientY){
   const zs = oneFingerZoom;
@@ -724,7 +760,7 @@ function applyOneFingerZoom(clientY){
   const target = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), zs.startZoom + dy * ONE_FINGER_ZOOM.zoomPerPx));
   if (Math.abs(target - zs.lastZoom) < 0.004) return;
   zs.lastZoom = target;
-  map.setZoom(target, { animate: false });
+  setZoomAroundOneFingerAnchor(target, false);
 }
 
 function onOneFingerZoomStart(e){
@@ -748,6 +784,12 @@ function onOneFingerZoomStart(e){
     zs.pending = true;
     zs.startX = t.clientX;
     zs.startY = t.clientY;
+    zs.startZoom = map.getZoom();
+    zs.lastZoom = zs.startZoom;
+    /* 두 번째 탭이 닿은 지점을 지도 컨테이너 기준 좌표와 지리 좌표로 함께 기록한다 */
+    const rect = map.getContainer().getBoundingClientRect();
+    zs.anchorPoint = L.point(t.clientX - rect.left, t.clientY - rect.top);
+    zs.anchorLatLng = map.containerPointToLatLng(zs.anchorPoint);
     return;
   }
   zs.tapCandidate = { x: t.clientX, y: t.clientY };
@@ -800,9 +842,15 @@ function onOneFingerZoomEnd(e){
     return;
   }
   if (zs.pending){
-    /* 드래그 없이 두 번째 탭만 하고 떼면 기존 더블탭 확대가 동작한다 */
+    /* 드래그 없이 두 번째 탭만 하고 떼면 화면 중앙이 아니라 그 지점을 고정한 채 +1단계 확대 */
     zs.pending = false;
     zs.lastTap = null;
+    const target = Math.min(map.getMaxZoom(), zs.startZoom + 1);
+    if (target > zs.startZoom + 1e-6){
+      suppressLeafletDblclickZoom();
+      setZoomAroundOneFingerAnchor(target, true);
+    }
+    clearOneFingerAnchor();
     return;
   }
   if (zs.tapCandidate){

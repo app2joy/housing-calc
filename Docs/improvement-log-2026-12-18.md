@@ -269,3 +269,32 @@
   - 모바일 POI: 라벨 `아덴하임` 탭 → 상세 패널 열림·제목 표시, POI 라벨 위에서 시작한 두 번째 탭+세로 드래그는 한 손 줌 모드에 들어가지 않음. 줌 11.6에서 화면 안 라벨 28개 최대 거리 36.1px·겹침 0. 콘솔 오류 0·페이지 오류 0·실패 요청 0·가로 넘침 0.
   - 데스크톱: 로드 정상(줌 11.775, `zoomSnap=0`, 드래그 활성), 휠 줌 11.78 → 13.41, 더블클릭 줌 13.41 → 14.41, POI `클래시하우스4차` 클릭 시 상세 패널 열림, 가로 넘침 0, 콘솔·페이지 오류 0, 실패 요청 0.
   - 라이브 스크린샷: `downloads/hc-onefinger-live-mobile-390x844.png`, `downloads/hc-onefinger-live-mobile-390x844-zooming.png`, `downloads/hc-onefinger-live-mobile-390x844-panel.png`, `downloads/hc-onefinger-live-desktop-1440x900.png`, `downloads/hc-onefinger-live-desktop-1440x900-panel.png`.
+
+## 15. 지도 한 손 더블탭 줌을 더블탭한 지점 중심으로 수정
+
+14절의 한 손 더블탭+드래그 줌은 `map.setZoom(targetZoom)`을 써서 화면 중앙을 기준으로 확대·축소됐고, 드래그 없는 단순 더블탭은 Leaflet 기본 더블클릭 줌(`setZoomAround(e.containerPoint, …)`)에 맡기고 있었다. 둘 다 **두 번째 탭이 닿은 지점(더블탭한 지점)을 고정한 채** 줌되도록 `map/index.html`을 고쳤다.
+
+### 바뀐 동작
+
+- 두 번째 탭이 시작되는 순간(`onOneFingerZoomStart`의 더블탭 판정 가지)에 지도 컨테이너 기준 좌표 `anchorPoint = L.point(t.clientX - rect.left, t.clientY - rect.top)`와 그 지점의 지리 좌표 `anchorLatLng = map.containerPointToLatLng(anchorPoint)`, `startZoom`을 기록한다. 지도 컨테이너는 화면 전체(`0,0` 기준)지만 상단 바·패널 등에 가려지지 않게 컨테이너 rect를 빼서 계산한다.
+- 새 함수 `setZoomAroundOneFingerAnchor(targetZoom, animate)`가 매번 두 번째 탭 때 기록한 `anchorLatLng`와 `anchorPoint`에서 직접 새 중심을 구해 `map.setView(center, zoom, { animate })`로 적용한다:
+  `centerPx = map.project(anchorLatLng, zoom) + (size/2) − anchorPoint` → `center = map.unproject(centerPx, zoom)`.
+  직전 화면에서 한 번 더 계산하는 `setZoomAround` 방식과 달리 반복 호출해도 픽셀 오차가 쌓이지 않는다(Leaflet의 정수 픽셀 반올림만 남아 ±1px 이내).
+- 한 손 드래그 줌(`applyOneFingerZoom`)은 `map.setZoom(targetZoom)` 대신 `setZoomAroundOneFingerAnchor(targetZoom, false)`를 쓴다. 아래로 끌면 확대, 위로 끌면 축소하는 방향과 1px당 0.0085단계·`maxZoom 18`·`minZoom 9` 제한은 그대로다.
+- 드래그 없이 두 번째 탭만 하고 떼는 단순 더블탭(`onOneFingerZoomEnd`의 `pending` 가지)도 Leaflet 기본 동작에 맡기지 않고 `setZoomAroundOneFingerAnchor(Math.min(maxZoom, startZoom + 1), true)`로 같은 지점을 고정한 채 +1단계(애니메이션) 확대한다.
+- 우리가 단순 더블탭 줌을 직접 실행한 직후 브라우저가 보내는 `dblclick`(또는 Leaflet이 click 두 번으로 합성하는 `dblclick`)이 Leaflet 기본 더블클릭 줌을 한 번 더 실행해 +2단계가 되지 않도록, `suppressLeafletDblclickZoom()`으로 `map.doubleClickZoom`을 600ms 동안만 꺼 두고 자동으로 되돌린다. 데스크톱 마우스 더블클릭은 종전과 같이 Leaflet 기본(커서 지점 중심) 그대로다.
+- 제스처가 끝나거나(`endOneFingerZoom`) 두 번째 손가락·취소로 넘어갈 때(`cancelOneFingerGesture`) `clearOneFingerAnchor()`로 기록을 지운다. 확대 한계(18)에 이미 있으면 단순 더블탭은 아무 것도 하지 않는다.
+
+### 코드 위치
+
+- `map/index.html`: `oneFingerZoom`에 `anchorPoint`·`anchorLatLng` 추가, `clearOneFingerAnchor`·`setZoomAroundOneFingerAnchor`·`suppressLeafletDblclickZoom` 추가, `applyOneFingerZoom`·`onOneFingerZoomStart`·`onOneFingerZoomEnd` 수정. `zoomSnap: 0` 주석을 `setView` 기준으로 정리.
+
+### 검증(로컬 정적 서버 + Playwright Chromium 390×844 모바일 `has_touch`, CDP 터치)
+
+- 더블탭 지점은 화면 중앙(195, 422)에서 벗어난 빈 영역 `x=60, y=360`(터치 보정으로 근처 핀·라벨이 잡히지 않게 반경 22px까지 빈 곳)을 골라 시험했다. 18개 항목 모두 통과.
+  - **더블탭 + 아래로 120px 드래그(확대)**: 줌 11.000 → 11.867. 드래그 중 6개 시점(줌 11.102·11.255·11.459·11.663·11.867) 모두 `map.latLngToContainerPoint(anchorLatLng)`가 `(60, 360)`에서 오차 0.000px. 중심은 `37.5665, 126.9780` → `37.58159, 126.93605`로 더블탭 지점(북서쪽) 방향으로 이동(지점까지 거리 0.09867° → 0.05409°). 드래그 중 MapLibre GL 줌 = Leaflet 줌 − 1(10.867), 중심 동일, GL 배경이 그리는 anchor 픽셀 `(60.00, 360.50)`로 터치점과 0.5px 차이. 끝난 뒤 `dragging=true`, `active=false`, `labelStats.zoom=11.867`.
+  - **더블탭 + 위로 120px 드래그(축소)**: 줌 12.000 → 11.133, anchor 오차 0.000px(드래그 중·후), 중심 `37.5665, 126.9780` → `37.55721, 127.00479`로 축소 기하에 맞게 같은 선상에서 더블탭 지점 반대쪽으로 이동, GL 줌·중심 동일.
+  - **단순 더블탭(드래그 없음)**: 줌 11.000 → 12.000정확히 +1, anchor 오차 0.000px, 중심 `37.5665, 126.9780` → `37.58322, 126.93157`로 더블탭 지점 쪽 이동, GL 줌 11 = 12 − 1·중심 동일·GL anchor 픽셀 0.5px 차이, 직후 `doubleClickZoom.enabled() === true`(600ms 뒤 자동 복구).
+- 회귀 16개 항목 모두 통과: 일반 한 손가락 팬(줌 변화 없음), 두 번째 손가락 추가 시 한 손 줌 취소·드래그 복구·핀치 줌 정상(줌 11 → 12), 최대 줌에서 단순 더블탭 17.6 → 18 고정, 줌 17.7에서 아래로 드래그해도 18 유지·anchor 오차 0.000px, 상단 안내 띠 터치 시 줌 변화 없음, POI 라벨(`아덴하임`) 탭 → 상세 패널 열림, POI 라벨에서 시작한 제스처는 한 손 줌에 들어가지 않음, 줌 11.6 라벨 28개 최대 거리 36.1px·겹침 0. 모바일 가로 넘침 0·콘솔 오류 0·페이지 오류 0·실패 요청 0.
+- 데스크톱 1440×900(비터치): 로드 정상(줌 11.775, `zoomSnap=0`, 드래그·더블클릭 줌 활성), 휠 줌 11.78 → 13.41, 더블클릭 줌 13.41 → 14.41(+1), 가로 넘침 0·콘솔·페이지 오류 0·실패 요청 0.
+- 스크린샷: `downloads/hc-anchor-local-mobile-390x844.png`.

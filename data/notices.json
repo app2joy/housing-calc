@@ -351,6 +351,376 @@
         "file": "maps/sh-2026-kukmin.json",
         "label": "SH 2026년 국민임대"
       }
+    },
+    {
+      "id": "lh-2026-jeonse1",
+      "agency": "LH",
+      "title": "LH 2026년 신혼·신생아 전세임대 Ⅰ 수시모집",
+      "region": "전국",
+      "published": "2026-03-24",
+      "applyFrom": "2026-03-24T10:00:00+09:00",
+      "applyTo": "2026-12-31T18:00:00+09:00",
+      "deadline": "2026-12-31T18:00:00+09:00",
+      "status": "open",
+      "rules": "2026",
+      "variants": [
+        "lh_jeonse1"
+      ],
+      "details": {
+        "title": "LH 신혼·신생아 전세임대 Ⅰ",
+        "suffix": "2026.3.24 공고, 12.31 18:00까지 수시접수, 5,700호",
+        "lead": "전세집을 본인이 구해 LH가 집주인과 계약하고 다시 빌려주는 전세임대입니다. 수도권 지원한도 14,500만 원, 입주자 부담은 전세보증금의 5%입니다.",
+        "tables": [
+          {
+            "columns": [
+              {
+                "label": "70%",
+                "variant": "lh_jeonse1",
+                "profile": "single"
+              },
+              {
+                "label": "맞벌이 90%",
+                "variant": "lh_jeonse1",
+                "profile": "dual"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "총자산 3억 4,500만 원·자동차 4,542만 원 이하(국민임대 자산기준)이고, 2023.3.28 이후 출생 자녀가 있으면 총자산 3억 7,900만·4억 1,300만 원, 자동차 4,996만·5,451만 원으로 완화됩니다.",
+          "최장 20년(2년 단위) 거주이고, 6인 이상 가구는 5인 기준액에 1인당 57.9만 원을 더해 계산합니다."
+        ]
+      },
+      "source": {
+        "label": "LH청약플러스 2026년 신혼·신생아 전세임대Ⅰ 입주자 수시모집 공고",
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=17&ccrCnntSysDsCd=03&mi=1026&panId=2015122300019550&uppAisTpCd=13"
+      },
+      "map": null
+    },
+    {
+      "id": "lh-2026-jeonse2",
+      "agency": "LH",
+      "title": "LH 2026년 신혼·신생아 전세임대 Ⅱ 수시모집",
+      "region": "전국",
+      "published": "2026-03-24",
+      "applyFrom": "2026-03-24T10:00:00+09:00",
+      "applyTo": "2026-12-31T18:00:00+09:00",
+      "deadline": "2026-12-31T18:00:00+09:00",
+      "status": "open",
+      "rules": "2026",
+      "variants": [
+        "lh_jeonse2"
+      ],
+      "details": {
+        "title": "LH 신혼·신생아 전세임대 Ⅱ",
+        "suffix": "2026.3.24 공고, 12.31 18:00까지 수시접수, 1,170호",
+        "lead": "Ⅰ형보다 소득요건을 완화하고 지원한도액을 늘린 전세임대입니다. 수도권 지원한도 24,000만 원, 입주자 부담은 전세보증금의 20%입니다.",
+        "tables": [
+          {
+            "columns": [
+              {
+                "label": "130%",
+                "variant": "lh_jeonse2",
+                "profile": "single"
+              },
+              {
+                "label": "맞벌이 200%",
+                "variant": "lh_jeonse2",
+                "profile": "dual"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "총자산 3억 6,200만 원 이하(임대의무기간 6년 분양전환공공임대 자산기준)이고, 차량 단독 기준은 없어 차량 가액은 총자산에만 합산됩니다.",
+          "최장 10년(유자녀 14년) 거주입니다. 2023.3.28 이후 출생 자녀가 있으면 총자산 3억 9,600만·4억 3,100만 원으로 완화됩니다."
+        ]
+      },
+      "source": {
+        "label": "LH청약플러스 2026년 신혼·신생아 전세임대Ⅱ 입주자 수시모집 공고",
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=17&ccrCnntSysDsCd=03&mi=1026&panId=2015122300019551&uppAisTpCd=13"
+      },
+      "map": null
+    },
+    {
+      "id": "lh-2026-11-general",
+      "agency": "LH",
+      "title": "LH 2026년 서울 일반 매입임대주택 예비입주자 모집",
+      "region": "서울",
+      "published": "2026-11-24",
+      "applyFrom": "2026-12-21T09:00:00+09:00",
+      "applyTo": "2026-12-23T18:00:00+09:00",
+      "deadline": "2026-12-23T18:00:00+09:00",
+      "status": "open",
+      "rules": "2026",
+      "variants": [
+        "lh_gen_70d",
+        "lh_gen_50",
+        "lh_gen_100d"
+      ],
+      "details": {
+        "title": "LH 2026년 서울 일반 매입임대주택",
+        "suffix": "2026.11.24 공고, 12.21~23 접수, 9개 구 215호",
+        "lead": "강동·강서·금천·노원·동대문·서대문·서초·성북·은평구에서 1인 85호·2~4인 130호를 모집합니다. 1순위는 수급자·한부모·주거지원 시급가구·저소득 고령자·소득 70% 이하 장애인, 2순위는 소득 50% 이하와 소득 100% 이하 장애인입니다.",
+        "tables": [
+          {
+            "columns": [
+              {
+                "label": "2순위 50%",
+                "variant": "lh_gen_50",
+                "profile": "single"
+              },
+              {
+                "label": "장애인 100%",
+                "variant": "lh_gen_100d",
+                "profile": "single"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "영구임대 자산기준(총자산 2억 4,500만 원·자동차 4,542만 원)을 적용하고, 2023.3.28 이후 출생 자녀가 있으면 총자산 2억 7,000만·2억 9,400만 원으로 완화됩니다.",
+          "1순위 수급자·한부모·주거지원 시급가구·저소득 고령자는 소득·자산 금액 대신 자격 확인이며, 1순위에서 마감되면 2순위 접수는 하지 않습니다. 주민등록지 행정복지센터 방문 접수만 됩니다.",
+          "모집세대는 예비입주자 수이고, 지정 단지·주소 목록이 공고문에 없어 지도에는 올리지 않았습니다."
+        ]
+      },
+      "source": {
+        "label": "LH청약플러스 [서울지역본부] 2026년 일반 매입임대주택 예비입주자 모집공고",
+        "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?aisTpCd=26&ccrCnntSysDsCd=03&panId=2015122300021086&uppAisTpCd=13"
+      },
+      "map": null
+    },
+    {
+      "id": "sh-2026-2-youth-ansim",
+      "agency": "SH",
+      "title": "SH 2026년 2차 청년안심주택(공공임대)",
+      "region": "서울",
+      "published": "2026-07-31",
+      "applyFrom": "2026-08-11T10:00:00+09:00",
+      "applyTo": "2026-08-13T17:00:00+09:00",
+      "deadline": "2026-08-13T17:00:00+09:00",
+      "status": "closed",
+      "rules": "2026",
+      "variants": [
+        "sh_ya_youth_r2",
+        "sh_ya_youth_r3",
+        "sh_ya_new1",
+        "sh_ya_new2"
+      ],
+      "details": {
+        "title": "SH 2026년 2차 청년안심주택(공공임대)",
+        "suffix": "2026.7.31 공고, 8.11~13 접수, 581세대(신규 349·재공급 232)",
+        "lead": "만 19~39세 무주택 청년과 신혼부부에게 시중시세 30~70%로 공급합니다. 청년 1순위와 신혼 1·2순위는 수급·한부모·차상위 등 자격 확인이고, 청년 2순위는 본인+부모 소득 100%·국민임대 자산, 3순위는 본인 소득 100%·행복주택 청년 자산 기준입니다.",
+        "tables": [
+          {
+            "columns": [
+              {
+                "label": "청년 2순위",
+                "variant": "sh_ya_youth_r2",
+                "profile": "single"
+              },
+              {
+                "label": "신혼Ⅰ 70%",
+                "variant": "sh_ya_new1",
+                "profile": "single"
+              },
+              {
+                "label": "신혼Ⅰ 맞벌이 90%",
+                "variant": "sh_ya_new1",
+                "profile": "dual"
+              }
+            ]
+          },
+          {
+            "columns": [
+              {
+                "label": "신혼Ⅱ 130%",
+                "variant": "sh_ya_new2",
+                "profile": "single"
+              },
+              {
+                "label": "신혼Ⅱ 맞벌이 200%",
+                "variant": "sh_ya_new2",
+                "profile": "dual"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "신혼Ⅰ 총자산 3억 4,500만·자동차 4,542만 원, 신혼Ⅱ 총자산 3억 6,200만 원(차량 단독 기준 없음) 이하입니다.",
+          "2023.3.28 이후 출생 자녀가 있으면 신혼Ⅰ 총자산 3억 7,900만·4억 1,300만 원, 자동차 4,996만·5,451만 원, 신혼Ⅱ 3억 9,600만·4억 3,100만 원으로 완화됩니다."
+        ]
+      },
+      "source": {
+        "label": "SH 2026년 2차 서울시 청년안심주택(공공임대) 입주자 모집공고(2026.7.31.)",
+        "url": "https://www.i-sh.co.kr/main/brd/m_241/view.do?seq=309925"
+      },
+      "map": {
+        "file": "maps/sh-2026-2nd-youth-ansim.json",
+        "label": "SH 2026년 2차 청년안심주택"
+      }
+    },
+    {
+      "id": "sh-2026-2-happy",
+      "agency": "SH",
+      "title": "SH 2026년 2차 행복주택(서울리츠 포함)",
+      "region": "서울",
+      "published": "2026-08-28",
+      "applyFrom": "2026-09-09T10:00:00+09:00",
+      "applyTo": "2026-09-11T17:00:00+09:00",
+      "deadline": "2026-09-11T17:00:00+09:00",
+      "status": "closed",
+      "rules": "2026",
+      "variants": [
+        "sh_happy_college",
+        "sh_happy_youth",
+        "sh_happy_new",
+        "sh_happy_senior"
+      ],
+      "details": {
+        "title": "SH 2026년 2차 행복주택(서울리츠 포함)",
+        "suffix": "2026.8.28 공고, 9.9~11 접수, 1,484호(신규 154·재공급 1,330)",
+        "lead": "대학생·청년·신혼부부·고령자·주거급여수급자를 대상으로 합니다. 대학생은 본인+부모 소득 100%·총자산 1억 800만 원이고 차량을 소유하면 안 되며, 청년은 세대 소득 100%·총자산 2억 5,100만 원, 신혼·고령자는 소득 100%(맞벌이 120%)·총자산 3억 4,500만 원입니다.",
+        "tables": [
+          {
+            "columns": [
+              {
+                "label": "청년 100%",
+                "variant": "sh_happy_youth",
+                "profile": "single"
+              },
+              {
+                "label": "신혼 외벌이 110~100%",
+                "variant": "sh_happy_new",
+                "profile": "single"
+              },
+              {
+                "label": "신혼 맞벌이 130~120%",
+                "variant": "sh_happy_new",
+                "profile": "dual"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "자동차 4,542만 원 이하(대학생은 차량 소유 불가)이고, 2023.3.28 이후 출생 자녀가 있으면 소득·자산 기준이 10%p(2명 이상 20%p) 가산됩니다. 이 계산기는 자산·자동차 완화만 반영합니다.",
+          "주거급여수급자는 주거급여수급자증명서로 신청하는 별도 계층입니다. 재공급 1,330호에는 예비입주자 939명이 포함됩니다."
+        ]
+      },
+      "source": {
+        "label": "SH 2026년 2차 행복주택 입주자 모집공고(2026.8.28., 서울리츠 포함)",
+        "url": "https://www.i-sh.co.kr/main/brd/m_241/view.do?seq=309337"
+      },
+      "map": {
+        "file": "maps/sh-2026-2nd-happy.json",
+        "label": "SH 2026년 2차 행복주택(서울리츠 포함)"
+      }
+    },
+    {
+      "id": "sh-2026-2-sinhon1",
+      "agency": "SH",
+      "title": "SH 2026년 하반기 신혼·신생아 매입임대 Ⅰ",
+      "region": "서울",
+      "published": "2026-09-30",
+      "applyFrom": "2026-10-13T10:00:00+09:00",
+      "applyTo": "2026-10-15T17:00:00+09:00",
+      "deadline": "2026-10-15T17:00:00+09:00",
+      "status": "closed",
+      "rules": "2026",
+      "variants": [
+        "sh_sinhon1"
+      ],
+      "details": {
+        "title": "SH 2026년 하반기 신혼·신생아 매입임대 Ⅰ",
+        "suffix": "2026.9.30 공고, 10.13~15 접수, 347호(신규 82·재공급 265)",
+        "lead": "시세의 30~50% 수준으로 공급하는 매입임대입니다. 소득 50% 이하·수급계층은 시세 30%, 소득 70% 이하(맞벌이 90%)는 시세 50% 조건입니다.",
+        "tables": [
+          {
+            "columns": [
+              {
+                "label": "50%",
+                "variant": "sh_sinhon1",
+                "profile": "single"
+              },
+              {
+                "label": "70%",
+                "variant": "sh_sinhon1",
+                "profile": "single"
+              },
+              {
+                "label": "맞벌이 90%",
+                "variant": "sh_sinhon1",
+                "profile": "dual"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "총자산 3억 4,500만 원·자동차 4,542만 원 이하이고, 2023.3.28 이후 출생 자녀가 있으면 총자산 3억 7,900만·4억 1,300만 원, 자동차 4,996만·5,451만 원으로 완화됩니다.",
+          "동·호는 주택형별 신청 후 무작위 추첨으로 배정되며, 이 공고는 미리내집 연계형이 아닙니다."
+        ]
+      },
+      "source": {
+        "label": "SH 2026년 하반기 신혼·신생아 매입임대주택Ⅰ 입주자 모집공고(2026.9.30.)",
+        "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=310650"
+      },
+      "map": {
+        "file": "maps/sh-2026-2nd-sinhon-maeip.json",
+        "label": "SH 하반기 신혼·신생아 매입임대 Ⅰ·Ⅱ"
+      }
+    },
+    {
+      "id": "sh-2026-2-sinhon2",
+      "agency": "SH",
+      "title": "SH 2026년 하반기 신혼·신생아 매입임대 Ⅱ",
+      "region": "서울",
+      "published": "2026-09-30",
+      "applyFrom": "2026-10-13T10:00:00+09:00",
+      "applyTo": "2026-10-15T17:00:00+09:00",
+      "deadline": "2026-10-15T17:00:00+09:00",
+      "status": "closed",
+      "rules": "2026",
+      "variants": [
+        "sh_sinhon2"
+      ],
+      "details": {
+        "title": "SH 2026년 하반기 신혼·신생아 매입임대 Ⅱ",
+        "suffix": "2026.9.30 공고, 10.13~15 접수, 35호(재공급)",
+        "lead": "시세의 60~70% 수준으로 공급하는 매입임대입니다. 소득 80% 이하·수급계층은 시세 60%, 소득 130% 이하(맞벌이 200%)는 시세 70% 조건입니다.",
+        "tables": [
+          {
+            "columns": [
+              {
+                "label": "80%",
+                "variant": "sh_sinhon2",
+                "profile": "single"
+              },
+              {
+                "label": "130%",
+                "variant": "sh_sinhon2",
+                "profile": "single"
+              },
+              {
+                "label": "맞벌이 200%",
+                "variant": "sh_sinhon2",
+                "profile": "dual"
+              }
+            ]
+          }
+        ],
+        "notes": [
+          "총자산 3억 6,200만 원 이하(차량 단독 기준 없음)이고, 2023.3.28 이후 출생 자녀가 있으면 3억 9,600만·4억 3,100만 원으로 완화됩니다.",
+          "Ⅰ형과 동시 신청하면 모두 결격 처리됩니다. 이 공고는 미리내집 연계형이 아닙니다."
+        ]
+      },
+      "source": {
+        "label": "SH 2026년 하반기 신혼·신생아 매입임대주택Ⅱ 입주자 모집공고(2026.9.30.)",
+        "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C297/www/brd/m_247/view.do?seq=310653"
+      },
+      "map": {
+        "file": "maps/sh-2026-2nd-sinhon-maeip.json",
+        "label": "SH 하반기 신혼·신생아 매입임대 Ⅰ·Ⅱ"
+      }
     }
   ]
 }

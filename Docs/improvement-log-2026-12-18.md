@@ -224,3 +224,39 @@
 - 데스크톱 범례 문구도 `핀·이름 버튼을 누르면 상세 정보`로 맞췄다(모바일 범례는 기존대로 숨김 — 상단 바 안내가 대신 보임).
 - 검증(로컬 정적 서버 + Playwright Chromium): 1440×900에서 안내 띠 rect 1390×28·한 줄·상단 바 안 완전 노출, 390×844에서 360×38·두 줄·잘림 없음. 두 뷰포트 모두 콘솔 오류 0·실패 요청 0·가로 넘침 0, 핀 클릭 시 상세 패널 정상 열림.
 - 라이브(`https://app2joy.github.io/housing-calc/map/`, 커밋 `72704c1`)에서 재확인: HTTP 200, 응답 HTML이 로컬 파일과 MD5 동일(`d39d5e3243b88243e810fe2cef3abf86`). 1440×900 안내 띠 한 줄 완전 노출·범례 문구 표시, 390×844 안내 띠 두 줄 잘림 없음, 두 뷰포트 모두 콘솔 오류 0·실패 요청 0·가로 넘침 0, 핀 클릭 시 상세 패널 정상 열림. 스크린샷은 `downloads/hc-poi-hint-desktop-1440x900.png`, `downloads/hc-poi-hint-mobile-390x844.png`, `downloads/hc-poi-hint-desktop-1440x900-panel.png`, `downloads/hc-poi-hint-mobile-390x844-panel.png`.
+
+## 14. 지도 한 손 더블탭+위아래 드래그 줌 (모바일)
+
+모바일에서 지도를 한 손으로 확대·축소하기 위해, 지도 위에서 두 번 빠르게 탭한 뒤 손가락을 떼지 않고 위아래로 끌면 확대·축소되는 제스처(one-finger double-tap-and-drag zoom)를 `map/index.html`에 추가했다.
+
+### 동작·방향
+
+- 네이버지도·카카오맵·구글지도와 같은 방향으로 맞췄다. 두 번째 탭 후 **아래로 드래그(`deltaY > 0`)하면 확대(zoom in)**, **위로 드래그(`deltaY < 0`)하면 축소(zoom out)**.
+- 판정: 한 손가락(`touches.length === 1`)이 **320ms 이내·35px 이내**로 두 번 탭되면 대기 상태(`oneFingerZoom.pending`)에 들어가고, 두 번째 탭을 누른 채 **세로로 7px 이상**(가로 이동보다 큰 경우) 움직이면 한 손 줌 모드(`active`)가 된다.
+- 확대·축소는 `map.setZoom(targetZoom, { animate:false })`로 `minZoom 9`~`maxZoom 18` 범위 안에서 연속 적용한다. 세로 1px당 0.0085단계(화면 높이를 끝까지 끌면 약 7단계, 120px면 약 1단계)로, 소수 단위 줌이 되도록 Leaflet 지도 옵션에 `zoomSnap: 0`을 넣었다.
+- Leaflet 기본 드래그(팬)가 먼저 먹지 않도록 `clickTolerance`(3px)에 해당하는 3px 이동부터 `touchmove`를 가로채고(`preventDefault` + `stopImmediatePropagation`), 한 손 줌 모드에 들어가는 순간 `map.dragging.disable()`로 지도 드래그를 끈다.
+- 복구: `touchend`/`touchcancel`에서 `map.dragging.enable()`로 즉시 되돌리고, `touchmove`·`touchend`에서 두 번째 손가락이 닿으면(`touches.length > 1`) 한 손 줌을 취소하고 드래그를 복구해 Leaflet 핀치 줌으로 자연스럽게 넘긴다. 드래그 없이 두 번째 탭만 하고 떼면 우리 핸들러는 아무것도 하지 않아 Leaflet 기본 더블탭 확대(+1단계)가 그대로 동작한다.
+- 대상 제한: `touchstart`는 `#map` 컨테이너에만 단다. `.poi-marker`·`.poi-label`·`.poi-dot`과 확대·축소 버튼·출처 링크가 있는 `.leaflet-control-container` 위 터치는 제외해 핀 클릭(상세 열기)을 방해하지 않는다. 상단 바·상세 패널·범례는 `#map` 바깥 요소라 애초에 이 리스너를 타지 않는다.
+- 라벨: 줌이 진행되는 동안에는 `declutter()` 호출을 건너뛰고(라벨은 각 핀에 붙어 그대로 따라간다), 제스처가 끝날 때 `scheduleDeclutter()`로 한 번 정리한다. MapLibre GL 배경은 기존 플러그인의 `zoom`/`zoomend` 동기화를 그대로 타서 따라온다.
+- GA4 이벤트 `map_one_finger_zoom`(`method: 'double_tap_drag'`)을 제스처가 활성화될 때 1회 보낸다. 새 외부 요청·비용은 없다(0원).
+
+### 코드 위치
+
+- `map/index.html`: Leaflet 지도 초기화 옵션에 `zoomSnap: 0` 추가, `declutter` 이벤트 훅을 `oneFingerZoom.active`일 때 건너뛰도록 수정, `oneFingerZoom`·`ONE_FINGER_ZOOM` 상태/상수와 `onOneFingerZoomStart`/`onOneFingerZoomMove`/`onOneFingerZoomEnd`/`applyOneFingerZoom`/`endOneFingerZoom`/`cancelOneFingerGesture`/`isOneFingerZoomArea`/`stopLeafletTouch` 함수 추가.
+- `touchstart`는 지도 컨테이너에, `touchmove`/`touchend`/`touchcancel`은 `document`에 페이지 로드 때 미리 단다. Leaflet은 `touchstart` 때 문서에 드래그·핀치용 `touchmove` 리스너를 붙이므로, 먼저 등록된 우리 문서 리스너에서 `stopImmediatePropagation()`을 걸면 Leaflet 쪽 이동 처리를 확실히 막을 수 있다. 터치를 지원하는 기기(`'ontouchstart' in window || navigator.maxTouchPoints > 0`)에서만 등록된다.
+
+### 검증(로컬 정적 서버 + Playwright Chromium, CDP 터치 이벤트)
+
+- 모바일 390×844 (`has_touch`, 모바일 UA, dpr 1): 35개 항목 모두 통과.
+  - 더블탭만: 10.533 → 11.533(+1단계, Leaflet 기본 더블탭 확대).
+  - 더블탭 후 아래로 120px 드래그(12단계): 11.000 → 11.850(확대), 지도 중심 이동 없음(0.00000000°), 드래그 중 `map.dragging.enabled() === false`·`active === true`, 끝난 뒤 `dragging === true`·`active === false`·`declutter` 재실행(`__labelStats.zoom = 11.85`).
+  - 더블탭 후 위로 120px 드래그: 12.000 → 11.150(축소), 드래그 복구 확인.
+  - 배율 한계: 17.8에서 아래로 끌면 정확히 18, 9.3에서 위로 끌면 정확히 9로 고정.
+  - 제스처 뒤 일반 한 손가락 팬: 중심 경도 0.0436° 이동, 줌 변화 없음.
+  - 두 번째 손가락 추가: 한 손 줌 취소·드래그 복구(`active true→false`, `dragging false→true`), 이어진 핀치 줌으로 줌 변화(11 → 12), 끝난 뒤 상태 정상.
+  - 상단 안내 띠(`#poiHint`)·범례(`#legend`) 위 더블탭+드래그: `active` 안 됨·줌 변화 없음.
+  - POI 탭: 라벨 `아덴하임` 탭 → 상세 패널 열림·제목 표시, 닫기 정상. POI 라벨 위에서 시작한 두 번째 탭+세로 드래그는 한 손 줌 모드에 들어가지 않음(`active/pending false`).
+  - 라벨 확인(줌 11.6, 화면 안 라벨 28개): 핀 중심~라벨 중심 최대 거리 36.1px(≤40px), 라벨 겹침 0. 콘솔 오류 0, 페이지 오류 0, 실패 요청 0, 가로 넘침 0.
+  - 터치 지원 1440×900(상세 패널 연 상태)에서 제스처 중 실측: MapLibre GL 줌 = Leaflet 줌 − 1(차이 0.000), 중심 좌표 동일(차이 0.000000°), 드래그 중 `dragging false`·종료 후 `true`, 오류 0.
+- 데스크톱 1440×900(비터치): 페이지 정상 로드, 휠 줌 14.00 → 15.64, 더블클릭 줌 15.64 → 16.64, POI 클릭(`클래시하우스4차`) 상세 패널 열림, 가로 넘침 0, 콘솔·페이지 오류 0, 실패 요청 0.
+- 스크린샷: `downloads/hc-onefinger-mobile-390x844.png`, `downloads/hc-onefinger-mobile-390x844-zooming.png`, `downloads/hc-onefinger-mobile-390x844-panel.png`, `downloads/hc-onefinger-desktop-1440x900.png`, `downloads/hc-onefinger-desktop-1440x900-panel.png`.

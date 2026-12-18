@@ -438,7 +438,8 @@ const state = {
   cond: {}
 };
 
-const map = L.map('map', { zoomControl: false, minZoom: 9, maxZoom: 18, wheelPxPerZoomLevel: 110 });
+/* zoomSnap: 0 — 한 손 더블탭+드래그 줌에서 setZoom(animate:false) 으로 소수 단위까지 연속 확대·축소하기 위해 */
+const map = L.map('map', { zoomControl: false, minZoom: 9, maxZoom: 18, zoomSnap: 0, wheelPxPerZoomLevel: 110 });
 L.control.zoom({ position: 'bottomright' }).addTo(map);
 /* 서울시청 기준 초기 화면 — 배경 레이어를 붙이기 전에 뷰가 있어야 한다 */
 map.setView([37.5665, 126.9780], 11);
@@ -672,7 +673,160 @@ function declutter(){
   container.dataset.total = items.length;
   window.__labelStats = { visible, total: items.length, zoom: z };
 }
-map.on('moveend zoomend resize', scheduleDeclutter);
+/* ---------- 한 손 더블탭 + 위아래 드래그 줌(모바일) ----------
+   네이버지도·카카오맵·구글지도와 같은 방향: 지도를 한 손가락으로 두 번 탭한 뒤
+   손가락을 떼지 않고 아래로 끌면 확대(deltaY > 0), 위로 끌면 축소한다.
+   두 번째 탭만 하고 바로 떼면 Leaflet 기본 더블탭 확대가 그대로 동작한다. */
+const oneFingerZoom = {
+  lastTap: null,       /* 첫 번째 탭이 끝난 시각·위치 { time, x, y } */
+  tapCandidate: null,  /* 지금 닿아 있는 탭 후보 { x, y } */
+  pending: false,      /* 두 번째 탭이 내려앉아 줌 대기 중 */
+  active: false,       /* 세로 드래그로 한 손 줌 중 */
+  startX: 0,
+  startY: 0,
+  startZoom: 0,
+  lastZoom: 0
+};
+const ONE_FINGER_ZOOM = {
+  doubleTapMs: 320,     /* 두 탭 사이 최대 간격 */
+  doubleTapDist: 35,    /* 두 탭 사이 최대 거리(px) */
+  zoomStartPx: 7,       /* 이만큼 세로로 움직이면 한 손 줌 시작(6~8px) */
+  panBlockPx: 3,        /* Leaflet 기본 드래그(clickTolerance 3px)가 앞서기 전에 막는다 */
+  tapSlopPx: 10,        /* 이 이상 움직이면 탭이 아닌 드래그로 본다 */
+  zoomPerPx: 0.0085     /* 세로 1px 당 줌 변화량(화면 높이만큼 끌면 약 5~7단계) */
+};
+map.on('moveend zoomend resize', () => { if (!oneFingerZoom.active) scheduleDeclutter(); });
+
+function isOneFingerZoomArea(target){
+  /* POI 마커·이름 라벨과 지도 컨트롤(확대·축소 버튼, 출처 링크) 위 터치는 방해하지 않는다 */
+  return !(target && target.closest && target.closest('.poi-marker, .poi-label, .poi-dot, .leaflet-control-container, .leaflet-popup'));
+}
+function stopLeafletTouch(e){
+  if (e.cancelable) e.preventDefault();
+  e.stopImmediatePropagation();
+}
+function endOneFingerZoom(){
+  const zs = oneFingerZoom;
+  if (!zs.active) return;
+  zs.active = false;
+  zs.pending = false;
+  if (!map.dragging.enabled()) map.dragging.enable();
+  scheduleDeclutter();
+}
+function cancelOneFingerGesture(){
+  const zs = oneFingerZoom;
+  zs.pending = false;
+  if (zs.active) endOneFingerZoom();
+}
+function applyOneFingerZoom(clientY){
+  const zs = oneFingerZoom;
+  const dy = clientY - zs.startY;
+  const target = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), zs.startZoom + dy * ONE_FINGER_ZOOM.zoomPerPx));
+  if (Math.abs(target - zs.lastZoom) < 0.004) return;
+  zs.lastZoom = target;
+  map.setZoom(target, { animate: false });
+}
+
+function onOneFingerZoomStart(e){
+  const zs = oneFingerZoom;
+  if (e.touches.length > 1){
+    /* 두 번째 손가락이 닿으면 핀치 줌으로 넘긴다 */
+    cancelOneFingerGesture();
+    zs.tapCandidate = null;
+    zs.lastTap = null;
+    return;
+  }
+  if (e.touches.length !== 1) return;
+  if (!isOneFingerZoomArea(e.target)){ zs.tapCandidate = null; return; }
+  const t = e.touches[0];
+  const now = Date.now();
+  const lp = zs.lastTap;
+  if (!zs.active && lp && now - lp.time <= ONE_FINGER_ZOOM.doubleTapMs &&
+      Math.hypot(t.clientX - lp.x, t.clientY - lp.y) <= ONE_FINGER_ZOOM.doubleTapDist){
+    zs.lastTap = null;
+    zs.tapCandidate = null;
+    zs.pending = true;
+    zs.startX = t.clientX;
+    zs.startY = t.clientY;
+    return;
+  }
+  zs.tapCandidate = { x: t.clientX, y: t.clientY };
+}
+function onOneFingerZoomMove(e){
+  const zs = oneFingerZoom;
+  if (!zs.pending && !zs.active){
+    /* 탭 후보가 크게 움직이면 평소처럼 지도 드래그(팬) */
+    if (zs.tapCandidate && e.touches.length === 1){
+      const t = e.touches[0];
+      if (Math.hypot(t.clientX - zs.tapCandidate.x, t.clientY - zs.tapCandidate.y) > ONE_FINGER_ZOOM.tapSlopPx) zs.tapCandidate = null;
+    }
+    return;
+  }
+  if (e.touches.length !== 1){
+    cancelOneFingerGesture();
+    return;
+  }
+  const t = e.touches[0];
+  if (zs.active){
+    applyOneFingerZoom(t.clientY);
+    stopLeafletTouch(e);
+    return;
+  }
+  /* 두 번째 탭 대기 중: Leaflet 드래그(팬)보다 먼저 touchmove 를 가로채 전파를 끊는다 */
+  const dx = t.clientX - zs.startX;
+  const dy = t.clientY - zs.startY;
+  if (Math.abs(dx) + Math.abs(dy) >= ONE_FINGER_ZOOM.panBlockPx) stopLeafletTouch(e);
+  if (Math.abs(dy) >= ONE_FINGER_ZOOM.zoomStartPx && Math.abs(dy) >= Math.abs(dx)){
+    zs.pending = false;
+    zs.active = true;
+    zs.startY = t.clientY;
+    zs.startZoom = map.getZoom();
+    zs.lastZoom = zs.startZoom;
+    if (map.dragging.enabled()) map.dragging.disable();
+    if (window.gtag) gtag('event', 'map_one_finger_zoom', { method: 'double_tap_drag' });
+  }
+}
+function onOneFingerZoomEnd(e){
+  const zs = oneFingerZoom;
+  if (e.touches.length > 0){
+    /* 핀치 등 여러 손가락 제스처로 넘어감 */
+    cancelOneFingerGesture();
+    zs.tapCandidate = null;
+    zs.lastTap = null;
+    return;
+  }
+  if (zs.active){
+    endOneFingerZoom();
+    return;
+  }
+  if (zs.pending){
+    /* 드래그 없이 두 번째 탭만 하고 떼면 기존 더블탭 확대가 동작한다 */
+    zs.pending = false;
+    zs.lastTap = null;
+    return;
+  }
+  if (zs.tapCandidate){
+    const t = e.changedTouches && e.changedTouches[0];
+    const x = t ? t.clientX : zs.tapCandidate.x;
+    const y = t ? t.clientY : zs.tapCandidate.y;
+    if (e.type === 'touchend' && Math.hypot(x - zs.tapCandidate.x, y - zs.tapCandidate.y) <= ONE_FINGER_ZOOM.tapSlopPx){
+      zs.lastTap = { time: Date.now(), x, y };
+    }
+    zs.tapCandidate = null;
+    return;
+  }
+  if (e.type === 'touchcancel') zs.lastTap = null;
+}
+
+/* touchstart 는 지도 컨테이너에, move/end 는 document 에 단 리스너를 둔다.
+   document 리스너는 Leaflet 이 touchstart 때 document 에 붙이는 드래그·핀치 리스너보다
+   먼저 등록되므로, stopImmediatePropagation 으로 Leaflet 쪽 touchmove 를 막을 수 있다. */
+if ('ontouchstart' in window || navigator.maxTouchPoints > 0){
+  map.getContainer().addEventListener('touchstart', onOneFingerZoomStart, { passive: true });
+  document.addEventListener('touchmove', onOneFingerZoomMove, { passive: false });
+  document.addEventListener('touchend', onOneFingerZoomEnd, { passive: true });
+  document.addEventListener('touchcancel', onOneFingerZoomEnd, { passive: true });
+}
 
 /* ---------- 상세 패널 ---------- */
 function ensureVisible(poi, forceCenter = false){

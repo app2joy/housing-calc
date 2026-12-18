@@ -106,6 +106,10 @@
   /* 벡터(WebGL) 배경은 Leaflet 이 팬·줌·터치를 계속 처리하도록 입력을 받지 않는다 */
   .leaflet-gl-layer,.leaflet-gl-layer canvas{pointer-events:none;outline:none}
   .map-fallback{position:fixed;left:50%;top:calc(var(--site-nav-h) + var(--topbar-h) + 18px);transform:translateX(-50%);z-index:950;max-width:calc(100vw - 32px);background:rgba(255,255,255,.96);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:8px 12px;font-size:11.5px;font-weight:600;color:#4b5563;text-align:center}
+  /* 지도 POI 클릭 안내: 데스크톱·모바일 모두 상단 바 안에서 잘리지 않게 보인다 */
+  .poi-hint{margin:0;display:flex;align-items:center;justify-content:center;gap:5px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;padding:5px 9px;font-size:11.5px;font-weight:600;color:#1e40af;line-height:1.35;letter-spacing:-.01em;word-break:keep-all}
+  .poi-hint svg{width:14px;height:14px;flex:none;display:block}
+  .poi-hint b{font-weight:800;color:#1d4ed8}
 
   /* ---------- 공통 상단 네비게이션 (계산기 · 지도) ---------- */
   .site-nav{position:fixed;top:0;left:0;right:0;z-index:1110;height:calc(var(--site-nav-h) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #e5e7eb}
@@ -246,6 +250,8 @@
     .brand-mark svg{width:17px;height:17px}
     .brand h1{font-size:13.5px}
     .brand p{font-size:10px;max-width:none;margin-top:1px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .poi-hint{font-size:10.5px;padding:4px 8px;gap:4px;border-radius:8px}
+    .poi-hint svg{width:12px;height:12px}
     .top-actions{gap:5px}
     .btn-ghost{padding:5px 9px;font-size:11px;min-height:28px}
     .result-count{font-size:10px}
@@ -314,6 +320,10 @@
         <div id="searchSuggest" class="search-suggest" role="listbox"></div>
       </div>
     </div>
+    <p class="poi-hint" id="poiHint" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6h.01"/></svg>
+      <span>지도 위 <b>주택 핀·이름 버튼</b>을 누르면 전용면적·보증금·월임대료·최대 전환 보증금 등 <b>상세 정보</b>를 볼 수 있어요</span>
+    </p>
   </div>
 </header>
 
@@ -934,7 +944,7 @@ function buildFilterUI(){
 
   $('#legend').innerHTML = TYPES.map(t =>
     `<div class="legend-item"><span class="legend-swatch" style="background:${esc(t.color)}"></span>${esc(t.label)}</div>`
-  ).join('') + '<div class="legend-note">핀 옆 라벨 = 주택명 · 탭하면 상세</div>' + '<a class="legend-link" href="../privacy/">개인정보·쿠키·출처</a>';
+  ).join('') + '<div class="legend-note">핀·이름 버튼을 누르면 상세 정보</div>' + '<a class="legend-link" href="../privacy/">개인정보·쿠키·출처</a>';
 
   const districts = Array.from(new Set(POIS.map(p => p.district))).sort((a, b) => a.localeCompare(b, 'ko'));
   const sel = $('#districtSel');

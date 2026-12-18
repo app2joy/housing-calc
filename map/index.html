@@ -47,6 +47,7 @@
     "지도 위 주택명 영구 라벨 표시",
     "공고별 유형·자치구 필터 및 주택명 검색",
     "전용면적·보증금·월임대료 확인",
+    "공고문 기준 보증금 최대 전환 시 임대조건 확인",
     "카카오맵·네이버지도 길찾기 링크"
   ]
 }
@@ -219,6 +220,14 @@
   .unit-sub{display:block;font-size:9.5px;color:var(--sub);font-weight:500;margin-top:1px}
   .unit-dep{font-weight:700;font-size:11px}
   .unit-rent{font-size:11px}
+  .units tr.unit-conv td{padding:5px 6px 7px;border-bottom:1px solid var(--border);white-space:normal;background:#f8fafc;font-size:10px;line-height:1.5;color:#374151;text-align:left;word-break:keep-all}
+  .unit-conv .conv-line{display:block}
+  .unit-conv .conv-line + .conv-line{margin-top:2px}
+  .unit-conv .conv-line b{font-weight:800;color:#111827;font-variant-numeric:tabular-nums}
+  .unit-conv .conv-meta{color:#6b7280;font-weight:500}
+  .unit-conv .conv-none{color:#92400e}
+  .conv-note{font-size:10px;color:#6b7280;line-height:1.5;margin:8px 0 0;word-break:keep-all}
+  .conv-note b{color:#374151}
   .units-hint{font-size:10.5px;color:#6b7280;margin:6px 0 0;line-height:1.4}
   .links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 8px}
   .link-btn{display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;border-radius:10px;padding:10px 6px;font-size:12px;font-weight:800;border:1px solid transparent;white-space:nowrap}
@@ -264,6 +273,8 @@
     .units th{padding:0 2px 5px}
     .units td{padding:6px 2px}
     .unit-dep,.unit-rent{font-size:10.5px}
+    .units tr.unit-conv td{padding:4px 5px 6px;font-size:9.5px}
+    .conv-note{font-size:9.5px}
   }
 </style>
 </head>
@@ -704,6 +715,46 @@ function renderPanel(poi){
   const depositLabel = labels.deposit || '임대보증금';
   const rentLabel = labels.rent || '월임대료';
 
+  const conv = DATASET.conversion || null;
+  const convOn = !!(conv && conv.available !== false);
+  const tdef = typeDef(type);
+  const convMeta = (pct, rate, amount) => {
+    const parts = [];
+    if (pct != null) parts.push(`전환한도 ${pct}%`);
+    else if (amount != null) parts.push(`공고문 한도 ${fmtDeposit(amount)}`);
+    if (rate != null) parts.push(`연 ${Number(rate).toFixed(1)}%`);
+    return parts.length ? `(${parts.join(', ')} 기준)` : '';
+  };
+  /* 기존 보증금·월임대료 바로 아래에 공고문 기준 전환(증액 최대 / 감액 최소) 결과를 붙인다 */
+  const convRow = u => {
+    if (!convOn) return '';
+    const t = (u.terms && u.terms[condDef.terms]) || null;
+    if (!t) return '';
+    let lines = [];
+    const upD = t.convDeposit != null ? t.convDeposit : (t.convDepositMin != null ? t.convDepositMin : null);
+    const upDMax = t.convDepositMax != null ? t.convDepositMax : (t.convDeposit != null ? t.convDeposit : null);
+    const upR = t.convRent != null ? t.convRent : (t.convRentMin != null ? t.convRentMin : null);
+    const upRMax = t.convRentMax != null ? t.convRentMax : (t.convRent != null ? t.convRent : null);
+    if (upD != null){
+      const amt = t.convUpLimitAmount != null ? t.convUpLimitAmount : (t.convDeposit != null && t.deposit != null ? t.convDeposit - t.deposit : null);
+      const meta = convMeta(t.convUpPct, t.convUpRate, amt != null && t.convUpPct == null ? amt : null);
+      lines.push(`<span class="conv-line conv-up">보증금 최대 전환 시: 보증금 <b>${fmtDepositRange(upD, upDMax)}</b> / 월 <b>${fmtRentRange(upR, upRMax)}</b>${meta ? ` <span class="conv-meta">${meta}</span>` : ''}</span>`);
+    } else if (tdef.convUpUnavailable){
+      lines.push(`<span class="conv-line conv-none">월임대료 → 보증금(증액) 전환: ${esc(tdef.convUpUnavailable)}</span>`);
+    }
+    const dnD = t.convMinDeposit != null ? t.convMinDeposit : (t.convMinDepositMin != null ? t.convMinDepositMin : null);
+    const dnDMax = t.convMinDepositMax != null ? t.convMinDepositMax : (t.convMinDeposit != null ? t.convMinDeposit : null);
+    const dnR = t.convMaxRent != null ? t.convMaxRent : (t.convMaxRentMin != null ? t.convMaxRentMin : null);
+    const dnRMax = t.convMaxRentMax != null ? t.convMaxRentMax : (t.convMaxRent != null ? t.convMaxRent : null);
+    if (dnD != null){
+      const amt = t.convDownLimitAmount != null ? t.convDownLimitAmount : (t.convMinDeposit != null && t.deposit != null ? t.deposit - t.convMinDeposit : null);
+      const meta = convMeta(t.convDownPct, t.convDownRate, amt != null && t.convDownPct == null ? amt : null);
+      lines.push(`<span class="conv-line conv-down">보증금 최소 전환 시: 보증금 <b>${fmtDepositRange(dnD, dnDMax)}</b> / 월 <b>${fmtRentRange(dnR, dnRMax)}</b>${meta ? ` <span class="conv-meta">${meta}</span>` : ''}</span>`);
+    }
+    if (!lines.length) return '';
+    return `<tr class="unit-conv"><td colspan="${hasRent ? 5 : 4}">${lines.join('')}</td></tr>`;
+  };
+
   const rows = activeUnits.map(u => {
     const p = termsFor(u, condDef);
     let subHtml;
@@ -725,7 +776,7 @@ function renderPanel(poi){
       <td class="num">${mid}</td>
       <td class="num unit-dep">${fmtDepositRange(p.deposit, p.depositMax)}</td>
       ${rentTd}
-    </tr>`;
+    </tr>${convRow(u)}`;
   }).join('');
 
   let depMin = Infinity, depMax = -Infinity, rentMin = Infinity, rentMax = -Infinity;
@@ -778,6 +829,8 @@ function renderPanel(poi){
         <tbody>${rows}</tbody>
       </table>${activeUnits.length < poi.units.length ? `<p class="units-hint">선택한 임대조건에 해당하는 ${activeUnits.length}개 공급형만 표시합니다(전체 ${poi.units.length}개).</p>` : ''}` : '<div class="no-units">등록된 호 정보가 없습니다.</div>'}
     </div>
+    ${conv && conv.available === false && conv.reason ? `<p class="conv-note"><b>보증금 전환</b> ${esc(conv.reason)}</p>` : ''}
+    ${convOn && conv.note ? `<p class="conv-note"><b>보증금 전환 안내</b> ${esc(conv.note)}</p>` : ''}
     <div class="links">
       <a class="link-btn link-kakao" href="${kakao}" target="_blank" rel="noopener">카카오맵 길찾기</a>
       <a class="link-btn link-naver" href="${naver}" target="_blank" rel="noopener">네이버지도 길찾기</a>

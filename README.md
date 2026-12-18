@@ -27,6 +27,7 @@
 - 공고별 소득 상한·총자산 상한·차량 단독 기준을 항목마다 통과/초과로 표시하고, 초과분이 얼마인지 함께 보여 줍니다
 - SH·LH Ⅰ형은 차량 2대 중 비싼 1대만 단독 기준으로 보고, LH Ⅱ형은 차량 단독 한도 없이 총자산에만 합산하는 등 유형별 계산 차이를 그대로 반영
 - 공고별 접수 마감 일시 표시 (마감된 공고는 마감으로 표기)
+- 하단 자주 묻는 질문(FAQ) 6개(세전 소득·맞벌이·자동차 가액·총자산·주거 유형 차이·예비신혼부부) — 접이식 아코디언, `FAQPage` JSON-LD와 같은 내용
 
 ### 2. 대상·기관 필터와 공고 카드
 
@@ -64,7 +65,7 @@
 - 공고 선택 드롭다운, 공고별 유형 필터 칩(예: LH 매입임대Ⅰ·Ⅱ, 남여공용·여성전용, 신규공급·재공급, 청년·청년(소득無/有)·신혼부부·한부모·대학생·주거급여·고령자 등), 자치구 필터와 주택명·구·동 검색
 - 지도 위에 주택명 라벨 고정 표시 (핀을 눌러야만 보이는 방식이 아니라 항상 보이게)
 - 배경 지도: OpenFreeMap Liberty 스타일 기반(`data/map-style-liberty.json`) — 지명은 한국어(`name:ko`)를 우선하고, 군사구역(`landuse=military`) 채우기·경계와 비행장·활주로(`aeroway`·`aerodrome`), 상점·음식점 같은 세부 POI 아이콘·라벨은 스타일에서 빼 두었습니다. 대중교통은 철도역만 남깁니다. 지도 API 키가 필요 없고 비용은 0원입니다.
-- 상세 패널: 공급호수·전용면적·보증금(전세금)·월임대료, 임대조건(순위·소득·공급대상·보증금 최대전환 등) 선택, 호별 또는 공급형별 표, 카카오맵·네이버지도 길찾기 링크
+- 상세 패널: 공급호수·전용면적·보증금(전세금)·월임대료, 임대조건(순위·소득·공급대상·보증금 최대전환 등) 선택, 호별 또는 공급형별 표, **보증금 최대·최소 전환 시 임대조건**(공고문 기준 전환한도·이율·단위, 각 주택형 아래 표시), 카카오맵·네이버지도 길찾기 링크
 - 행복주택은 공급형별(대학생·청년·신혼부부·한부모·주거급여·고령자) 공급호수와 임대조건, 국민임대는 지구·단지 묶음별 모집세대수와 임대조건을 보여 줍니다. 묶음 공급은 세대수를 묶음당 한 번만 세고 상세 패널에 “N개 단지 합계”로 표시합니다.
 - 주소는 모두 공고문·공급주택목록에 적힌 도로명주소(또는 지번)를 무료 지오코딩해 좌표로 바꿨고, 243개 주소 전부를 실제 위치로 확인했습니다. 일부 도로명주소는 공고문의 지번·건물명으로 보정했습니다.
 
@@ -188,6 +189,12 @@
 
 `types`에 유형(색·임대조건 선택지)을, `pois`에 건물·단지 좌표와 임대조건을 둡니다. `types[].conditions`의 `terms`는 각 호·공급형의 `terms` 키를 가리키고, `conv: true`면 보증금 최대전환 금액(`convDeposit`·`convRent`)을 씁니다. 선택지 목록은 해당 주택에 실제로 있는 조건만 패널에 보이며, 처음 열 때는 가장 많은 공급형에 적용되는 조건을 기본으로 고릅니다.
 
+**보증금 상호전환(최대·최소 전환 보증금)** — 2026년 공고문 원문에서 확인한 값만 넣습니다.
+- `terms`의 `convDeposit`(범위면 `convDepositMin`·`convDepositMax`)·`convRent`(범위면 `convRentMin`·`convRentMax`) = 보증금 증액(최대 전환) 후 보증금·월임대료. `convMinDeposit`·`convMaxRent`(범위면 `convMinDepositMin`·`convMinDepositMax`, `convMaxRentMin`·`convMaxRentMax`) = 보증금 감액(최소 전환) 후 보증금·월임대료.
+- `convUpRate`·`convUpPct`·`convDownRate`·`convDownPct` = 연 이율(%)과 전환한도(%). 공고문이 퍼센트 대신 금액 한도만 주는 경우(LH 행복주택)는 `convUpLimitAmount`·`convDownLimitAmount`(원)를 넣고 퍼센트는 비웁니다.
+- 데이터셋 최상위 `conversion`: `available`(false면 `reason` 안내 — 예: 미리내집은 월임대료가 없어 상호전환 없음), `unit`(전환 단위), `unitLabel`, `note`(패널 아래 전환 안내 문구), `basis`(근거 공고문 쪽). `types[].convUpUnavailable`은 증액 전환이 없는 유형(LH 4차 신혼임대 Ⅱ형 전세형)의 안내 문구입니다.
+- 값 출처: LH 4차 신혼임대 Ⅰ·청년·행복주택, SH 국민임대·2차 행복주택은 공고문의 최대전환 표를 그대로 옮겼고, SH 2차 청년안심·하반기 신혼매입은 공고문이 정한 비율·이율·한도 산식으로 계산했습니다.
+
 - `pois[].units[]`: 호별 상세 데이터(기존 LH 매입임대)는 `bldg`·`ho`·`floor`·`area`·`common`·`total`·`rooms`·`elev`·`htype`·`terms`를 씁니다. 단지·공급형 단위 데이터(행복주택·미리내집·국민임대)는 호수 대신 `name`(표 첫 칸), `sub`(두 번째 줄), `area`·`areaMax`, `count`(공급호수·모집세대수)를 씁니다.
 - `pois[].terms`의 값은 단일 금액(`deposit`·`rent`) 대신 범위(`depositMin`·`depositMax`, `rentMin`·`rentMax`)를 둘 수 있습니다.
 - `unitHeaders`: 표 머리글 5개(`[첫 칸, 전용, 가운데 칸, 보증금, 월임대료]`)를 공고에 맞게 바꿉니다. `labels.deposit`·`labels.rent`로 금액 이름을 바꾸고(예: 미리내집은 `전세금`), 월임대료가 없는 공고는 월임대료 열을 숨깁니다. `note`는 상세 패널 아래에 붙는 공고별 주의 문구입니다.
@@ -209,7 +216,7 @@
 - Vanilla HTML / CSS / JavaScript — 빌드 도구·프레임워크·번들러 없음
 - Leaflet 1.9.4 + MapLibre GL JS 5.24.2 + maplibre-gl-leaflet 0.1.4, OpenFreeMap Liberty 벡터 타일 (지도)
 - GitHub Pages (main 브랜치 루트) — 정적 호스팅
-- 구조화 데이터: `WebApplication`, `WebSite` JSON-LD, OG/Twitter 카드 메타 태그
+- 구조화 데이터: `WebApplication`, `FAQPage`, `WebSite` JSON-LD, OG/Twitter 카드 메타 태그
 - GA4 이벤트: `select_housing_type`, `filter_notices`, `apply_example`, `reset_inputs`
 
 ## 기준표 갱신
@@ -225,4 +232,4 @@
 
 ## 변경 내역
 
-- `Docs/improvement-log-2026-12-18.md` — 2026-12-18 코드·데이터 분리, 공고 확장, 모바일·개인정보·저작권 마무리.
+- `Docs/improvement-log-2026-12-18.md` — 2026-12-18 코드·데이터 분리, 공고 확장, 모바일·개인정보·저작권 마무리, FAQ·지도 보증금 전환 보증금(12절).

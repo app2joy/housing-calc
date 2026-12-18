@@ -260,3 +260,12 @@
   - 터치 지원 1440×900(상세 패널 연 상태)에서 제스처 중 실측: MapLibre GL 줌 = Leaflet 줌 − 1(차이 0.000), 중심 좌표 동일(차이 0.000000°), 드래그 중 `dragging false`·종료 후 `true`, 오류 0.
 - 데스크톱 1440×900(비터치): 페이지 정상 로드, 휠 줌 14.00 → 15.64, 더블클릭 줌 15.64 → 16.64, POI 클릭(`클래시하우스4차`) 상세 패널 열림, 가로 넘침 0, 콘솔·페이지 오류 0, 실패 요청 0.
 - 스크린샷: `downloads/hc-onefinger-mobile-390x844.png`, `downloads/hc-onefinger-mobile-390x844-zooming.png`, `downloads/hc-onefinger-mobile-390x844-panel.png`, `downloads/hc-onefinger-desktop-1440x900.png`, `downloads/hc-onefinger-desktop-1440x900-panel.png`.
+
+### 라이브 검증
+
+- 커밋 `33040ec` 배포 후 `https://app2joy.github.io/housing-calc/map/`에서 확인: HTTP 200, 응답 HTML MD5 `5552591c341dcf57b58dbe55cb93a8d0`(로컬 `map/index.html`과 동일).
+- Playwright Chromium(모바일 390×844 `has_touch`·데스크톱 1440×900)으로 31개 항목 모두 통과.
+  - 모바일: 더블탭만 10.533 → 11.533(+1), 더블탭 후 아래로 120px 드래그 11.000 → 11.850(확대)·중심 이동 없음, 위로 120px 드래그 12.000 → 11.150(축소). 드래그 중 `active=true`·`dragging=false`, 드래그 중 MapLibre GL 줌 10.850 = Leaflet 줌 11.850 − 1·중심 동일, 끝난 뒤 `dragging=true`·`labelStats.zoom=11.85`. 제스처 뒤 일반 팬 중심 경도 0.0432° 이동, 두 번째 손가락 시 한 손 줌 취소·핀치로 줌 11 → 12, 상단 안내 띠 터치 시 줌 변화 없음.
+  - 모바일 POI: 라벨 `아덴하임` 탭 → 상세 패널 열림·제목 표시, POI 라벨 위에서 시작한 두 번째 탭+세로 드래그는 한 손 줌 모드에 들어가지 않음. 줌 11.6에서 화면 안 라벨 28개 최대 거리 36.1px·겹침 0. 콘솔 오류 0·페이지 오류 0·실패 요청 0·가로 넘침 0.
+  - 데스크톱: 로드 정상(줌 11.775, `zoomSnap=0`, 드래그 활성), 휠 줌 11.78 → 13.41, 더블클릭 줌 13.41 → 14.41, POI `클래시하우스4차` 클릭 시 상세 패널 열림, 가로 넘침 0, 콘솔·페이지 오류 0, 실패 요청 0.
+  - 라이브 스크린샷: `downloads/hc-onefinger-live-mobile-390x844.png`, `downloads/hc-onefinger-live-mobile-390x844-zooming.png`, `downloads/hc-onefinger-live-mobile-390x844-panel.png`, `downloads/hc-onefinger-live-desktop-1440x900.png`, `downloads/hc-onefinger-live-desktop-1440x900-panel.png`.

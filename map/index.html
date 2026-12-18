@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>서울 청약 주택 위치 지도 | 2026 SH·LH 공공임대 지도 8개</title>
-<meta name="description" content="2026년 SH·LH 공공임대 공고 8개 지도(LH 신혼·신생아 매입임대 Ⅰ·Ⅱ, 청년 매입임대, 행복주택, SH 장기전세2 미리내집, 국민임대, 2차 청년안심주택, 2차 행복주택, 하반기 신혼·신생아 매입임대 Ⅰ·Ⅱ)의 서울 공급주택을 무료 OpenStreetMap 지도에 표시합니다. 공고 선택, 유형·자치구 필터, 전용면적·보증금·월임대료를 한눈에 확인하세요.">
+<meta name="description" content="2026년 SH·LH 공공임대 공고 8개 지도(LH 신혼·신생아 매입임대 Ⅰ·Ⅱ, 청년 매입임대, 행복주택, SH 장기전세2 미리내집, 국민임대, 2차 청년안심주택, 2차 행복주택, 하반기 신혼·신생아 매입임대 Ⅰ·Ⅱ)의 서울 공급주택을 무료 OpenFreeMap 지도(한국어 지명)에 표시합니다. 공고 선택, 유형·자치구 필터, 전용면적·보증금·월임대료를 한눈에 확인하세요.">
 <link rel="canonical" href="https://app2joy.github.io/housing-calc/map/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1d4ed8">
@@ -28,7 +28,7 @@
   "@type": "WebApplication",
   "name": "서울 청약 주택 위치 지도 (2026 SH·LH 공공임대 공고)",
   "url": "https://app2joy.github.io/housing-calc/map/",
-  "description": "2026년 SH·LH 공공임대 공고 8개 지도의 서울 공급주택을 무료 OpenStreetMap 지도에 표시하고, 공고별 유형·자치구 필터와 전용면적·보증금·월임대료를 확인할 수 있는 지도.",
+  "description": "2026년 SH·LH 공공임대 공고 8개 지도의 서울 공급주택을 무료 OpenFreeMap 지도(한국어 지명)에 표시하고, 공고별 유형·자치구 필터와 전용면적·보증금·월임대료를 확인할 수 있는 지도.",
   "applicationCategory": "TravelApplication",
   "applicationSubCategory": "공공임대주택 위치 지도",
   "operatingSystem": "Any",
@@ -87,6 +87,7 @@
 <link rel="apple-touch-icon" href="/housing-calc/apple-touch-icon.png">
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="">
 <style>
   :root{
     --surface:#ffffff; --text:#111827; --sub:#6b7280; --border:#e5e7eb;
@@ -99,8 +100,11 @@
   html,body{height:100%;margin:0}
   body{font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",Roboto,sans-serif;color:var(--text);background:#dfe3e8;overflow:hidden;-webkit-text-size-adjust:100%}
   button,input,select{font:inherit}
-  #map{position:fixed;inset:0;z-index:1;background:#e5e7eb}
+  #map{position:fixed;inset:0;z-index:1;background:#f8f4f0}
   .leaflet-container{font-family:inherit}
+  /* 벡터(WebGL) 배경은 Leaflet 이 팬·줌·터치를 계속 처리하도록 입력을 받지 않는다 */
+  .leaflet-gl-layer,.leaflet-gl-layer canvas{pointer-events:none;outline:none}
+  .map-fallback{position:fixed;left:50%;top:calc(var(--site-nav-h) + var(--topbar-h) + 18px);transform:translateX(-50%);z-index:950;max-width:calc(100vw - 32px);background:rgba(255,255,255,.96);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:8px 12px;font-size:11.5px;font-weight:600;color:#4b5563;text-align:center}
 
   /* ---------- 공통 상단 네비게이션 (계산기 · 지도) ---------- */
   .site-nav{position:fixed;top:0;left:0;right:0;z-index:1110;height:calc(var(--site-nav-h) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #e5e7eb}
@@ -317,6 +321,8 @@
 </aside>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js" integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin=""></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/dist/leaflet-maplibre-gl.js" integrity="sha384-tXYNKOHx4T02jMP7YYCtBxPIv1B5gaA5mcVPBzqMp6d7VzWzxJgI2aWF/nJLrQdS" crossorigin=""></script>
 <script>
 /* ── 데이터 로딩 ────────────────────────────────────────────────
    ../data/notices.json         공고 목록 (지도가 있는 공고만 지도에 나타난다)
@@ -413,10 +419,32 @@ const state = {
 
 const map = L.map('map', { zoomControl: false, minZoom: 9, maxZoom: 18, wheelPxPerZoomLevel: 110 });
 L.control.zoom({ position: 'bottomright' }).addTo(map);
-L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png', {
-  maxZoom: 18,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · Tiles <a href="https://www.openstreetmap.de/" target="_blank" rel="noopener">openstreetmap.de</a>'
-}).addTo(map);
+/* 서울시청 기준 초기 화면 — 배경 레이어를 붙이기 전에 뷰가 있어야 한다 */
+map.setView([37.5665, 126.9780], 11);
+
+/* ---------- 배경 지도: OpenFreeMap Liberty 벡터 타일 ----------
+   data/map-style-liberty.json 은 OpenFreeMap Liberty 스타일에서
+   군사구역·비행장·세부 POI 표시를 걷어내고 한국어 지명을 우선하도록 고친 커스텀 스타일이다. */
+const MAP_ATTRIBUTION = '<a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+let baseMap = null;
+(function addBaseMap(){
+  map.attributionControl.addAttribution(MAP_ATTRIBUTION);
+  try {
+    baseMap = L.maplibreGL({
+      style: '../data/map-style-liberty.json',
+      attributionControl: { customAttribution: MAP_ATTRIBUTION },
+      /* 한글은 기기 글꼴로 그려 글리프 요청·로딩을 줄인다 */
+      localIdeographFontFamily: "'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR','Nanum Gothic',sans-serif",
+      padding: 0.1
+    }).addTo(map);
+  } catch (err) {
+    const note = document.createElement('div');
+    note.className = 'map-fallback';
+    note.textContent = '이 브라우저에서는 지도 배경을 표시할 수 없습니다. 주택 핀과 상세 정보는 그대로 쓸 수 있습니다.';
+    document.body.appendChild(note);
+    if (window.console) console.warn('[map] 벡터 지도 초기화 실패', err);
+  }
+})();
 
 /* ---------- 마커 ---------- */
 let entries = [];

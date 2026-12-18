@@ -139,3 +139,38 @@
 
 - 로컬 정적 서버 + Chromium(데스크톱 1440×900, 모바일 390×844): 계산기 26개 유형 전환·판정, 공고 카드 26개·출처 14건, 지도 8개 데이터셋 전환·핀 수·유형/자치구 필터·검색·상세 패널·임대조건 변경, 콘솔 오류 0, 가로 넘침 0.
 - 계산기 판정 확인: 전세임대Ⅰ 2인 469.3만 원, 전세임대Ⅱ 2인 821.3만 원, 일반매입 50% 1인 266.9만 원, 청년안심 신혼Ⅱ 2인 821.3만 원 등 공고문 표와 일치.
+
+## 11. 지도 배경을 OpenFreeMap Liberty 벡터 지도로 교체 (민감 구역·세부 POI 제거)
+
+기존 지도 배경은 `tile.openstreetmap.de`의 래스터 타일이었다. 공고 8개를 비교하는 화면에서 글자가 뭉개지고, 군사구역·공항·상점 POI가 그대로 드러나는 문제가 있어 OpenFreeMap Liberty 벡터 스타일로 바꿨다. Leaflet의 공고 전환·필터·검색·핀 라벨 회피·상세 패널·모바일 바텀시트는 그대로 두고 배경 레이어만 교체했다.
+
+### 라이브러리
+
+- Leaflet 1.9.4(기존) 위에 MapLibre GL JS 5.24.2 + `@maplibre/maplibre-gl-leaflet` 0.1.4를 unpkg에서 불러온다(모두 SRI 무결성 해시 포함). 지도 API 키가 없고 비용은 0원이다.
+- MapLibre GL은 512px 타일 기준이라 GL 줌은 Leaflet 줌보다 1 작게 동기화된다(플러그인 기본 동작). 실측에서 마커와 배경의 오프셋이 컨테이너 패딩 값(10%)과 정확히 일치해 정렬이 맞는 것을 확인했다.
+- 배경 캔버스는 `pointer-events:none`으로 두어 팬·줌·터치 드래그·마커 클릭을 Leaflet이 그대로 처리한다. WebGL을 못 쓰는 브라우저에서는 안내 문구만 띄우고 핀·상세는 계속 쓸 수 있게 했다.
+
+### 커스텀 스타일 `data/map-style-liberty.json`
+
+`https://tiles.openfreemap.org/styles/liberty`(JSON 43KB·레이어 111개)를 내려받아 다듬어 39KB·레이어 104개로 저장하고, 페이지가 이 파일을 직접 호스팅해 쓴다.
+
+- **군사·보안 구역**: `landuse`를 쓰는 레이어 6개 모두 `class != military` 필터를 붙여 군사구역 채우기·경계가 그려지지 않게 했다. `aeroway_fill`·`aeroway_runway`·`aeroway_taxiway`·`airport`(aerodrome_label) 레이어는 제거해 비행장·활주로·공항 아이콘·라벨이 나오지 않는다.
+- **세부 POI**: `poi_r1`·`poi_r7`·`poi_r20`(상점·음식점·관공서 등)을 제거하고 `poi_transit`은 철도역만 남겼다. 버스 정류장 라벨은 줌 15에서 90개 가까이 떠 주택 라벨을 가려서 뺐다.
+- **한국어 지명**: 모든 지명 `text-field`를 `coalesce(name:ko, name, name:en)`로 바꿔 한국어를 우선 표시하고, 라틴·비라틴 이름을 두 줄로 붙이던 식과 이탤릭 글꼴을 걷어냈다. 한글 글리프는 `localIdeographFontFamily`로 기기 글꼴에서 그려 로딩을 줄였다.
+- 스타일 파일 안 `metadata`에 원본 주소와 수정 내역, 라이선스(OpenFreeMap 스타일 MIT · © OpenMapTiles · © OpenStreetMap contributors)를 적어 두었다.
+
+### 출처 표기·문서
+
+- 지도 하단 출처를 `Leaflet | OpenFreeMap © OpenMapTiles · © OpenStreetMap contributors`로 바꿨다(Leaflet 접두어는 자동).
+- `/privacy/`의 바깥 요청 목록을 `tiles.openfreemap.org`(타일·글꼴·아이콘)와 unpkg의 세 라이브러리로 고치고, 출처·저작권 절에 OpenFreeMap·OpenMapTiles·MapLibre 라이선스와 스타일 수정 사실을 적었다. README·지도 메타 설명도 같은 내용으로 맞췄다.
+
+### 검증
+
+- 로컬 정적 서버 + Chromium(데스크톱 1440×900, 모바일 390×844, WebGL2): 페이지 오류 0, 실패 요청 0, 콘솔 오류 0(원본 Liberty 스타일에서도 나오는 스타일 검증 경고 3건만 남음).
+- 서울 6개 지점(시청·용산·이태원·김포공항·강남·노원) × 줌 11~16에서 렌더된 피처 가운데 `class=military`와 `aeroway`·`aerodrome_label`이 0건. 같은 타일에는 용산 일대 군사구역 폴리곤이 55건 들어 있어 필터가 실제로 동작함을 확인했다.
+- 8개 공고 전환·유형/자치구 필터·검색·상세 패널·임대조건 변경·딥링크(`?notice=…#H2-01`)·줌 컨트롤·모바일 터치 드래그·바텀시트를 확인했고, 마커 클릭과 핀 라벨 겹침 회피도 그대로 동작한다.
+- 용산 일대와 서울 전체 줌 스크린샷을 남겨 군사구역 음영·경계·라벨이 보이지 않는 것을 눈으로 확인했다.
+
+### 남은 점
+
+- 군사구역은 채우기·경계·라벨을 모두 걷어낸 상태라 용산 일대가 주변보다 비어 보인다(건물·도로는 OSM 원본 데이터 그대로). 필요하면 중립적인 landuse 색으로 채우는 선택지가 있으나, 지금은 아무 표시도 하지 않는 쪽을 택했다.

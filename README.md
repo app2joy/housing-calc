@@ -48,7 +48,7 @@
 
 ### 4. 서울 공급주택 위치 지도
 
-2026년 SH·LH 주요 공고의 공급주택을 무료 OpenStreetMap 지도 8개로 올렸습니다. 상단 공고 선택 드롭다운으로 공고별 지도를 바꿔 볼 수 있습니다.
+2026년 SH·LH 주요 공고의 공급주택을 무료 OpenFreeMap 지도 8개로 올렸습니다. 상단 공고 선택 드롭다운으로 공고별 지도를 바꿔 볼 수 있습니다. 배경 지도는 OpenFreeMap Liberty 벡터 스타일을 이 사이트용으로 다듬은 `data/map-style-liberty.json`을 쓰고, Leaflet 1.9.4 위에 MapLibre GL JS로 그립니다.
 
 | 지도 데이터 | 공고 | 규모 |
 | --- | --- | --- |
@@ -63,6 +63,7 @@
 
 - 공고 선택 드롭다운, 공고별 유형 필터 칩(예: LH 매입임대Ⅰ·Ⅱ, 남여공용·여성전용, 신규공급·재공급, 청년·청년(소득無/有)·신혼부부·한부모·대학생·주거급여·고령자 등), 자치구 필터와 주택명·구·동 검색
 - 지도 위에 주택명 라벨 고정 표시 (핀을 눌러야만 보이는 방식이 아니라 항상 보이게)
+- 배경 지도: OpenFreeMap Liberty 스타일 기반(`data/map-style-liberty.json`) — 지명은 한국어(`name:ko`)를 우선하고, 군사구역(`landuse=military`) 채우기·경계와 비행장·활주로(`aeroway`·`aerodrome`), 상점·음식점 같은 세부 POI 아이콘·라벨은 스타일에서 빼 두었습니다. 대중교통은 철도역만 남깁니다. 지도 API 키가 필요 없고 비용은 0원입니다.
 - 상세 패널: 공급호수·전용면적·보증금(전세금)·월임대료, 임대조건(순위·소득·공급대상·보증금 최대전환 등) 선택, 호별 또는 공급형별 표, 카카오맵·네이버지도 길찾기 링크
 - 행복주택은 공급형별(대학생·청년·신혼부부·한부모·주거급여·고령자) 공급호수와 임대조건, 국민임대는 지구·단지 묶음별 모집세대수와 임대조건을 보여 줍니다. 묶음 공급은 세대수를 묶음당 한 번만 세고 상세 패널에 “N개 단지 합계”로 표시합니다.
 - 주소는 모두 공고문·공급주택목록에 적힌 도로명주소(또는 지번)를 무료 지오코딩해 좌표로 바꿨고, 243개 주소 전부를 실제 위치로 확인했습니다. 일부 도로명주소는 공고문의 지번·건물명으로 보정했습니다.
@@ -79,8 +80,8 @@
 ## 출처·저작권과 운영 비용
 
 - 기준표·마감 일시는 SH 서울주택도시공사(i-sh.co.kr)·LH 한국토지주택공사(apply.lh.or.kr) 공개 입주자모집공고문을 옮긴 것이고, 공고문 원문의 저작권은 각 기관에 있습니다. 두 기관과 제휴한 공식 서비스가 아닌 비공식 참고용 도구이며, 공고별 원문 링크는 계산기 하단 `기준표 출처`(notices.json의 `source`)와 `적용 기준표 안내`에 있습니다.
-- 지도는 © OpenStreetMap contributors(ODbL), 타일은 tile.openstreetmap.de, 라이브러리는 Leaflet 1.9.4(BSD 2-Clause)를 씁니다. 지도 화면 하단에 출처를 표시합니다.
-- 파비콘·OG 이미지는 직접 제작했고, 외부 유료 이미지·유료 폰트·유료 지도 API를 쓰지 않습니다. GitHub Pages + OpenStreetMap으로 운영 비용은 0원입니다.
+- 지도 데이터는 © OpenStreetMap contributors(ODbL), 배경 지도 타일·스타일은 OpenFreeMap(MIT 스타일) © OpenMapTiles, 라이브러리는 Leaflet 1.9.4(BSD 2-Clause)와 MapLibre GL JS 5.24.2(BSD 3-Clause), maplibre-gl-leaflet 0.1.4(ISC)를 씁니다. 지도 화면 하단에 `Leaflet | OpenFreeMap © OpenMapTiles · © OpenStreetMap contributors`로 출처를 표시합니다.
+- 파비콘·OG 이미지는 직접 제작했고, 외부 유료 이미지·유료 폰트·유료 지도 API를 쓰지 않습니다. GitHub Pages + OpenFreeMap으로 운영 비용은 0원이고 API 키도 필요 없습니다.
 
 ## 파일 구조
 
@@ -95,6 +96,7 @@
 │   └── improvement-log-2026-12-18.md # 2026-12-18 개선 내역
 ├── data/                            # 데이터만 모아 둔 폴더 — 화면 코드는 건드리지 않는다
 │   ├── notices.json                 #   공고 목록(기관·지역·접수기간·마감·기준 ID·지도 파일)
+│   ├── map-style-liberty.json       #   지도 배경 스타일(OpenFreeMap Liberty 경량 커스텀, 한국어 지명)
 │   ├── rules/
 │   │   └── 2026.json                #   연도별 기준표(소득·총자산·차량·출산 자녀 완화)
 │   └── maps/                        #   공고별 지도 데이터 8개
@@ -205,7 +207,7 @@
 ## 기술 스택
 
 - Vanilla HTML / CSS / JavaScript — 빌드 도구·프레임워크·번들러 없음
-- Leaflet 1.9.4 + OpenStreetMap 타일 (지도)
+- Leaflet 1.9.4 + MapLibre GL JS 5.24.2 + maplibre-gl-leaflet 0.1.4, OpenFreeMap Liberty 벡터 타일 (지도)
 - GitHub Pages (main 브랜치 루트) — 정적 호스팅
 - 구조화 데이터: `WebApplication`, `WebSite` JSON-LD, OG/Twitter 카드 메타 태그
 - GA4 이벤트: `select_housing_type`, `filter_notices`, `apply_example`, `reset_inputs`

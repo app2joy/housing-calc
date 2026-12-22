@@ -64,7 +64,10 @@
         "label": "SH 제9차 장기전세주택2(미리내집) 입주자 모집공고(2026.12.21.)",
         "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C296/www/brd/m_244/view.do?seq=315160"
       },
-      "map": null
+      "map": {
+        "file": "maps/sh-2026-9th-mirinae.json",
+        "label": "SH 제9차 장기전세2 미리내집"
+      }
     },
     {
       "id": "sh-2026-52-longterm",
@@ -153,7 +156,10 @@
         "label": "SH 제52차 장기전세주택 입주자 모집공고(2026.12.21., 서울리츠3호 포함)",
         "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C296/www/brd/m_244/view.do?seq=315155"
       },
-      "map": null
+      "map": {
+        "file": "maps/sh-2026-52nd-longterm.json",
+        "label": "SH 제52차 장기전세(서울리츠3호 포함)"
+      }
     },
     {
       "id": "sh-2026-2-longterm",

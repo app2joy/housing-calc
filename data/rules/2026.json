@@ -1876,6 +1876,893 @@
           41300
         ]
       }
+    },
+    "sh_dongjak_new50": {
+      "name": "SH 동작구 신혼부부 맞춤형 (소득 50% 이하)",
+      "audience": "신혼",
+      "tab": {
+        "name": "동작 신혼 맞춤형 50%",
+        "sub": "소득 50% · 총자산 2.45억 · 자동차 4,542만"
+      },
+      "formLabel": "동작 신혼 50%",
+      "sizeHint": "신혼·예비신혼·한부모가족, 2인 이상(2인 가구 10% 가산)",
+      "minSize": 2,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "2": 50,
+        "3": 50,
+        "4": 50,
+        "5": 50
+      },
+      "income": {
+        "single": {
+          "2": 352.0,
+          "3": 408.4,
+          "4": 440.1,
+          "5": 466.3
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 24500,
+      "birth": null
+    },
+    "sh_dongjak_new70": {
+      "name": "SH 동작구 신혼부부 맞춤형 (소득 50% 초과~70%)",
+      "audience": "신혼",
+      "tab": {
+        "name": "동작 신혼 맞춤형 70%",
+        "sub": "소득 70% · 자산·자동차 기준 미적용"
+      },
+      "formLabel": "동작 신혼 70%",
+      "sizeHint": "신혼·예비신혼·한부모가족, 2인 이상(2인 가구 10% 가산)",
+      "minSize": 2,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "2": 70,
+        "3": 70,
+        "4": 70,
+        "5": 70
+      },
+      "income": {
+        "single": {
+          "2": 469.3,
+          "3": 571.8,
+          "4": 616.2,
+          "5": 652.9
+        }
+      },
+      "realEstateMax": null,
+      "carMax": null,
+      "totalAssetMax": null,
+      "birth": null
+    },
+    "sh_geumcheon_sinhon50": {
+      "name": "SH 금천구 신혼부부 맞춤형 (1순위 50%)",
+      "audience": "신혼",
+      "tab": {
+        "name": "금천 신혼 맞춤형 50%",
+        "sub": "소득 50% · 총자산 2.45억 · 자동차 4,542만"
+      },
+      "formLabel": "금천 신혼 50%",
+      "sizeHint": "신혼·예비신혼부부, 2인 이상(2인 가구 10% 가산)",
+      "minSize": 2,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "2": 50,
+        "3": 50,
+        "4": 50,
+        "5": 50
+      },
+      "income": {
+        "single": {
+          "2": 352.0,
+          "3": 408.4,
+          "4": 440.1,
+          "5": 466.3
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 24500,
+      "birth": null
+    },
+    "sh_geumcheon_sinhon100": {
+      "name": "SH 금천구 신혼부부 맞춤형 (2순위 100%)",
+      "audience": "신혼",
+      "tab": {
+        "name": "금천 신혼 맞춤형 100%",
+        "sub": "소득 100% · 자산·자동차 기준 미적용"
+      },
+      "formLabel": "금천 신혼 100%",
+      "sizeHint": "신혼·예비신혼부부, 2인 이상(2인 가구 10% 가산)",
+      "minSize": 2,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "2": 100,
+        "3": 100,
+        "4": 100,
+        "5": 100
+      },
+      "income": {
+        "single": {
+          "2": 645.3,
+          "3": 816.8,
+          "4": 880.2,
+          "5": 932.7
+        }
+      },
+      "realEstateMax": null,
+      "carMax": null,
+      "totalAssetMax": null,
+      "birth": null
+    },
+    "sh_mapo_new50": {
+      "name": "SH 마포구 맞춤형 (신혼 50%)",
+      "audience": "신혼",
+      "tab": {
+        "name": "마포 신혼 맞춤형 50%",
+        "sub": "소득 50% · 총자산 2.45억 · 자동차 4,542만"
+      },
+      "formLabel": "마포 신혼 50%",
+      "sizeHint": "신혼·예비신혼부부, 2인 이상",
+      "minSize": 2,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "2": 50,
+        "3": 50,
+        "4": 50,
+        "5": 50
+      },
+      "income": {
+        "single": {
+          "2": 352.0,
+          "3": 408.4,
+          "4": 440.1,
+          "5": 466.3
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 24500,
+      "birth": null
+    },
+    "sh_mapo_new70": {
+      "name": "SH 마포구 맞춤형 (신혼 70%)",
+      "audience": "신혼",
+      "tab": {
+        "name": "마포 신혼 맞춤형 70%",
+        "sub": "소득 70% · 자산·자동차 기준 미적용"
+      },
+      "formLabel": "마포 신혼 70%",
+      "sizeHint": "신혼·예비신혼부부, 2인 이상",
+      "minSize": 2,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "2": 70,
+        "3": 70,
+        "4": 70,
+        "5": 70
+      },
+      "income": {
+        "single": {
+          "2": 469.3,
+          "3": 571.8,
+          "4": 616.2,
+          "5": 652.9
+        }
+      },
+      "realEstateMax": null,
+      "carMax": null,
+      "totalAssetMax": null,
+      "birth": null
+    },
+    "sh_mapo_youth50": {
+      "name": "SH 마포구 맞춤형 (청년 50%)",
+      "audience": "청년",
+      "tab": {
+        "name": "마포 청년 맞춤형 50%",
+        "sub": "소득 50% · 총자산 2.45억 · 자동차 4,542만"
+      },
+      "formLabel": "마포 청년 50%",
+      "sizeHint": "만 19~39세 서울 거주자·서울 소재 대학생, 1~5인",
+      "minSize": 1,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "1": 50,
+        "2": 50,
+        "3": 50,
+        "4": 50,
+        "5": 50
+      },
+      "income": {
+        "single": {
+          "1": 266.9,
+          "2": 352.0,
+          "3": 408.4,
+          "4": 440.1,
+          "5": 466.3
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 24500,
+      "birth": null
+    },
+    "sh_mapo_youth70": {
+      "name": "SH 마포구 맞춤형 (청년 70%)",
+      "audience": "청년",
+      "tab": {
+        "name": "마포 청년 맞춤형 70%",
+        "sub": "소득 70% · 자산·자동차 기준 미적용"
+      },
+      "formLabel": "마포 청년 70%",
+      "sizeHint": "만 19~39세 서울 거주자·서울 소재 대학생, 1~5인",
+      "minSize": 1,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "1": 70,
+        "2": 70,
+        "3": 70,
+        "4": 70,
+        "5": 70
+      },
+      "income": {
+        "single": {
+          "1": 343.2,
+          "2": 469.3,
+          "3": 571.8,
+          "4": 616.2,
+          "5": 652.9
+        }
+      },
+      "realEstateMax": null,
+      "carMax": null,
+      "totalAssetMax": null,
+      "birth": null
+    },
+    "sh_sinnae_medical": {
+      "name": "SH 신내의료안심주택",
+      "audience": "일반",
+      "tab": {
+        "name": "신내 의료안심주택",
+        "sub": "소득 70% · 총자산 3.45억 · 1~2인"
+      },
+      "formLabel": "신내 의료안심",
+      "sizeHint": "의료취약 1~2인 가구(1순위 의료욕구판정·2순위 만 50~65세 미만)",
+      "minSize": 1,
+      "maxSize": 2,
+      "dual": null,
+      "pct": {
+        "1": 70,
+        "2": 70
+      },
+      "income": {
+        "single": {
+          "1": 343.2,
+          "2": 469.3
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": null
+    },
+    "sh_yeonggu70": {
+      "name": "SH 2026년 영구임대 (소득 70% 이하)",
+      "audience": "일반",
+      "tab": {
+        "name": "SH 영구임대 70%",
+        "sub": "소득 70%(1인 90%·2인 80%) · 총자산 2.45억"
+      },
+      "formLabel": "SH 영구임대 70%",
+      "sizeHint": "소득 기준 적용 대상(국가유공자·북한이탈주민·장애인·아동복지시설퇴소자), 1~5인",
+      "minSize": 1,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "1": 90,
+        "2": 80,
+        "3": 70,
+        "4": 70,
+        "5": 70
+      },
+      "income": {
+        "single": {
+          "1": 343.2,
+          "2": 469.3,
+          "3": 571.8,
+          "4": 616.2,
+          "5": 652.9
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 24500,
+      "birth": {
+        "car": [
+          4542,
+          4996,
+          5451
+        ],
+        "totalAsset": [
+          24500,
+          27000,
+          29400
+        ]
+      }
+    },
+    "lh_happy_gajwa_college": {
+      "name": "LH 행복주택 가좌·휘경 (대학생 계층)",
+      "audience": "청년",
+      "tab": {
+        "name": "LH 가좌·휘경 행복 대학생",
+        "sub": "소득 120~100% · 총자산 1.08억 · 차량 없음"
+      },
+      "formLabel": "가좌·휘경 행복 대학생",
+      "incomeLabel": "본인+부모 월평균소득",
+      "sizeHint": "대학생·취업준비생(미혼), 본인+부모, 1인 120% · 2인 110% · 3인 이상 100%",
+      "minSize": 1,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "1": 120,
+        "2": 110,
+        "3": 100,
+        "4": 100,
+        "5": 100
+      },
+      "income": {
+        "single": {
+          "1": 457.6,
+          "2": 645.3,
+          "3": 816.8,
+          "4": 880.2,
+          "5": 932.7
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 0,
+      "totalAssetMax": 10800,
+      "birth": {
+        "car": null,
+        "totalAsset": [
+          10800,
+          11900,
+          13000
+        ]
+      }
+    },
+    "lh_happy_gajwa_youth": {
+      "name": "LH 행복주택 가좌·휘경 (청년 계층)",
+      "audience": "청년",
+      "tab": {
+        "name": "LH 가좌·휘경 행복 청년",
+        "sub": "소득 120~100% · 총자산 2.51억"
+      },
+      "formLabel": "가좌·휘경 행복 청년",
+      "sizeHint": "청년·사회초년생, 1인 120% · 2인 110% · 3인 이상 100%",
+      "minSize": 1,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "1": 120,
+        "2": 110,
+        "3": 100,
+        "4": 100,
+        "5": 100
+      },
+      "income": {
+        "single": {
+          "1": 457.6,
+          "2": 645.3,
+          "3": 816.8,
+          "4": 880.2,
+          "5": 932.7
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 25100,
+      "birth": {
+        "car": [
+          4542,
+          4996,
+          5451
+        ],
+        "totalAsset": [
+          25100,
+          27600,
+          30100
+        ]
+      }
+    },
+    "lh_happy_gajwa_newlywed": {
+      "name": "LH 행복주택 가좌·휘경 (신혼부부·한부모 계층)",
+      "audience": "신혼",
+      "tab": {
+        "name": "LH 가좌·휘경 행복 신혼",
+        "sub": "소득 110~100% · 맞벌이 130~120% · 총자산 3.45억"
+      },
+      "formLabel": "가좌·휘경 행복 신혼",
+      "sizeHint": "신혼·예비신혼·한부모, 2인 110%(맞벌이 130%) · 3인 이상 100%(맞벌이 120%)",
+      "minSize": 2,
+      "maxSize": 5,
+      "dual": {
+        "on": "맞벌이 (130~120%)",
+        "off": "외벌이 (110~100%)",
+        "onPct": "130~120%",
+        "offPct": "110~100%"
+      },
+      "pct": {
+        "2": 110,
+        "3": 100,
+        "4": 100,
+        "5": 100
+      },
+      "dualPct": {
+        "2": 130,
+        "3": 120,
+        "4": 120,
+        "5": 120
+      },
+      "income": {
+        "single": {
+          "2": 645.3,
+          "3": 816.8,
+          "4": 880.2,
+          "5": 932.7
+        },
+        "dual": {
+          "2": 762.6,
+          "3": 980.2,
+          "4": 1056.3,
+          "5": 1119.2
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": {
+        "car": [
+          4542,
+          4996,
+          5451
+        ],
+        "totalAsset": [
+          34500,
+          37900,
+          41300
+        ]
+      }
+    },
+    "lh_senior_maeip_50": {
+      "name": "LH 고령자 매입임대 (2순위 소득 50%)",
+      "audience": "일반",
+      "tab": {
+        "name": "LH 고령자 매입 50%",
+        "sub": "소득 50% · 총자산 2.45억 · 자동차 4,542만"
+      },
+      "formLabel": "고령자 매입 50%",
+      "sizeHint": "만 65세 이상·2순위 소득 50% 이하(1인 20%p·2인 10%p 가산)",
+      "minSize": 1,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "1": 50,
+        "2": 50,
+        "3": 50,
+        "4": 50,
+        "5": 50
+      },
+      "income": {
+        "single": {
+          "1": 266.9,
+          "2": 352.0,
+          "3": 408.4,
+          "4": 440.1,
+          "5": 466.3
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 24500,
+      "birth": {
+        "car": [
+          4542,
+          4996,
+          5451
+        ],
+        "totalAsset": [
+          24500,
+          27000,
+          29400
+        ]
+      }
+    },
+    "lh_senior_maeip_70": {
+      "name": "LH 고령자 매입임대 (70% 이하)",
+      "audience": "일반",
+      "tab": {
+        "name": "LH 고령자 매입 70%",
+        "sub": "소득 70% · 총자산 2.45억 · 자동차 4,542만"
+      },
+      "formLabel": "고령자 매입 70%",
+      "sizeHint": "만 65세 이상·1순위(국가유공자·장애인 등) 소득 70% 이하(1인 20%p·2인 10%p 가산)",
+      "minSize": 1,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "1": 70,
+        "2": 70,
+        "3": 70,
+        "4": 70,
+        "5": 70
+      },
+      "income": {
+        "single": {
+          "1": 343.2,
+          "2": 469.3,
+          "3": 571.8,
+          "4": 616.2,
+          "5": 652.9
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 24500,
+      "birth": {
+        "car": [
+          4542,
+          4996,
+          5451
+        ],
+        "totalAsset": [
+          24500,
+          27000,
+          29400
+        ]
+      }
+    },
+    "lh_senior_maeip_100": {
+      "name": "LH 고령자 매입임대 (장애인 100%)",
+      "audience": "일반",
+      "tab": {
+        "name": "LH 고령자 매입 100%",
+        "sub": "소득 100% · 총자산 2.45억 · 자동차 4,542만"
+      },
+      "formLabel": "고령자 매입 100%",
+      "sizeHint": "만 65세 이상·2순위 소득 100% 이하 장애인(1인 20%p·2인 10%p 가산)",
+      "minSize": 1,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "1": 100,
+        "2": 100,
+        "3": 100,
+        "4": 100,
+        "5": 100
+      },
+      "income": {
+        "single": {
+          "1": 457.6,
+          "2": 645.3,
+          "3": 816.8,
+          "4": 880.2,
+          "5": 932.7
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 24500,
+      "birth": {
+        "car": [
+          4542,
+          4996,
+          5451
+        ],
+        "totalAsset": [
+          24500,
+          27000,
+          29400
+        ]
+      }
+    },
+    "lh_yeonggu70": {
+      "name": "LH 2026년 서울 영구임대 (소득 70% 이하)",
+      "audience": "일반",
+      "tab": {
+        "name": "LH 영구임대 70%",
+        "sub": "소득 70%(1인 90%·2인 80%) · 총자산 2.45억"
+      },
+      "formLabel": "LH 영구임대 70%",
+      "sizeHint": "소득 기준 적용 대상(국가유공자·북한이탈주민·장애인·아동복지시설퇴소자), 1~5인",
+      "minSize": 1,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "1": 90,
+        "2": 80,
+        "3": 70,
+        "4": 70,
+        "5": 70
+      },
+      "income": {
+        "single": {
+          "1": 343.2,
+          "2": 469.3,
+          "3": 571.8,
+          "4": 616.2,
+          "5": 652.9
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 24500,
+      "birth": {
+        "car": [
+          4542,
+          4996,
+          5451
+        ],
+        "totalAsset": [
+          24500,
+          27000,
+          29400
+        ]
+      }
+    },
+    "sh_magok_doseonsuk": {
+      "name": "SH 마곡 이음스테이(도전숙)",
+      "audience": "청년",
+      "tab": {
+        "name": "마곡 이음스테이(도전숙)",
+        "sub": "소득 120~100% · 총자산 2.51억 · 자동차 4,542만"
+      },
+      "formLabel": "마곡 도전숙",
+      "sizeHint": "만 19~39세 미혼 청년(강서구 창업·마곡지구 전략산업 종사자), 1인 120%·2인 110%·3인 이상 100%",
+      "minSize": 1,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "1": 120,
+        "2": 110,
+        "3": 100,
+        "4": 100,
+        "5": 100
+      },
+      "income": {
+        "single": {
+          "1": 457.6,
+          "2": 645.3,
+          "3": 816.8,
+          "4": 880.2,
+          "5": 932.7
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 25100,
+      "birth": null
+    },
+    "sh_okryu_single": {
+      "name": "SH 옥류서원 (도시근로자 70%)",
+      "audience": "일반",
+      "tab": {
+        "name": "옥류서원 70%",
+        "sub": "소득 70% · 자산·자동차 기준 없음"
+      },
+      "formLabel": "옥류서원 70%",
+      "sizeHint": "서울 거주 무주택세대구성원, 1~3인(1인 20%p·2인 10%p 가산)",
+      "minSize": 1,
+      "maxSize": 3,
+      "dual": null,
+      "pct": {
+        "1": 70,
+        "2": 70,
+        "3": 70
+      },
+      "income": {
+        "single": {
+          "1": 266.9,
+          "2": 410.6,
+          "3": 571.8
+        }
+      },
+      "realEstateMax": null,
+      "carMax": null,
+      "totalAssetMax": null,
+      "birth": null
+    },
+    "sh_okryu_newlywed": {
+      "name": "SH 옥류서원 (신혼부부 120%)",
+      "audience": "신혼",
+      "tab": {
+        "name": "옥류서원 신혼 120%",
+        "sub": "소득 120% · 2인 · 자산·자동차 기준 없음"
+      },
+      "formLabel": "옥류서원 신혼 120%",
+      "sizeHint": "신혼·예비신혼부부, 2인 가구",
+      "minSize": 2,
+      "maxSize": 2,
+      "dual": null,
+      "pct": {
+        "2": 120
+      },
+      "income": {
+        "single": {
+          "2": 703.95
+        }
+      },
+      "realEstateMax": null,
+      "carMax": null,
+      "totalAssetMax": null,
+      "birth": null
+    },
+    "sh_hwagok_youth": {
+      "name": "SH 화곡 사회주택 (청년)",
+      "audience": "청년",
+      "tab": {
+        "name": "화곡 사회주택 청년",
+        "sub": "소득 120% · 총자산 2.51억"
+      },
+      "formLabel": "화곡 사회주택 청년",
+      "sizeHint": "서울 거주(예비서울시민 포함) 무주택 청년(자산 2.51억), 1~3인",
+      "minSize": 1,
+      "maxSize": 3,
+      "dual": null,
+      "pct": {
+        "1": 120,
+        "2": 120,
+        "3": 120
+      },
+      "income": {
+        "single": {
+          "1": 457.6,
+          "2": 703.9,
+          "3": 980.2
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 25100,
+      "birth": null
+    },
+    "sh_hwagok_general": {
+      "name": "SH 화곡 사회주택 (신혼·고령자·일반 1인)",
+      "audience": "일반",
+      "tab": {
+        "name": "화곡 사회주택 일반",
+        "sub": "소득 120% · 총자산 3.45억"
+      },
+      "formLabel": "화곡 사회주택 일반",
+      "sizeHint": "신혼부부·고령자·일반 1인 가구, 1~3인(공고문 소득표 1~3인)",
+      "minSize": 1,
+      "maxSize": 3,
+      "dual": null,
+      "pct": {
+        "1": 120,
+        "2": 120,
+        "3": 120
+      },
+      "income": {
+        "single": {
+          "1": 457.6,
+          "2": 703.9,
+          "3": 980.2
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": null
+    },
+    "sh_teukhwa_geumcheon": {
+      "name": "SH 특화형 매입임대 (청년·금천)",
+      "audience": "청년",
+      "tab": {
+        "name": "특화형 매입임대 금천",
+        "sub": "소득 100% · 총자산 3.45억 · 자동차 4,542만"
+      },
+      "formLabel": "특화형 매입임대 금천",
+      "sizeHint": "미혼 청년(만 19~39세), 1~5인",
+      "minSize": 1,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "1": 100,
+        "2": 100,
+        "3": 100,
+        "4": 100,
+        "5": 100
+      },
+      "income": {
+        "single": {
+          "1": 457.6,
+          "2": 645.3,
+          "3": 816.8,
+          "4": 880.2,
+          "5": 932.7
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": null
+    },
+    "sh_teukhwa_seocho": {
+      "name": "SH 특화형 매입임대 (청년·서초)",
+      "audience": "청년",
+      "tab": {
+        "name": "특화형 매입임대 서초",
+        "sub": "소득 100% · 총자산 3.45억 · 자동차 4,542만"
+      },
+      "formLabel": "특화형 매입임대 서초",
+      "sizeHint": "미혼 청년(만 19~39세), 1~5인",
+      "minSize": 1,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "1": 100,
+        "2": 100,
+        "3": 100,
+        "4": 100,
+        "5": 100
+      },
+      "income": {
+        "single": {
+          "1": 457.6,
+          "2": 645.3,
+          "3": 816.8,
+          "4": 880.2,
+          "5": 932.7
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": null
+    },
+    "sh_teukhwa_baekam": {
+      "name": "SH 특화형 매입임대 (청년·백암복지재단)",
+      "audience": "청년",
+      "tab": {
+        "name": "특화형 매입임대 백암",
+        "sub": "소득 100% · 총자산 3.45억 · 자동차 4,542만"
+      },
+      "formLabel": "특화형 매입임대 백암",
+      "sizeHint": "미혼 청년(만 19~39세), 1~5인",
+      "minSize": 1,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "1": 100,
+        "2": 100,
+        "3": 100,
+        "4": 100,
+        "5": 100
+      },
+      "income": {
+        "single": {
+          "1": 457.6,
+          "2": 645.3,
+          "3": 816.8,
+          "4": 880.2,
+          "5": 932.7
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": null
     }
   }
 }

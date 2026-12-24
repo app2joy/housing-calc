@@ -239,6 +239,8 @@
     grid-template-columns: 1fr;
     gap: 16px;
   }
+  /* 그리드 항목의 min-width:auto 때문에 안의 표(nowrap)가 좁은 화면을 밀어내지 않게 한다 */
+  main > section { min-width: 0; }
   @media (min-width: 820px) {
     main {
       grid-template-columns: 1.05fr 0.95fr;
@@ -506,6 +508,14 @@
   .status-pill.open { background: var(--pass-bg); color: var(--pass); border-color: transparent; }
   .status-pill.urgent { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
   .status-pill.upcoming { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+  /* 적용 기준표 안내 제목 옆 상태별 건수 요약 배지 */
+  .details-counts {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
   .status-strip {
     max-width: 1000px;
     margin: 12px auto 0;
@@ -635,6 +645,7 @@
     h1 { font-size: 17px; }
     details table { font-size: 10.5px; }
     details th, details td { padding: 3px 5px; }
+    .details-counts { display: flex; margin: 6px 0 0; }
     .verdict-title { font-size: 16px; }
     .quick-chips .chip { font-size: 11px; padding: 6px 9px; min-height: 30px; }
     /* 좁은 화면: 머리글은 따라오지 않게 해 결과·입력이 먼저 보이게 한다 */
@@ -1241,17 +1252,28 @@ function renderBirthBlock() {
 
 function renderDetails() {
   const summary = document.getElementById("detailsSummary");
-  const seen = {};
-  const pills = [];
-  NOTICES.forEach(n => {
-    const key = n.agency + "|" + n.deadline;
-    if (seen[key]) return;
-    seen[key] = true;
-    pills.push(`<span class="status-pill" data-deadline="${n.deadline}" data-apply-from="${esc(n.applyFrom || "")}" data-prefix="${esc(n.agency)}"></span>`);
-  });
-  summary.innerHTML = `적용 기준표 안내 (${esc(RULESET.year || "")}년 공고 기준) ${pills.join(" ")}`;
+  summary.innerHTML = `적용 기준표 안내 (${esc(RULESET.year || "")}년 공고 기준) <span id="detailsCounts" class="details-counts"></span>`;
 
-  const lis = NOTICES.map(n => {
+  /* 접수 중(마감 빠른순) → 접수 예정(시작 빠른순) → 마감(최근 마감순) */
+  const sorted = NOTICES.map((n, idx) => {
+    const i = deadlineInfo(n.deadline, n.applyFrom || null);
+    const group = !i ? 2 : i.closed ? 2 : i.beforeStart ? 1 : 0;
+    let key = 0;
+    if (group === 1) {
+      const sp = n.applyFrom ? parseStart(n.applyFrom) : null;
+      key = sp ? sp.start.getTime() : 0;
+    } else {
+      const p = parseDeadline(n.deadline);
+      key = p ? p.end.getTime() : 0;
+    }
+    return { n, group, key, idx };
+  }).sort((a, b) => {
+    if (a.group !== b.group) return a.group - b.group;
+    if (a.key !== b.key) return a.group === 2 ? b.key - a.key : a.key - b.key;
+    return a.idx - b.idx;
+  }).map(t => t.n);
+
+  const lis = sorted.map(n => {
     const d = n.details || {};
     let s = `<li><b>${esc(d.title || n.title)}</b>(${esc(d.suffix || "")}) <span class="status-pill" data-deadline="${n.deadline}" data-apply-from="${esc(n.applyFrom || "")}"></span>`;
     if (d.lead) s += " — " + d.lead;
@@ -1589,12 +1611,30 @@ function renderDeadline() {
     el.className = "status-pill t-status" + (statusClass(i) ? " " + statusClass(i) : "");
   });
 
-  // 기준표 안내의 배지
+  // 기준표 안내의 공고별 배지
   document.querySelectorAll("[data-deadline]").forEach(el => {
     const i = deadlineInfo(el.dataset.deadline, el.dataset.applyFrom || null);
     el.textContent = (el.dataset.prefix ? el.dataset.prefix + " " : "") + statusText(i, false);
     el.className = "status-pill" + (statusClass(i) ? " " + statusClass(i) : "");
   });
+
+  // 기준표 안내 제목 옆 상태별 건수 요약 배지
+  const countsEl = document.getElementById("detailsCounts");
+  if (countsEl) {
+    const c = { open: 0, upcoming: 0, closed: 0 };
+    NOTICES.forEach(n => {
+      const i = deadlineInfo(n.deadline, n.applyFrom || null);
+      if (!i) return;
+      if (i.closed) c.closed++;
+      else if (i.beforeStart) c.upcoming++;
+      else c.open++;
+    });
+    const pills = [];
+    if (c.open) pills.push(`<span class="status-pill open">접수 중 ${c.open}건</span>`);
+    if (c.upcoming) pills.push(`<span class="status-pill upcoming">접수 예정 ${c.upcoming}건</span>`);
+    if (c.closed) pills.push(`<span class="status-pill">마감 ${c.closed}건</span>`);
+    countsEl.innerHTML = pills.join(" ");
+  }
 
   // 기준표 안내 마지막 줄
   const noteEl = document.getElementById("detailsNote");

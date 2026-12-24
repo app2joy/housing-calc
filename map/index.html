@@ -9,6 +9,44 @@
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1d4ed8">
 
+<!-- 로딩 최적화: 지도 타일 서버·라이브러리 CDN 연결을 먼저 열어 둔다 -->
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://tiles.openfreemap.org">
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
+<!-- 데이터 조기 요청: leaflet·maplibre 스크립트를 내려받는 동안 공고 목록, 첫 화면 지도 JSON, 지도 스타일을 미리 받아 둔다 -->
+<script>
+(function(){
+  var P = window.__prefetch = { json: {} };
+  P.getJson = function(url){
+    if (!P.json[url]){
+      P.json[url] = fetch(url, { cache: 'default' }).then(function(r){
+        if (!r.ok) throw new Error(url + ' 응답 ' + r.status);
+        return r.json();
+      }).catch(function(err){ delete P.json[url]; throw err; });
+    }
+    return P.json[url];
+  };
+  P.pickFile = function(index){
+    var seen = [];
+    var list = (index.notices || []).filter(function(n){ return n.map && n.map.file; }).filter(function(n){
+      if (seen.indexOf(n.map.file) >= 0) return false;
+      seen.push(n.map.file); return true;
+    });
+    if (!list.length) return null;
+    var wanted = new URLSearchParams(location.search).get('notice');
+    var first = list.filter(function(n){ return n.id === wanted; })[0] || list[0];
+    return first.map.file;
+  };
+  P.getJson('../data/notices.json').then(function(index){
+    var file = P.pickFile(index);
+    if (file) P.getJson('../data/' + file).catch(function(){});
+  }).catch(function(){});
+  P.getJson('../data/map-style-liberty.json').catch(function(){});
+})();
+</script>
+
 <!-- Google Analytics 4 (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PESCXLC4MK"></script>
 <script>
@@ -88,8 +126,11 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/housing-calc/favicon-192.png">
 <link rel="apple-touch-icon" href="/housing-calc/apple-touch-icon.png">
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="">
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="">
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js" integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin="">
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/dist/leaflet-maplibre-gl.js" integrity="sha384-tXYNKOHx4T02jMP7YYCtBxPIv1B5gaA5mcVPBzqMp6d7VzWzxJgI2aWF/nJLrQdS" crossorigin="">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="">
 <style>
   :root{
     --surface:#ffffff; --text:#111827; --sub:#6b7280; --border:#e5e7eb;
@@ -107,6 +148,13 @@
   /* 벡터(WebGL) 배경은 Leaflet 이 팬·줌·터치를 계속 처리하도록 입력을 받지 않는다 */
   .leaflet-gl-layer,.leaflet-gl-layer canvas{pointer-events:none;outline:none}
   .map-fallback{position:fixed;left:50%;top:calc(var(--site-nav-h) + var(--topbar-h) + 18px);transform:translateX(-50%);z-index:950;max-width:calc(100vw - 32px);background:rgba(255,255,255,.96);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:8px 12px;font-size:11.5px;font-weight:600;color:#4b5563;text-align:center}
+  /* 첫 화면 로딩 안내: 지도·핀·패널 데이터가 준비되면 부드럽게 사라진다 */
+  .map-loading{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:960;display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.96);border:1px solid var(--border);border-radius:999px;box-shadow:var(--shadow);padding:10px 16px;font-size:12.5px;font-weight:700;color:#374151;pointer-events:none;opacity:1;transition:opacity .25s ease;white-space:nowrap;max-width:calc(100vw - 32px)}
+  .map-loading[hidden]{display:none}
+  .map-loading.hide{opacity:0}
+  .map-loading-spinner{width:16px;height:16px;border-radius:50%;border:2.5px solid #dbeafe;border-top-color:#1d4ed8;animation:mapSpin .8s linear infinite;flex:none}
+  @keyframes mapSpin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce){ .map-loading-spinner{animation-duration:2.4s} }
   /* 지도 POI 클릭 안내: 데스크톱·모바일 모두 상단 바 안에서 잘리지 않게 보인다 */
   .poi-hint{margin:0;display:flex;align-items:center;justify-content:center;gap:5px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;padding:5px 9px;font-size:11.5px;font-weight:600;color:#1e40af;line-height:1.35;letter-spacing:-.01em;word-break:keep-all}
   .poi-hint svg{width:14px;height:14px;flex:none;display:block}
@@ -191,6 +239,8 @@
   .legend-note{font-size:10.5px;color:var(--sub);font-weight:500}
   .legend-link{display:inline-block;margin-top:2px;padding:4px 0;font-size:10.5px;font-weight:700;color:#1d4ed8;text-decoration:none;line-height:1.2}
   .legend-link:hover{text-decoration:underline}
+  /* 데이터를 그리기 전(로딩 중)에는 빈 범례·빈 선택 상자를 숨긴다 */
+  .legend:empty,.filter-select:empty{display:none}
 
   /* ---------- 지도 POI 핀 + 이름 라벨 ---------- */
   .poi-marker{background:none!important;border:0!important;overflow:visible!important}
@@ -320,7 +370,7 @@
         </div>
       </div>
       <div class="top-actions">
-        <span class="result-count" id="resultCount" aria-live="polite">—</span>
+        <span class="result-count" id="resultCount" aria-live="polite">불러오는 중…</span>
         <button type="button" class="btn-ghost" id="viewAll">서울 전체</button>
       </div>
     </div>
@@ -344,6 +394,8 @@
 
 <div id="map" role="application" aria-label="서울 청약 주택 위치 지도"></div>
 
+<div class="map-loading" id="mapLoading" role="status" aria-live="polite"><span class="map-loading-spinner" aria-hidden="true"></span><span id="mapLoadingText">지도와 주택 정보를 불러오는 중…</span></div>
+
 <div class="legend" id="legend" aria-label="범례"></div>
 
 <aside id="panel" class="panel" role="dialog" aria-labelledby="panelTitle" aria-hidden="true">
@@ -356,9 +408,10 @@
   <div class="panel-body" id="panelBody"></div>
 </aside>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js" integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin=""></script>
-<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/dist/leaflet-maplibre-gl.js" integrity="sha384-tXYNKOHx4T02jMP7YYCtBxPIv1B5gaA5mcVPBzqMp6d7VzWzxJgI2aWF/nJLrQdS" crossorigin=""></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<!-- maplibre(약 1MB)는 화면과 핀을 먼저 그린 뒤 비동기(defer)로 불러와 배경 지도에 붙인다 -->
+<script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js" integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin=""></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/dist/leaflet-maplibre-gl.js" integrity="sha384-tXYNKOHx4T02jMP7YYCtBxPIv1B5gaA5mcVPBzqMp6d7VzWzxJgI2aWF/nJLrQdS" crossorigin="" onload="window.__attachBaseMap&&window.__attachBaseMap()" onerror="window.__attachBaseMap&&window.__attachBaseMap()"></script>
 <script>
 /* ── 데이터 로딩 ────────────────────────────────────────────────
    ../data/notices.json         공고 목록 (지도가 있는 공고만 지도에 나타난다)
@@ -379,7 +432,11 @@ function typeDef(id){
 }
 
 async function loadJson(path){
-  const res = await fetch(path, { cache: 'no-cache' });
+  /* 조기 요청(window.__prefetch)이 이미 받아 둔 응답이 있으면 그대로 쓴다.
+     같은 파일은 한 번만 요청하고, HTTP 캐시는 기본(default) 전략으로 재사용한다. */
+  const pre = window.__prefetch;
+  if (pre && typeof pre.getJson === 'function') return pre.getJson(path);
+  const res = await fetch(path, { cache: 'default' });
   if (!res.ok) throw new Error(path + ' 응답 ' + res.status);
   return res.json();
 }
@@ -465,9 +522,15 @@ map.setView([37.5665, 126.9780], 11);
    한국어 지명을 우선하도록 고친 커스텀 스타일이다. */
 const MAP_ATTRIBUTION = '<a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
 let baseMap = null;
-(function addBaseMap(){
+let baseMapTried = false;
+/* maplibre-gl + leaflet-maplibre-gl 스크립트(defer)가 준비되면 호출된다.
+   주택 핀·필터·패널은 Leaflet 만으로 먼저 그려지고, 배경 지도는 준비되는 대로 아래에 붙는다. */
+function attachBaseMap(){
+  if (baseMapTried) return;
+  baseMapTried = true;
   map.attributionControl.addAttribution(MAP_ATTRIBUTION);
   try {
+    if (typeof L.maplibreGL !== 'function' || !window.maplibregl || !window.maplibregl.Map) throw new Error('maplibre-gl 스크립트를 불러오지 못했습니다');
     baseMap = L.maplibreGL({
       style: '../data/map-style-liberty.json',
       attributionControl: { customAttribution: MAP_ATTRIBUTION },
@@ -476,13 +539,16 @@ let baseMap = null;
       padding: 0.1
     }).addTo(map);
   } catch (err) {
+    if (baseMap){ try { map.removeLayer(baseMap); } catch (e2) {} baseMap = null; }
     const note = document.createElement('div');
     note.className = 'map-fallback';
     note.textContent = '이 브라우저에서는 지도 배경을 표시할 수 없습니다. 주택 핀과 상세 정보는 그대로 쓸 수 있습니다.';
     document.body.appendChild(note);
     if (window.console) console.warn('[map] 벡터 지도 초기화 실패', err);
   }
-})();
+}
+window.__attachBaseMap = attachBaseMap;
+if (typeof L.maplibreGL === 'function') attachBaseMap();
 
 /* ---------- 마커 ---------- */
 let entries = [];
@@ -1229,15 +1295,85 @@ function buildNoticeSelect(list){
   sel.hidden = false;
   sel.innerHTML = list.map(n => `<option value="${esc(n.id)}">${esc(noticeOptionLabel(n))}</option>`).join('');
   sel.value = list[0].id;
-  sel.onchange = () => {
+  sel.onchange = async () => {
     const n = list.find(x => x.id === sel.value);
     if (!n) return;
     if (window.gtag) gtag('event', 'map_notice_change', { notice: n.id });
-    applyNotice(n);
     const url = new URL(location.href);
     url.searchParams.set('notice', n.id);
     history.replaceState(null, '', url.pathname + url.search);
+    await switchNotice(n);
   };
+  /* 공고 선택지를 조작하려 할 때 나머지 지도 파일을 미리 받아 둔다(필요할 때만) */
+  ['pointerdown', 'focus', 'keydown'].forEach(ev =>
+    sel.addEventListener(ev, () => prefetchRemainingNotices(list), { once: true, passive: true }));
+}
+
+/* 지도 파일 하나를 받아 메모리에 둔다 */
+async function ensureNoticeData(notice){
+  const file = notice && notice.map && notice.map.file;
+  if (!file) return null;
+  if (!DATA_FILES[file]) DATA_FILES[file] = await loadJson('../data/' + file);
+  return DATA_FILES[file];
+}
+
+/* 공고를 바꿀 때: 이미 받아 둔 파일이면 바로 그리고, 아니면 그 파일 하나만 받아 그린다 */
+async function switchNotice(n){
+  const sel = $('#noticeSel');
+  if (DATA_FILES[n.map.file]){
+    applyNotice(n);
+    return;
+  }
+  if (sel) sel.disabled = true;
+  showLoading('공고 지도를 불러오는 중…');
+  try {
+    await ensureNoticeData(n);
+    applyNotice(n);
+  } catch (err) {
+    if (window.console) console.error(err);
+    const rc = $('#resultCount');
+    if (rc) rc.textContent = '지도를 불러오지 못했습니다';
+  } finally {
+    if (sel) sel.disabled = false;
+    hideLoading();
+  }
+}
+
+/* 나머지 지도 파일을 동시 3개씩 조용히 받아 둔다 */
+let prefetchStarted = false;
+function prefetchRemainingNotices(list){
+  if (prefetchStarted) return;
+  prefetchStarted = true;
+  const queue = list.map(n => n.map.file).filter(f => f && !DATA_FILES[f]);
+  let i = 0;
+  const next = () => {
+    if (i >= queue.length) return;
+    const file = queue[i++];
+    if (DATA_FILES[file]){ next(); return; }
+    loadJson('../data/' + file)
+      .then(d => { DATA_FILES[file] = d; next(); })
+      .catch(() => next());
+  };
+  for (let k = 0; k < 3; k++) next();
+}
+
+/* ---------- 로딩 안내 ---------- */
+let loadingHideTimer = null;
+function showLoading(text){
+  const el = $('#mapLoading');
+  if (!el) return;
+  clearTimeout(loadingHideTimer);
+  el.hidden = false;
+  el.classList.remove('hide');
+  const t = $('#mapLoadingText');
+  if (t) t.textContent = text || '지도와 주택 정보를 불러오는 중…';
+}
+function hideLoading(){
+  const el = $('#mapLoading');
+  if (!el) return;
+  clearTimeout(loadingHideTimer);
+  el.classList.add('hide');
+  loadingHideTimer = setTimeout(() => { el.hidden = true; }, 320);
 }
 
 /* ---------- UI 이벤트 (한 번만 연결) ---------- */
@@ -1354,6 +1490,7 @@ function applyNotice(notice){
 /* ---------- 시작 ---------- */
 async function init(){
   try {
+    showLoading();
     const index = await loadJson('../data/notices.json');
     /* 지도 파일 하나를 여러 공고(예: LH Ⅰ형·Ⅱ형)가 함께 쓰므로 파일 기준으로 한 번만 올린다 */
     const seen = [];
@@ -1363,15 +1500,16 @@ async function init(){
       return true;
     });
     if (!list.length) throw new Error('지도가 있는 공고가 없습니다');
-    for (const n of list){
-      const file = n.map.file;
-      if (!DATA_FILES[file]) DATA_FILES[file] = await loadJson('../data/' + file);
-    }
     bindUI();
     buildNoticeSelect(list);
     const wanted = new URLSearchParams(location.search).get('notice');
-    applyNotice(list.find(n => n.id === wanted) || list[0]);
+    const first = list.find(n => n.id === wanted) || list[0];
+    /* 첫 화면에 필요한 지도 파일 하나만 먼저 받는다. 나머지는 공고를 바꿀 때 지연 로드한다 */
+    await ensureNoticeData(first);
+    applyNotice(first);
+    hideLoading();
   } catch (e) {
+    hideLoading();
     const el = $('#resultCount');
     if (el) el.textContent = '데이터를 불러오지 못했습니다';
     const bar = $('.topbar-inner');

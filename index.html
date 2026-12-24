@@ -9,6 +9,12 @@
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1d4ed8">
 
+<!-- 지도 탭으로 넘어갈 때를 대비해 타일 서버·지도 라이브러리 CDN 연결을 미리 열어 둔다 -->
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://tiles.openfreemap.org">
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
 <!-- Google Analytics 4 (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PESCXLC4MK"></script>
 <script>
@@ -1890,6 +1896,46 @@ function toggleSummary() {
 }
 
 init();
+</script>
+<script>
+/* 주택 위치 지도 탭 미리 받기: 지도 탭에 마우스·터치·포커스가 닿거나 페이지가 유휴 상태가 되면
+   map/index.html, 지도 스타일, 공고 목록, 기본 공고 지도 JSON 만 가볍게 prefetch 한다. */
+(function(){
+  var started = false;
+  function addPrefetch(href, as){
+    if (document.querySelector('link[data-map-prefetch][href="' + href + '"]')) return;
+    var l = document.createElement('link');
+    l.rel = 'prefetch';
+    l.href = href;
+    if (as) l.as = as;
+    l.setAttribute('data-map-prefetch', '');
+    document.head.appendChild(l);
+  }
+  function prefetchMap(){
+    if (started) return;
+    started = true;
+    addPrefetch('map/');
+    addPrefetch('data/map-style-liberty.json');
+    if (!window.fetch) return;
+    fetch('data/notices.json', { cache: 'default' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(idx){
+      if (!idx) return;
+      var seen = [];
+      var list = (idx.notices || []).filter(function(n){ return n.map && n.map.file; }).filter(function(n){
+        if (seen.indexOf(n.map.file) >= 0) return false;
+        seen.push(n.map.file); return true;
+      });
+      if (list.length) addPrefetch('data/' + list[0].map.file);
+    }).catch(function(){});
+  }
+  var link = document.querySelector('.site-nav-link[href="map/"]');
+  if (link){
+    ['pointerenter', 'touchstart', 'focus'].forEach(function(ev){
+      link.addEventListener(ev, prefetchMap, { once: true, passive: true });
+    });
+  }
+  if ('requestIdleCallback' in window) requestIdleCallback(prefetchMap, { timeout: 4000 });
+  else setTimeout(prefetchMap, 2500);
+})();
 </script>
 </body>
 </html>

@@ -2812,6 +2812,122 @@
           43100
         ]
       }
+    },
+    "sh_changdong_youth": {
+      "name": "SH 창동 사회주택 (청년)",
+      "audience": "청년",
+      "tab": {
+        "name": "창동 사회주택 청년",
+        "sub": "소득 120% · 총자산 2.51억"
+      },
+      "formLabel": "창동 사회주택 청년",
+      "sizeHint": "서울 거주(예비서울시민 포함) 무주택 청년(만 19~39세 미혼, 자산 2.51억), 1~3인",
+      "minSize": 1,
+      "maxSize": 3,
+      "dual": null,
+      "pct": {
+        "1": 120,
+        "2": 120,
+        "3": 120
+      },
+      "income": {
+        "single": {
+          "1": 457.6,
+          "2": 703.9,
+          "3": 980.2
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 25100,
+      "birth": null
+    },
+    "sh_changdong_general": {
+      "name": "SH 창동 사회주택 (신혼·고령자·일반 1인)",
+      "audience": "일반",
+      "tab": {
+        "name": "창동 사회주택 일반",
+        "sub": "소득 120% · 총자산 3.45억"
+      },
+      "formLabel": "창동 사회주택 일반",
+      "sizeHint": "신혼부부·고령자·일반 1인 가구, 1~3인(공고문 소득표 1~3인)",
+      "minSize": 1,
+      "maxSize": 3,
+      "dual": null,
+      "pct": {
+        "1": 120,
+        "2": 120,
+        "3": 120
+      },
+      "income": {
+        "single": {
+          "1": 457.6,
+          "2": 703.9,
+          "3": 980.2
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": null
+    },
+    "sh_jangan_youth": {
+      "name": "SH 장안 사회주택 (청년)",
+      "audience": "청년",
+      "tab": {
+        "name": "장안 사회주택 청년",
+        "sub": "소득 120% · 총자산 2.54억"
+      },
+      "formLabel": "장안 사회주택 청년",
+      "sizeHint": "서울 거주(예비서울시민 포함) 무주택 청년(만 19~39세 미혼, 자산 2.54억), 1~3인",
+      "minSize": 1,
+      "maxSize": 3,
+      "dual": null,
+      "pct": {
+        "1": 120,
+        "2": 120,
+        "3": 120
+      },
+      "income": {
+        "single": {
+          "1": 457.6036,
+          "2": 657.2,
+          "3": 915.2
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4563,
+      "totalAssetMax": 25400,
+      "birth": null
+    },
+    "sh_jangan_general": {
+      "name": "SH 장안 사회주택 (신혼·고령자·일반 1인)",
+      "audience": "일반",
+      "tab": {
+        "name": "장안 사회주택 일반",
+        "sub": "소득 120% · 총자산 3.37억"
+      },
+      "formLabel": "장안 사회주택 일반",
+      "sizeHint": "신혼부부·고령자·일반 1인 가구, 1~3인(공고문 소득표 1~3인)",
+      "minSize": 1,
+      "maxSize": 3,
+      "dual": null,
+      "pct": {
+        "1": 120,
+        "2": 120,
+        "3": 120
+      },
+      "income": {
+        "single": {
+          "1": 457.6036,
+          "2": 657.2,
+          "3": 915.2
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4563,
+      "totalAssetMax": 33700,
+      "birth": null
     }
   }
 }

@@ -2928,6 +2928,220 @@
       "carMax": 4563,
       "totalAssetMax": 33700,
       "birth": null
+    },
+    "sh_ya3_youth_r2": {
+      "name": "청년안심 3차 (청년 2순위 본인+부모)",
+      "audience": "청년",
+      "tab": {
+        "name": "청년안심3차 청년 2순위",
+        "sub": "소득 100% · 총자산 3.45억"
+      },
+      "formLabel": "청년안심3차 청년 2순위",
+      "incomeLabel": "본인+부모 월평균소득",
+      "sizeHint": "본인+부모, 최대 3인",
+      "minSize": 1,
+      "maxSize": 3,
+      "dual": null,
+      "pct": {
+        "1": 120,
+        "2": 110,
+        "3": 100
+      },
+      "income": {
+        "single": {
+          "1": 457.6,
+          "2": 645.3,
+          "3": 816.8
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": null
+    },
+    "sh_ya3_youth_r3": {
+      "name": "청년안심 3차 (청년 3순위 본인)",
+      "audience": "청년",
+      "tab": {
+        "name": "청년안심3차 청년 3순위",
+        "sub": "소득 100% · 총자산 2.51억"
+      },
+      "formLabel": "청년안심3차 청년 3순위",
+      "incomeLabel": "본인 월평균소득",
+      "sizeHint": "3순위는 본인 1인 기준",
+      "minSize": 1,
+      "maxSize": 1,
+      "dual": null,
+      "pct": {
+        "1": 120
+      },
+      "income": {
+        "single": {
+          "1": 457.6
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 25100,
+      "birth": null
+    },
+    "sh_ya3_new1": {
+      "name": "청년안심 3차 (신혼Ⅰ)",
+      "audience": "신혼",
+      "tab": {
+        "name": "청년안심3차 신혼Ⅰ",
+        "sub": "소득 70% · 맞벌이 90% · 총자산 3.45억"
+      },
+      "formLabel": "청년안심3차 신혼Ⅰ",
+      "sizeHint": "신혼·예비신혼·신생아, 2인 이상",
+      "minSize": 2,
+      "maxSize": 5,
+      "dual": {
+        "on": "맞벌이 (90%)",
+        "off": "외벌이 (70%)",
+        "onPct": "90%",
+        "offPct": "70%"
+      },
+      "pct": {
+        "2": 70,
+        "3": 70,
+        "4": 70,
+        "5": 70
+      },
+      "income": {
+        "single": {
+          "2": 469.3,
+          "3": 571.8,
+          "4": 616.2,
+          "5": 652.9
+        },
+        "dual": {
+          "2": 586.6,
+          "3": 735.2,
+          "4": 792.2,
+          "5": 839.4
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": {
+        "car": [
+          4542,
+          4996,
+          5451
+        ],
+        "totalAsset": [
+          34500,
+          37900,
+          41300
+        ]
+      }
+    },
+    "sh_ya3_new2": {
+      "name": "청년안심 3차 (신혼Ⅱ)",
+      "audience": "신혼",
+      "tab": {
+        "name": "청년안심3차 신혼Ⅱ",
+        "sub": "소득 130% · 맞벌이 200% · 총자산 3.62억"
+      },
+      "formLabel": "청년안심3차 신혼Ⅱ",
+      "sizeHint": "신혼·예비신혼·신생아, 2인 이상",
+      "minSize": 2,
+      "maxSize": 5,
+      "dual": {
+        "on": "맞벌이 (200%)",
+        "off": "외벌이 (130%)",
+        "onPct": "200%",
+        "offPct": "130%"
+      },
+      "pct": {
+        "2": 130,
+        "3": 130,
+        "4": 130,
+        "5": 130
+      },
+      "income": {
+        "single": {
+          "2": 821.3,
+          "3": 1061.9,
+          "4": 1144.3,
+          "5": 1212.5
+        },
+        "dual": {
+          "2": 1231.9,
+          "3": 1633.7,
+          "4": 1760.4,
+          "5": 1865.4
+        }
+      },
+      "realEstateMax": null,
+      "carMax": null,
+      "totalAssetMax": 36200,
+      "birth": {
+        "car": null,
+        "totalAsset": [
+          36200,
+          39600,
+          43100
+        ]
+      }
+    },
+    "sh_youth_maeip_r2": {
+      "name": "SH 청년 매입임대 2차 (2순위 본인+부모)",
+      "audience": "청년",
+      "tab": {
+        "name": "청년매입2차 2순위",
+        "sub": "소득 100% · 총자산 3.45억"
+      },
+      "formLabel": "청년매입2차 2순위",
+      "incomeLabel": "본인+부모 월평균소득",
+      "sizeHint": "본인+부모, 최대 3인",
+      "minSize": 1,
+      "maxSize": 3,
+      "dual": null,
+      "pct": {
+        "1": 120,
+        "2": 110,
+        "3": 100
+      },
+      "income": {
+        "single": {
+          "1": 457.6,
+          "2": 645.3,
+          "3": 816.8
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": null
+    },
+    "sh_youth_maeip_r3": {
+      "name": "SH 청년 매입임대 2차 (3순위 본인 소득)",
+      "audience": "청년",
+      "tab": {
+        "name": "청년매입2차 3순위",
+        "sub": "소득 100% · 총자산 2.51억"
+      },
+      "formLabel": "청년매입2차 3순위",
+      "incomeLabel": "본인 월평균소득",
+      "sizeHint": "3순위는 본인 1인 가구 기준",
+      "minSize": 1,
+      "maxSize": 1,
+      "dual": null,
+      "pct": {
+        "1": 120
+      },
+      "income": {
+        "single": {
+          "1": 457.6
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 25100,
+      "birth": null
     }
   }
 }

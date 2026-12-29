@@ -3142,6 +3142,39 @@
       "carMax": 4542,
       "totalAssetMax": 25100,
       "birth": null
+    },
+    "sh_teukhwa_universal": {
+      "name": "SH 특화형 매입임대 (청년·유니버설하우징)",
+      "audience": "청년",
+      "tab": {
+        "name": "특화형 매입임대 유니버설",
+        "sub": "소득 100% · 총자산 3.45억 · 자동차 4,542만"
+      },
+      "formLabel": "특화형 매입임대 유니버설",
+      "sizeHint": "미혼 청년(만 19~39세), 1~5인",
+      "minSize": 1,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "1": 100,
+        "2": 100,
+        "3": 100,
+        "4": 100,
+        "5": 100
+      },
+      "income": {
+        "single": {
+          "1": 457.6,
+          "2": 645.3,
+          "3": 816.8,
+          "4": 880.2,
+          "5": 932.7
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": null
     }
   }
 }

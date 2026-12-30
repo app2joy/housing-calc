@@ -251,6 +251,8 @@
   .poi-label{transition:opacity .12s ease}
   .poi-marker:hover{z-index:100000!important}
   .poi-marker:hover .poi-label{border-color:#6b7280}
+  /* 겹쳐서 숨겨진 라벨도 마우스를 올린 핀의 라벨만 제자리에서 보여 준다. 라벨 배치(declutter)는 다시 계산하지 않아 이웃 라벨이 밀리거나 깜빡이지 않는다 */
+  .poi-marker.label-hidden:hover .poi-label{opacity:1;pointer-events:auto;border-color:#6b7280;box-shadow:0 2px 8px rgba(15,23,42,.25)}
   .poi-marker.selected{z-index:100001!important}
   .poi-marker.selected .poi-dot{width:14px;height:14px;left:-2px;top:-2px;box-shadow:0 0 0 4px rgba(17,24,39,.28),0 1px 4px rgba(0,0,0,.45)}
   .poi-marker.selected .poi-label{border-color:#111827;box-shadow:0 0 0 2px rgba(17,24,39,.16),0 3px 10px rgba(0,0,0,.26);font-weight:800}
@@ -506,7 +508,6 @@ const state = {
   district: '',
   query: '',
   selectedId: null,
-  hoverId: null,
   cond: {}
 };
 
@@ -518,8 +519,8 @@ map.setView([37.5665, 126.9780], 11);
 
 /* ---------- 배경 지도: OpenFreeMap Liberty 벡터 타일 ----------
    data/map-style-liberty.json 은 OpenFreeMap Liberty 스타일에서
-   군사구역·비행장·세부 POI 표시와 도로 번호 표지(shield) 레이어를 걷어내고
-   한국어 지명을 우선하도록 고친 커스텀 스타일이다. */
+   군사구역·비행장·상점/음식점 같은 세부 POI·도로 번호 표지(shield)·건물 3D 입체(extrusion)
+   레이어를 걷어내고, 병원·학교·랜드마크 등 주요 공공 POI 이름과 한국어 지명을 우선하도록 고친 커스텀 스타일이다. */
 const MAP_ATTRIBUTION = '<a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
 let baseMap = null;
 let baseMapTried = false;
@@ -574,16 +575,9 @@ function buildMarkers(){
       alt: label, keyboard: true, bubblingMouseEvents: false, riseOnHover: true
     });
     marker.on('click', () => selectPoi(poi.id, false));
-    marker.on('mouseover', () => {
-      if (state.hoverId === poi.id) return;
-      state.hoverId = poi.id;
-      scheduleDeclutter();
-    });
-    marker.on('mouseout', () => {
-      if (state.hoverId !== poi.id) return;
-      state.hoverId = null;
-      scheduleDeclutter();
-    });
+    /* 마우스 오버·아웃으로는 라벨 배치(declutter)를 다시 계산하지 않는다.
+       오버할 때마다 이웃 라벨을 밀어내고, 밀려난 자리에서 mouseout·mouseover 가 다시 일어나
+       라벨이 켜졌다 꺼졌다 하는 반복을 막는다. 오버 강조는 CSS(:hover)만 쓴다. */
     entries.push({ poi, marker });
     entryById.set(poi.id, entries[entries.length - 1]);
   }
@@ -702,15 +696,14 @@ function declutter(){
       e, el, labelEl, pt,
       w: labelEl.offsetWidth, h: labelEl.offsetHeight,
       selected: e.poi.id === state.selectedId,
-      hovered: e.poi.id === state.hoverId,
       households: e.poi.households || 0,
       centerDist: Math.hypot(pt.x - vcx, pt.y - vcy)
     });
   }
-  /* 우선순위: ① 선택된 POI ② 마우스 오버 ③ 공급호수 많은 순 ④ 화면 안쪽(중앙에 가까운) 순 */
-  const prio = it => (it.selected ? 3 : (it.hovered ? 2 : 0));
+  /* 우선순위: ① 선택된 POI ② 공급호수 많은 순 ③ 화면 안쪽(중앙에 가까운) 순
+     (마우스 오버는 배치에 끼어들지 않는다 — 숨겨진 라벨은 CSS :hover 로만 보여 준다) */
   items.sort((a, b) =>
-    (prio(b) - prio(a)) ||
+    (Number(b.selected) - Number(a.selected)) ||
     (b.households - a.households) ||
     (a.centerDist - b.centerDist) ||
     (a.pt.y - b.pt.y) || (a.pt.x - b.pt.x)
@@ -722,7 +715,7 @@ function declutter(){
   for (let idx = 0; idx < items.length; idx++){
     const it = items[idx];
     const cands = labelCandidates(it.w || 60, it.h || 14);
-    const forced = it.selected || it.hovered;
+    const forced = it.selected;
     let chosen = null;
     for (const c of cands){
       const rect = { x: it.pt.x + c.dx - PAD, y: it.pt.y + c.dy - PAD, w: it.w + PAD * 2, h: it.h + PAD * 2 };
@@ -1450,7 +1443,6 @@ function applyNotice(notice){
   state.district = '';
   state.query = '';
   state.selectedId = null;
-  state.hoverId = null;
   state.cond = {};
   const panel = $('#panel');
   if (panel){

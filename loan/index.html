@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>보증금·월세 상호전환 계산기 &amp; 전세대출 이자 계산 | SH·LH 공공임대</title>
+<meta name="description" content="SH·LH 공공임대 상호전환 계산기. 보증금 증액·감액에 따른 월세 전환과 전환이율 경고, 100만 원 단위 절사, 전세대출 이자·월 총 주거비·손익분기를 브라우저에서 계산합니다. 참고용 시뮬레이션입니다.">
+<link rel="canonical" href="https://app2joy.github.io/housing-calc/loan/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1d4ed8">
+
+<!-- Google Analytics 4 (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PESCXLC4MK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PESCXLC4MK');
+  function trackTabNav(to, from) {
+    if (typeof gtag === 'function') gtag('event', 'navigate_tab', { tab: to, from: from });
+  }
+</script>
+
+<!-- 검색엔진 구조화 데이터 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "보증금·월세 상호전환 & 전세대출 계산기",
+  "alternateName": ["상호전환 계산기", "보증금 월세 전환 계산기", "공공임대 대출 이자 계산기", "SH LH 전환보증금 계산기"],
+  "url": "https://app2joy.github.io/housing-calc/loan/",
+  "description": "SH·LH 공공임대 보증금·월세 상호전환(증액·감액)에 따른 월세 변화와 전환이율 경고, 100만 원 단위 절사, 전세대출 이자·월 총 주거비·손익분기를 계산하는 참고용 도구입니다. 입력값은 브라우저 안에서만 계산됩니다.",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "보증금 월세 전환·대출 이자 계산",
+  "operatingSystem": "Any",
+  "browserRequirements": "JavaScript 지원 웹 브라우저",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "image": "https://app2joy.github.io/housing-calc/og-image.png",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "보증금 증액·감액에 따른 월세 전환 계산",
+    "전환이율이 지나치게 낮거나 높을 때 경고",
+    "100만 원 단위 절사 적용 옵션",
+    "만기일시상환 기준 월 예상 대출 이자 계산",
+    "전환 후 월 총 주거비와 전환 전 대비 증감 비교",
+    "전환이율과 대출금리 손익분기 안내",
+    "입력값 브라우저 내 계산(서버 전송 없음)"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "상호전환(보증금·월세 전환)이란 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공공임대 임대차계약에서 보증금 일부를 월세로 바꾸거나(보증금 감액·월세 증액), 월세 일부를 보증금으로 바꾸는(보증금 증액·월세 감액) 제도입니다. 전환이율은 공고문에 적힌 연 이율을 적용하며, SH·LH 공고에서 자주 보이는 값은 증액 연 6.0~6.7%, 감액 연 2.5~3.5% 수준입니다. 공고마다 이율·전환 한도·절사 단위가 다르고, LH 일부 유형(Ⅱ형 등)은 증액 전환이나 상호전환 자체가 되지 않는 경우가 있으니 반드시 해당 공고문을 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전환이율이 너무 낮거나 높으면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "0% 이하·음수·숫자가 아닌 값은 계산되지 않고 오류로 표시됩니다. 증액 3.0% 미만, 감액 1.0% 미만은 일반적인 공공임대 전환이율보다 낮다는 주황색 경고가 표시되고, 10%를 넘으면 법정 전월세전환율 상한(10%)을 넘는 높은 값이라는 경고가 표시됩니다. 경고는 계산을 막지 않고 의도한 특수 조건도 결과를 볼 수 있게 안내만 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "100만 원 단위 절사는 무엇을 절사하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 체크한 경우 전환 금액(증감액)을 100만 원 단위로 내림한 뒤 그 금액으로 전환 후 보증금·월세를 다시 계산하고, 절사 전 계산값과의 차액을 함께 표시합니다. 실제 공고문의 절사 단위(10만·100만 원 등)와 기준(전환 금액 또는 전환 후 보증금)을 확인해 적용하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대출 이자와 월 총 주거비는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "필요 대출 원금(전환 후 보증금 − 자기자본)에 연 금리를 단순 적용해 월 이자(원금 × 연이율 ÷ 12, 만기일시상환·이자만)를 계산하고, 여기에 전환 후 월세를 더해 월 총 주거비를 표시합니다. 실제 대출은 상환 방식, 수수료, 세금, 한도, 심사 결과에 따라 달라지므로 참고용으로만 보세요."
+      }
+    }
+  ]
+}
+</script>
+
+<!-- 공유 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="청약 자가진단기 &amp; 서울 주택 지도">
+<meta property="og:title" content="보증금·월세 상호전환 계산기 &amp; 전세대출 이자 계산 | SH·LH 공공임대">
+<meta property="og:description" content="SH·LH 공공임대 상호전환 계산기. 보증금 증액·감액에 따른 월세 전환과 전환이율 경고, 전세대출 이자·월 총 주거비·손익분기를 참고용으로 계산합니다.">
+<meta property="og:url" content="https://app2joy.github.io/housing-calc/loan/">
+<meta property="og:image" content="https://app2joy.github.io/housing-calc/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="보증금·월세 상호전환 계산기 &amp; 전세대출 이자 계산 | SH·LH 공공임대">
+<meta name="twitter:description" content="보증금 증액·감액에 따른 월세 전환, 전환이율 경고, 전세대출 이자·월 총 주거비·손익분기를 참고용으로 계산합니다.">
+<meta name="twitter:image" content="https://app2joy.github.io/housing-calc/og-image.png">
+
+<!-- 파비콘 -->
+<link rel="icon" href="/housing-calc/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/housing-calc/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/housing-calc/favicon-192.png">
+<link rel="apple-touch-icon" href="/housing-calc/apple-touch-icon.png">
+
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-sub: #f8fafc;
+    --text: #111827;
+    --text-sub: #6b7280;
+    --border: #e5e7eb;
+    --primary: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --pass: #059669;
+    --pass-bg: #ecfdf5;
+    --fail: #dc2626;
+    --fail-bg: #fef2f2;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+    --shadow: 0 2px 12px rgba(17, 24, 39, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0f17;
+      --surface: #151b26;
+      --surface-sub: #1c2433;
+      --text: #f3f4f6;
+      --text-sub: #9ca3af;
+      --border: #263144;
+      --primary: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --pass: #34d399;
+      --pass-bg: rgba(16, 185, 129, 0.14);
+      --fail: #f87171;
+      --fail-bg: rgba(239, 68, 68, 0.14);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+  .num { font-family: 'JetBrains Mono', Pretendard, monospace; font-variant-numeric: tabular-nums; }
+
+  /* ---------- 공통 상단 네비게이션 (자가진단 · 지도 · 보증금·대출) ---------- */
+  :root { --site-nav-h: 46px; }
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    height: calc(var(--site-nav-h) + env(safe-area-inset-top));
+    padding-top: env(safe-area-inset-top);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .site-nav-inner {
+    max-width: 1040px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 12px;
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .site-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    text-decoration: none;
+    color: #6b7280;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+  .site-nav-link:hover { color: #1d4ed8; background: #f8fafc; }
+  .site-nav-link:focus-visible { outline: 2px solid #1d4ed8; outline-offset: -3px; }
+  .site-nav-link[aria-current="page"] { color: #1d4ed8; font-weight: 800; background: #eff6ff; }
+  .site-nav-link[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: #1d4ed8;
+  }
+  @media (max-width: 520px) {
+    .site-nav-inner { padding: 0 8px; gap: 2px; }
+    .site-nav-link { padding: 0 10px; font-size: 12.5px; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .site-nav { background: rgba(15, 20, 30, 0.96); border-bottom-color: #263144; }
+    .site-nav-link:hover { background: #1c2433; }
+    .site-nav-link[aria-current="page"] { background: rgba(59, 130, 246, 0.14); }
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 18px 14px;
+  }
+  .header-inner { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 3px 8px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+  h1 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+  .subtitle { font-size: 12.5px; color: var(--text-sub); margin-top: 2px; }
+
+  main {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  main > div, main > section { min-width: 0; }
+  .top-notice { grid-column: 1 / -1; }
+  .col { display: grid; gap: 16px; align-content: start; min-width: 0; }
+  @media (min-width: 820px) {
+    main { grid-template-columns: 1.05fr 0.95fr; align-items: start; padding: 22px 20px; }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hint { font-size: 11.5px; color: var(--text-sub); font-weight: 500; }
+
+  /* 안내·경고·오류 박스 */
+  .notice {
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 12px;
+    line-height: 1.65;
+    word-break: keep-all;
+    margin-top: 10px;
+  }
+  .top-notice { margin-top: 0; }
+  .notice-title { display: block; font-weight: 800; font-size: 12.5px; margin-bottom: 2px; }
+  .notice ul { margin: 4px 0 0; padding-left: 18px; }
+  .notice li { margin: 2px 0; }
+  .notice-ref { background: var(--warn-bg); border: 1px solid rgba(217, 119, 6, 0.35); color: var(--text); }
+  .notice-ref .notice-title { color: var(--warn); }
+  .notice-warn { background: var(--warn-bg); border: 1px solid rgba(217, 119, 6, 0.55); color: var(--text); }
+  .notice-warn .notice-title { color: var(--warn); }
+  .notice-err { background: var(--fail-bg); border: 1px solid rgba(220, 38, 38, 0.45); color: var(--text); }
+  .notice-err .notice-title { color: var(--fail); }
+  .notice-info { background: var(--primary-soft); border: 1px solid rgba(29, 78, 216, 0.25); color: var(--text); }
+  .notice-info .notice-title { color: var(--primary); }
+  .notice-ok { background: var(--pass-bg); border: 1px solid rgba(5, 150, 105, 0.3); color: var(--text); }
+  .notice-ok .notice-title { color: var(--pass); }
+
+  /* 입력 필드 */
+  .field { margin-top: 14px; }
+  .field:first-of-type { margin-top: 0; }
+  .field-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; gap: 8px; }
+  .field-label { font-size: 13px; font-weight: 600; }
+  label { font-size: 13px; font-weight: 600; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .input-row {
+    display: flex;
+    align-items: center;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0 10px;
+    height: 42px;
+  }
+  .input-row:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+  .input-row.invalid { border-color: var(--fail); box-shadow: 0 0 0 3px var(--fail-bg); }
+  .input-row input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+    outline: none;
+    text-align: right;
+    min-width: 0;
+  }
+  .input-row input::placeholder { color: var(--text-sub); opacity: 0.55; font-weight: 500; }
+  .unit { font-size: 12.5px; color: var(--text-sub); margin-left: 6px; white-space: nowrap; font-weight: 500; }
+  .unit.lead { margin-left: 0; margin-right: 6px; }
+  .seg {
+    display: flex;
+    gap: 6px;
+    background: var(--surface-sub);
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .seg button {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 6px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
+  .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    font-family: inherit;
+    font-size: 11.5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text-sub);
+    cursor: pointer;
+  }
+  .chip:hover, .chip:focus-visible { border-color: var(--primary); color: var(--primary); }
+  .field-note { font-size: 11px; color: var(--text-sub); margin: 6px 0 0; line-height: 1.55; word-break: keep-all; }
+  .check-line { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; font-size: 12.5px; font-weight: 600; color: var(--text); cursor: pointer; line-height: 1.5; }
+  .check-line input { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--primary); flex: none; }
+  .check-line .hint { display: block; font-weight: 500; }
+  .resync-row { margin-top: 6px; font-size: 11.5px; color: var(--text-sub); }
+  .resync-row button {
+    border: 0;
+    background: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--primary);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  /* 결과 표시 */
+  .empty-state {
+    font-size: 12.5px;
+    color: var(--text-sub);
+    background: var(--surface-sub);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 16px 12px;
+    text-align: center;
+    line-height: 1.7;
+    word-break: keep-all;
+  }
+  .sum-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .sum-chip {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid rgba(29, 78, 216, 0.2);
+  }
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .cmp-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .cmp-table th, .cmp-table td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  .cmp-table th:first-child, .cmp-table td:first-child { text-align: left; white-space: normal; }
+  .cmp-table thead th { font-size: 11.5px; color: var(--text-sub); font-weight: 700; border-bottom: 1.5px solid var(--border); vertical-align: bottom; }
+  .cmp-table .th-note { font-size: 10px; font-weight: 600; color: var(--warn); }
+  .cmp-table td.chg { font-weight: 800; }
+  .cmp-table tbody tr:last-child td { border-bottom: 0; }
+  .rate-note { font-size: 11.5px; color: var(--text-sub); margin: 10px 0 0; line-height: 1.6; }
+  .metric-list {
+    display: grid;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface-sub);
+  }
+  .metric {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .metric:last-child { border-bottom: 0; }
+  .metric-label { font-size: 12px; color: var(--text-sub); font-weight: 600; line-height: 1.45; }
+  .metric-val { font-size: 14px; font-weight: 800; text-align: right; white-space: nowrap; }
+  .metric.main { background: var(--primary-soft); }
+  .metric.main .metric-label { color: var(--primary); }
+  .metric.main .metric-val { color: var(--primary); font-size: 15px; }
+  .metric-foot { font-size: 11px; color: var(--text-sub); margin: 8px 0 0; line-height: 1.6; word-break: keep-all; }
+  .res-sub { font-size: 12.5px; font-weight: 800; margin: 14px 0 4px; }
+
+  details.guide { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-sub); }
+  details.guide summary { padding: 9px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  details.guide[open] summary { border-bottom: 1px solid var(--border); }
+  details.guide .guide-body { padding: 8px 11px 11px; font-size: 11.5px; color: var(--text-sub); line-height: 1.7; word-break: keep-all; }
+  details.guide ul { margin: 0; padding-left: 17px; }
+  details.guide li { margin: 3px 0; }
+  details.guide a { color: var(--primary); font-weight: 600; }
+
+  /* FAQ */
+  .faq { max-width: 1040px; margin: 0 auto; padding: 4px 16px 0; }
+  .faq h2 { font-size: 15px; font-weight: 800; margin: 4px 0 2px; letter-spacing: -0.01em; }
+  .faq-sub { margin: 0; font-size: 11.5px; color: var(--text-sub); }
+  .faq details { border: 1px solid var(--border); border-radius: 10px; background: var(--surface); margin-top: 8px; }
+  .faq summary { padding: 10px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .faq details[open] summary { border-bottom: 1px solid var(--border); }
+  .faq .faq-a { padding: 9px 12px 12px; font-size: 12px; line-height: 1.7; color: var(--text-sub); word-break: keep-all; }
+  .faq .faq-a p { margin: 0 0 6px; }
+  .faq .faq-a p:last-child { margin-bottom: 0; }
+  .faq .faq-a b { color: var(--text); }
+
+  footer { max-width: 1040px; margin: 12px auto 0; padding: 4px 18px 8px; font-size: 11.5px; color: var(--text-sub); }
+  footer p { margin: 0 0 6px; font-size: 11.5px; line-height: 1.65; }
+  .foot-meta { font-weight: 700; }
+  .foot-box { background: var(--surface-sub); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; margin: 0 0 8px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  footer a { color: var(--primary); font-weight: 700; text-decoration: none; }
+
+  @media (max-width: 520px) {
+    header { padding: 16px 16px 12px; }
+    h1 { font-size: 18px; }
+    main { padding: 12px; gap: 12px; }
+    .card { padding: 15px 14px; }
+    .cmp-table { font-size: 11.5px; }
+    .cmp-table th, .cmp-table td { padding: 7px 4px; }
+    .faq { padding: 4px 12px 0; }
+    footer { padding: 4px 14px 8px; }
+  }
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="사이트 바로가기">
+  <div class="site-nav-inner">
+    <a href="../" class="site-nav-link" onclick="trackTabNav('calc','loan')">소득·자산 자가진단</a>
+    <a href="../map/" class="site-nav-link" onclick="trackTabNav('map','loan')">주택 위치 지도</a>
+    <a href="./" class="site-nav-link" aria-current="page">보증금·대출</a>
+  </div>
+</nav>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="brand-badge">상호전환 · 대출 참고 계산기</div>
+      <h1>보증금·대출 계산기</h1>
+      <div class="subtitle">SH·LH 공공임대 보증금 ↔ 월세 상호전환 계산과 전세대출 이자·월 총 주거비 참고 시뮬레이션</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="top-notice notice notice-ref" role="note">
+    <span class="notice-title">참고용 안내</span>
+    이 페이지의 상호전환·대출 계산은 모두 <b>참고용 단순 시뮬레이션</b>입니다. 실제 상호전환 금액·전환이율·절사 규칙은 해당 SH·LH 입주자모집공고문을, 대출 한도·금리·가능 여부는 주택도시기금(nhuf.molit.go.kr)과 취급 은행 심사 결과를 확인하세요. 입력한 금액은 브라우저 안에서만 계산되며 서버로 전송되거나 저장되지 않습니다.
+  </div>
+
+  <!-- ───────────── A. 상호전환 계산 ───────────── -->
+  <div class="col">
+    <div class="card" aria-labelledby="aTitle">
+      <h2 class="card-title" id="aTitle">A. 상호전환 계산 <span class="hint">보증금 ↔ 월세</span></h2>
+
+      <div class="field">
+        <div class="field-head"><label class="field-label" for="baseDeposit">기본 보증금</label></div>
+        <div class="input-row">
+          <input type="text" id="baseDeposit" class="num" inputmode="numeric" autocomplete="off" placeholder="예: 12720" aria-label="기본 보증금 (만 원)">
+          <span class="unit">만 원</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label class="field-label" for="baseRent">기본 월세</label></div>
+        <div class="input-row">
+          <input type="text" id="baseRent" class="num" inputmode="numeric" autocomplete="off" placeholder="예: 51" aria-label="기본 월세 (만 원)">
+          <span class="unit">만 원</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><span class="field-label" id="dirLabel">전환 방향</span></div>
+        <div class="seg" role="group" aria-labelledby="dirLabel">
+          <button type="button" id="dirInc" aria-pressed="true">보증금 증액 (월세↓)</button>
+          <button type="button" id="dirDec" aria-pressed="false">보증금 감액 (월세↑)</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label class="field-label" for="convertAmount">전환 금액</label></div>
+        <div class="input-row">
+          <input type="text" id="convertAmount" class="num" inputmode="numeric" autocomplete="off" placeholder="예: 5100" aria-label="전환 금액 (만 원)">
+          <span class="unit">만 원</span>
+        </div>
+        <p class="field-note" id="amountHint">증액하면 보증금이 늘고 월세가 줄어듭니다. 전환 후 월세가 0만 원 미만이 되지 않는 범위에서 입력하세요.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label class="field-label" for="rate">전환이율 (연 %)</label></div>
+        <div class="input-row">
+          <input type="text" id="rate" class="num" inputmode="decimal" autocomplete="off" placeholder="예: 6.0" aria-label="전환이율 연 %">
+          <span class="unit">%</span>
+        </div>
+        <div class="quick-chips" role="group" aria-label="전환이율 예시">
+          <button type="button" class="chip" data-rate-preset="6.0" data-dir="increase">증액 6.0% 예시</button>
+          <button type="button" class="chip" data-rate-preset="6.7" data-dir="increase">증액 6.7% 예시</button>
+          <button type="button" class="chip" data-rate-preset="2.5" data-dir="decrease">감액 2.5% 예시</button>
+          <button type="button" class="chip" data-rate-preset="3.5" data-dir="decrease">감액 3.5% 예시</button>
+        </div>
+        <p class="field-note">SH·LH 공고에서 자주 보이는 예시값입니다. 공고마다 전환이율·전환 한도·적용 여부가 다르므로 실제 전환이율은 해당 입주자모집공고문을 확인하세요.</p>
+      </div>
+
+      <label class="check-line" for="round100">
+        <input type="checkbox" id="round100">
+        <span>100만 원 단위 절사 적용
+          <span class="hint">전환 금액(증감액)을 100만 원 단위로 내림한 뒤 다시 계산하고, 절사 전 계산값과의 차액을 표시합니다.</span>
+        </span>
+      </label>
+
+      <div class="notice notice-err" id="aErrors" role="alert" hidden></div>
+      <div class="notice notice-warn" id="aWarnings" role="status" hidden></div>
+    </div>
+
+    <div class="card" aria-labelledby="aResultTitle">
+      <h2 class="card-title" id="aResultTitle">전환 결과</h2>
+      <div id="aResultEmpty" class="empty-state">보증금·월세·전환 금액·전환이율을 입력하면 전환 결과가 바로 표시됩니다.</div>
+      <div id="aResultBody" aria-live="polite" hidden>
+        <div class="sum-chips" id="aSummary"></div>
+        <div class="tbl-wrap">
+          <table class="cmp-table" id="aTable"></table>
+        </div>
+        <p class="rate-note" id="aRateNote"></p>
+        <div class="notice notice-info" id="aRoundNote" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────── B. 전세대출·월 총 주거비 시뮬레이터 ───────────── -->
+  <div class="col">
+    <div class="card" aria-labelledby="bTitle">
+      <h2 class="card-title" id="bTitle">B. 전세대출·월 총 주거비 시뮬레이터 <span class="hint">참고용</span></h2>
+
+      <div class="notice notice-ref" role="note">
+        <span class="notice-title">참고용 안내</span>
+        ※ 대출 한도·금리·월 이자 계산은 단순 시뮬레이션 참고용입니다. 실제 대출 가능 여부, 한도, 적용 금리는 개인 소득·신용점수·자산·주택 유형·공고 조건 및 취급 은행 심사에 따라 크게 달라질 수 있습니다.
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label class="field-label" for="loanDeposit">전환 후 보증금</label></div>
+        <div class="input-row">
+          <input type="text" id="loanDeposit" class="num" inputmode="numeric" autocomplete="off" placeholder="A 결과 자동 연동" aria-label="전환 후 보증금 (만 원)">
+          <span class="unit">만 원</span>
+        </div>
+        <div class="resync-row" id="resyncRow" hidden>직접 수정한 보증금입니다. <button type="button" id="resyncBtn">상호전환 결과와 다시 연동</button></div>
+        <p class="field-note">A. 상호전환 계산 결과의 전환 후 보증금이 자동으로 들어옵니다. 다른 금액으로 시험해 보려면 직접 수정해도 됩니다.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label class="field-label" for="equity">자기자본 (보유 현금)</label></div>
+        <div class="input-row">
+          <input type="text" id="equity" class="num" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="자기자본 (만 원)">
+          <span class="unit">만 원</span>
+        </div>
+        <p class="field-note">비워 두면 0만 원으로 보고, 필요 대출액을 <b>max(0, 전환 후 보증금 − 자기자본)</b>으로 계산합니다.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label class="field-label" for="loanRate">적용 대출 금리 (연 %)</label></div>
+        <div class="input-row">
+          <input type="text" id="loanRate" class="num" inputmode="decimal" autocomplete="off" placeholder="예: 3.0" aria-label="적용 대출 금리 연 %">
+          <span class="unit">%</span>
+        </div>
+        <div class="quick-chips" role="group" aria-label="대출 금리 예시">
+          <button type="button" class="chip" data-loan-rate="2.5">2.5%</button>
+          <button type="button" class="chip" data-loan-rate="3.0">3.0%</button>
+          <button type="button" class="chip" data-loan-rate="3.5">3.5%</button>
+          <button type="button" class="chip" data-loan-rate="4.0">4.0%</button>
+        </div>
+        <p class="field-note">예시 버튼은 참고용 값이며 실제 금리를 확정하지 않습니다. 적용 금리는 취급 은행·상품·우대 조건에 따라 달라집니다.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label class="field-label" for="loanLimit">대출 한도 (선택)</label></div>
+        <div class="input-row">
+          <input type="text" id="loanLimit" class="num" inputmode="numeric" autocomplete="off" placeholder="예: 15000" aria-label="대출 한도 (만 원, 선택)">
+          <span class="unit">만 원</span>
+        </div>
+        <p class="field-note">입력하면 필요 대출액이 한도를 넘을 때 부족한 자기자본을 경고로 알려 드립니다.</p>
+      </div>
+
+      <details class="guide">
+        <summary>참고용 공공대출 유형 빠른 안내</summary>
+        <div class="guide-body">
+          <ul>
+            <li><b>버팀목 전세자금대출</b> — 무주택 세대주 등 요건을 갖춘 임차인을 위한 전세자금 대출(일반·신혼부부 등 유형별 조건이 다릅니다).</li>
+            <li><b>중소기업취업청년 전월세보증금대출</b> — 중소기업에 재직 중인 청년을 위한 전월세보증금 대출.</li>
+            <li><b>신생아 특례 전세자금대출</b> 등 정책 상품 — 대상·한도·금리·우대 조건이 자주 바뀝니다.</li>
+          </ul>
+          <p style="margin:6px 0 0;">정확한 기준·한도·금리는 <a href="https://nhuf.molit.go.kr" target="_blank" rel="noopener">주택도시기금(nhuf.molit.go.kr)</a> 및 취급 은행에서 반드시 확인하세요. 이 페이지는 어떤 금융상품도 권유하지 않습니다.</p>
+        </div>
+      </details>
+
+      <div class="notice notice-err" id="bErrors" role="alert" hidden></div>
+    </div>
+
+    <div class="card" aria-labelledby="bResultTitle">
+      <h2 class="card-title" id="bResultTitle">대출 시뮬레이션 결과 <span class="hint">참고용</span></h2>
+      <div id="bResultEmpty" class="empty-state">A. 상호전환 계산을 먼저 완료하면 전환 후 보증금이 자동으로 연동되고 대출 시뮬레이션이 표시됩니다.</div>
+      <div id="bResultBody" aria-live="polite" hidden></div>
+      <div class="notice notice-ref" role="note" style="margin-top:12px;">
+        <span class="notice-title">참고용 안내</span>
+        ※ 대출 한도·금리·월 이자 계산은 단순 시뮬레이션 참고용입니다. 실제 대출 가능 여부, 한도, 적용 금리는 개인 소득·신용점수·자산·주택 유형·공고 조건 및 취급 은행 심사에 따라 크게 달라질 수 있습니다.
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="faq" id="faq" aria-labelledby="faqTitle">
+  <h2 id="faqTitle">자주 묻는 질문</h2>
+  <p class="faq-sub">상호전환 계산과 대출 시뮬레이션에 대해 자주 묻는 내용입니다.</p>
+
+  <details>
+    <summary>상호전환(보증금·월세 전환)이란 무엇인가요?</summary>
+    <div class="faq-a">
+      <p>공공임대 임대차계약에서 <b>보증금 일부를 월세로 바꾸거나</b>(보증금 감액·월세 증액), <b>월세 일부를 보증금으로 바꾸는</b>(보증금 증액·월세 감액) 제도입니다. 전환이율은 공고문에 적힌 연 이율을 적용하며, SH·LH 공고에서 자주 보이는 값은 증액 연 6.0~6.7%, 감액 연 2.5~3.5% 수준입니다.</p>
+      <p>공고마다 이율·전환 한도·절사 단위가 다르고, LH 일부 유형(Ⅱ형 등)은 증액 전환이나 상호전환 자체가 되지 않는 경우가 있으니 반드시 해당 공고문을 확인하세요.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>전환이율이 너무 낮거나 높으면 어떻게 되나요?</summary>
+    <div class="faq-a">
+      <p>0% 이하·음수·숫자가 아닌 값은 계산되지 않고 <b>오류</b>로 표시됩니다. 증액 3.0% 미만, 감액 1.0% 미만은 일반적인 공공임대 전환이율보다 낮다는 <b>주황색 경고</b>가 표시되고, 10%를 넘으면 법정 전월세전환율 상한(10%)을 넘는 높은 값이라는 경고가 표시됩니다.</p>
+      <p>경고는 계산을 막지 않고, 의도한 특수 조건도 결과를 볼 수 있게 안내만 합니다.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>100만 원 단위 절사는 무엇을 절사하나요?</summary>
+    <div class="faq-a">
+      <p>이 계산기는 체크한 경우 <b>전환 금액(증감액)을 100만 원 단위로 내림</b>한 뒤 그 금액으로 전환 후 보증금·월세를 다시 계산하고, 절사 전 계산값과의 차액을 함께 표시합니다.</p>
+      <p>실제 공고문의 절사 단위(10만·100만 원 등)와 기준(전환 금액 또는 전환 후 보증금)을 확인해 적용하세요.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>대출 이자와 월 총 주거비는 어떻게 계산하나요?</summary>
+    <div class="faq-a">
+      <p>필요 대출 원금(전환 후 보증금 − 자기자본)에 연 금리를 단순 적용해 월 이자(<b>원금 × 연이율 ÷ 12, 만기일시상환·이자만</b>)를 계산하고, 여기에 전환 후 월세를 더해 월 총 주거비를 표시합니다.</p>
+      <p>실제 대출은 상환 방식, 수수료, 세금, 한도, 심사 결과에 따라 달라지므로 참고용으로만 보세요.</p>
+    </div>
+  </details>
+</section>
+
+<footer>
+  <p class="foot-meta">최종 확인 2026-12-31 · 상호전환·대출 참고 계산기(비공식) · 공고문·취급 은행 기준이 우선합니다</p>
+  <div class="foot-box">
+    <b>개인정보·쿠키</b> 입력한 보증금·월세·전환이율·자기자본·대출 금리·대출 한도는 브라우저 안에서만 계산되고 서버로 전송되거나 저장되지 않습니다.
+    방문 통계를 위해 Google Analytics(GA4) 쿠키만 쓰고 있으며 입력값은 여기에도 포함되지 않습니다.
+    <a href="../privacy/">자세히 보기</a>
+  </div>
+  <p>※ 참고용 계산기입니다. 실제 상호전환 금액·전환이율·절사 규칙은 해당 공고문을, 대출 가능 여부·한도·금리는 주택도시기금(nhuf.molit.go.kr) 및 취급 은행 심사를 확인하세요.</p>
+  <div class="foot-links">
+    <a href="../">소득·자산 자가진단</a>
+    <a href="../map/">주택 위치 지도</a>
+    <a href="../privacy/">개인정보 처리·쿠키 안내</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var dir = "increase";
+  var bManual = false;
+  var A_STATE = { valid: false };
+  var trackTimer = null;
+
+  function parseNum(v) {
+    if (v == null) return NaN;
+    var s = String(v).replace(/[,\s]/g, "");
+    if (s === "") return NaN;
+    if (!/^-?\d+(\.\d+)?$/.test(s)) return NaN;
+    return Number(s);
+  }
+  function fmt(n, frac) {
+    if (n == null || !isFinite(n)) return "-";
+    if (frac == null) frac = 2;
+    if (Math.abs(n) < 1e-9) n = 0;
+    return n.toLocaleString("ko-KR", { maximumFractionDigits: frac });
+  }
+  function signed(n, frac) {
+    if (Math.abs(n) < 1e-9) return "0";
+    return (n > 0 ? "+" : "-") + fmt(Math.abs(n), frac);
+  }
+  function fmtRate(r) { var v = Math.round(r * 100) / 100; var s = String(v); if (s.indexOf(".") < 0) s += ".0"; return s; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function setNotice(el, title, items) {
+    if (!items || !items.length) { el.hidden = true; el.innerHTML = ""; return; }
+    el.hidden = false;
+    el.innerHTML = '<span class="notice-title">' + esc(title) + '</span><ul>' +
+      items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>";
+  }
+  function markInvalid(id, bad) {
+    var el = $(id);
+    if (!el) return;
+    var row = el.closest(".input-row");
+    if (row) row.classList.toggle("invalid", !!bad);
+  }
+  function metric(label, val, cls) {
+    return '<div class="metric' + (cls ? " " + cls : "") + '"><span class="metric-label">' + label +
+      '</span><span class="metric-val num">' + val + "</span></div>";
+  }
+  function updateDirUI() {
+    $("dirInc").setAttribute("aria-pressed", dir === "increase" ? "true" : "false");
+    $("dirDec").setAttribute("aria-pressed", dir === "decrease" ? "true" : "false");
+    $("amountHint").textContent = dir === "increase"
+      ? "증액하면 보증금이 늘고 월세가 줄어듭니다. 전환 후 월세가 0만 원 미만이 되지 않는 범위에서 입력하세요."
+      : "감액하면 보증금이 줄고 월세가 늘어납니다. 기본 보증금을 넘겨 감액할 수 없습니다.";
+  }
+  function setDir(d, silent) {
+    dir = d;
+    updateDirUI();
+    if (!silent) calcA();
+  }
+  function queueCalcEvent() {
+    clearTimeout(trackTimer);
+    trackTimer = setTimeout(function () {
+      if (typeof gtag !== "function") return;
+      var st = A_STATE;
+      if (!st || !st.valid) return;
+      var band = st.rate < 3 ? "low" : (st.rate > 10 ? "high" : "normal");
+      // 금액 등 개인 입력값은 보내지 않고 방향·절사 여부·이율 구간만 집계한다
+      gtag("event", "calc_deposit_convert", { direction: st.dir, rounded: st.rounded, rate_band: band });
+    }, 900);
+  }
+
+  function calcA() {
+    var rawD = $("baseDeposit").value, rawR = $("baseRent").value;
+    var rawAmt = $("convertAmount").value, rawRate = $("rate").value;
+    var idle = !String(rawD).trim() && !String(rawR).trim() && !String(rawAmt).trim() && !String(rawRate).trim();
+    var errs = [], warns = [];
+    var D = parseNum(rawD), R = parseNum(rawR), A = parseNum(rawAmt), rate = parseNum(rawRate);
+    var badD = false, badR = false, badA = false, badRate = false;
+
+    if (idle) {
+      ["baseDeposit", "baseRent", "convertAmount", "rate"].forEach(function (id) { markInvalid(id, false); });
+      A_STATE = { valid: false, idle: true };
+      setNotice($("aErrors"), "", []);
+      setNotice($("aWarnings"), "", []);
+      $("aResultEmpty").hidden = false;
+      $("aResultEmpty").textContent = "보증금·월세·전환 금액·전환이율을 입력하면 전환 결과가 바로 표시됩니다.";
+      $("aResultBody").hidden = true;
+      calcB();
+      return;
+    }
+
+    if (!String(rawD).trim()) { errs.push("기본 보증금을 입력하세요."); badD = true; }
+    else if (isNaN(D)) { errs.push("기본 보증금은 숫자만 입력하세요. (만 원 단위)"); badD = true; }
+    else if (D < 0) { errs.push("기본 보증금은 0만 원 이상이어야 합니다."); badD = true; }
+
+    if (!String(rawR).trim()) { errs.push("기본 월세를 입력하세요."); badR = true; }
+    else if (isNaN(R)) { errs.push("기본 월세는 숫자만 입력하세요. (만 원 단위)"); badR = true; }
+    else if (R < 0) { errs.push("기본 월세는 0만 원 이상이어야 합니다."); badR = true; }
+
+    if (!String(rawAmt).trim()) { errs.push("전환 금액을 입력하세요."); badA = true; }
+    else if (isNaN(A)) { errs.push("전환 금액은 숫자만 입력하세요. (만 원 단위)"); badA = true; }
+    else if (A < 0) { errs.push("전환 금액은 0만 원 이상이어야 합니다."); badA = true; }
+
+    if (!String(rawRate).trim()) { errs.push("전환이율을 입력하세요. (연 %)"); badRate = true; }
+    else if (isNaN(rate)) { errs.push("전환이율은 숫자만 입력하세요. (예: 6.0)"); badRate = true; }
+    else if (rate <= 0) { errs.push("전환이율은 0%보다 커야 합니다. 0% 이하·음수는 계산할 수 없습니다."); badRate = true; }
+
+    var numericOk = !badD && !badR && !badA && !badRate;
+    if (numericOk) {
+      if (D === 0 && R === 0) {
+        errs.push("기본 보증금과 월세가 모두 0이면 계산할 수 없습니다.");
+      }
+      if (dir === "decrease" && A > D) {
+        errs.push("감액 금액 " + fmt(A) + "만 원이 기본 보증금 " + fmt(D) + "만 원을 초과할 수 없습니다.");
+        badA = true;
+      }
+      if (dir === "increase") {
+        var maxInc = R * 12 / (rate / 100);
+        if (A > maxInc + 1e-9) {
+          errs.push("증액 금액 " + fmt(A) + "만 원은 너무 커서 전환 후 월세가 0만 원 미만이 됩니다. 이 조건의 최대 증액 가능액은 " + fmt(maxInc) + "만 원입니다.");
+          badA = true;
+        }
+      }
+    }
+    markInvalid("baseDeposit", badD);
+    markInvalid("baseRent", badR);
+    markInvalid("convertAmount", badA);
+    markInvalid("rate", badRate);
+
+    if (errs.length) {
+      A_STATE = { valid: false, idle: false };
+      setNotice($("aErrors"), "입력 오류 — 계산을 진행할 수 없습니다", errs);
+      setNotice($("aWarnings"), "", []);
+      $("aResultEmpty").hidden = false;
+      $("aResultEmpty").textContent = "위 입력 오류를 수정하면 전환 결과가 표시됩니다.";
+      $("aResultBody").hidden = true;
+      calcB();
+      return;
+    }
+
+    // 전환이율 경고 (계산은 막지 않음)
+    if (dir === "increase" && rate < 3.0) {
+      warns.push("전환이율 " + fmtRate(rate) + "%는 일반적인 공공임대 증액 전환이율(연 6.0~6.7% 수준)보다 낮습니다. 의도한 값이 맞는지 확인하세요.");
+    }
+    if (dir === "decrease" && rate < 1.0) {
+      warns.push("전환이율 " + fmtRate(rate) + "%는 일반적인 공공임대 감액 전환이율(연 2.5~3.5% 수준)보다 낮습니다. 의도한 값이 맞는지 확인하세요.");
+    }
+    if (rate > 10.0) {
+      warns.push("전환이율 " + fmtRate(rate) + "%는 일반적인 공공임대 전환이율(증액 연 6.0~6.7%, 감액 연 2.5~3.5%)은 물론 법정 전월세전환율 상한(10%)을 넘는 높은 값입니다. 숫자 오타 여부를 확인하세요.");
+    }
+    setNotice($("aErrors"), "", []);
+    setNotice($("aWarnings"), warns.length ? "전환이율 확인" : "", warns);
+
+    var monthlyDelta = A * rate / 100 / 12;
+    var exactD = dir === "increase" ? D + A : D - A;
+    var exactR = dir === "increase" ? R - monthlyDelta : R + monthlyDelta;
+    if (exactR < 0 && exactR > -1e-9) exactR = 0;
+
+    var rounded = $("round100").checked;
+    var appliedAmount = A;
+    var afterD = exactD, afterR = exactR;
+    if (rounded) {
+      appliedAmount = Math.floor(A / 100) * 100;
+      if (appliedAmount < 0) appliedAmount = 0;
+      afterD = dir === "increase" ? D + appliedAmount : D - appliedAmount;
+      var amtDelta = appliedAmount * rate / 100 / 12;
+      afterR = dir === "increase" ? R - amtDelta : R + amtDelta;
+      if (afterR < 0 && afterR > -1e-9) afterR = 0;
+    }
+
+    A_STATE = {
+      valid: true, idle: false, dir: dir, D: D, R: R, A: A, rate: rate,
+      appliedAmount: appliedAmount, exactD: exactD, exactR: exactR,
+      afterD: afterD, afterR: afterR, rounded: rounded, monthlyDelta: monthlyDelta
+    };
+
+    var rentChg = afterR - R;
+    var annualBefore = R * 12, annualAfter = afterR * 12;
+    var annualChg = annualAfter - annualBefore;
+    var depChg = afterD - D;
+
+    $("aSummary").innerHTML =
+      '<span class="sum-chip">보증금 변화 ' + signed(depChg) + "만 원</span>" +
+      '<span class="sum-chip">월세 변화 ' + signed(rentChg) + "만 원</span>" +
+      '<span class="sum-chip">연간 주거비 변화(월세×12) ' + signed(annualChg) + "만 원</span>";
+
+    $("aTable").innerHTML =
+      "<thead><tr><th>구분 (만 원)</th><th>전환 전</th><th>전환 후" +
+      (rounded ? '<br><span class="th-note">100만 원 절사 적용</span>' : "") +
+      "</th><th>변화</th></tr></thead><tbody>" +
+      '<tr><td>보증금</td><td class="num">' + fmt(D) + '</td><td class="num">' + fmt(afterD) + '</td><td class="num chg">' + signed(depChg) + "</td></tr>" +
+      '<tr><td>월세</td><td class="num">' + fmt(R) + '</td><td class="num">' + fmt(afterR) + '</td><td class="num chg">' + signed(rentChg) + "</td></tr>" +
+      '<tr><td>연간 임대료 (월세×12)</td><td class="num">' + fmt(annualBefore) + '</td><td class="num">' + fmt(annualAfter) + '</td><td class="num chg">' + signed(annualChg) + "</td></tr>" +
+      "</tbody>";
+
+    $("aRateNote").textContent = "적용 전환이율 연 " + fmtRate(rate) + "% · " +
+      (dir === "increase" ? "보증금 증액(월세 감소)" : "보증금 감액(월세 증가)") +
+      " · 전환 금액 " + fmt(A) + "만 원" + (rounded ? " → 절사 적용 " + fmt(appliedAmount) + "만 원" : "") +
+      " · 월세 변화 계산식: 전환 금액 × 전환이율 ÷ 12";
+
+    if (rounded) {
+      $("aRoundNote").hidden = false;
+      $("aRoundNote").innerHTML = '<span class="notice-title">100만 원 단위 절사 적용</span>' +
+        "전환 금액을 100만 원 단위로 내림: " + fmt(A) + "만 원 → " + fmt(appliedAmount) + "만 원. " +
+        "절사 전(보증금 " + fmt(exactD) + "만 원 · 월세 " + fmt(exactR) + "만 원) 대비 보증금 " + signed(afterD - exactD) +
+        "만 원, 월세 " + signed(afterR - exactR) + "만 원 차이입니다.";
+    } else {
+      $("aRoundNote").hidden = true;
+      $("aRoundNote").innerHTML = "";
+    }
+
+    $("aResultEmpty").hidden = true;
+    $("aResultBody").hidden = false;
+
+    // B. 전환 후 보증금 자동 연동 (사용자가 직접 수정하지 않은 경우)
+    if (!bManual) $("loanDeposit").value = fmt(afterD);
+    $("resyncRow").hidden = !bManual;
+
+    calcB();
+    queueCalcEvent();
+  }
+
+  function calcB() {
+    var a = A_STATE;
+    if (!a || !a.valid) {
+      setNotice($("bErrors"), "", []);
+      $("bResultEmpty").hidden = false;
+      $("bResultEmpty").textContent = "A. 상호전환 계산을 먼저 완료하면 전환 후 보증금이 자동으로 연동되고 대출 시뮬레이션이 표시됩니다.";
+      $("bResultBody").hidden = true;
+      ["loanDeposit", "equity", "loanRate", "loanLimit"].forEach(function (id) { markInvalid(id, false); });
+      return;
+    }
+
+    var rawDep = $("loanDeposit").value, rawEq = $("equity").value;
+    var rawLR = $("loanRate").value, rawLim = $("loanLimit").value;
+    var errs = [];
+    var dep = parseNum(rawDep);
+    var eq = String(rawEq).trim() === "" ? 0 : parseNum(rawEq);
+    var lr = String(rawLR).trim() === "" ? null : parseNum(rawLR);
+    var lim = String(rawLim).trim() === "" ? null : parseNum(rawLim);
+    var badDep = false, badEq = false, badLR = false, badLim = false;
+
+    if (!String(rawDep).trim()) { errs.push("전환 후 보증금을 입력하세요."); badDep = true; }
+    else if (isNaN(dep)) { errs.push("전환 후 보증금은 숫자만 입력하세요."); badDep = true; }
+    else if (dep < 0) { errs.push("전환 후 보증금은 0만 원 이상이어야 합니다."); badDep = true; }
+
+    if (String(rawEq).trim() !== "") {
+      if (isNaN(eq)) { errs.push("자기자본은 숫자만 입력하세요. (만 원 단위)"); badEq = true; }
+      else if (eq < 0) { errs.push("자기자본은 0만 원 이상이어야 합니다."); badEq = true; }
+    }
+    if (lr !== null) {
+      if (isNaN(lr)) { errs.push("적용 대출 금리는 숫자만 입력하세요. (예: 3.0)"); badLR = true; }
+      else if (lr <= 0) { errs.push("적용 대출 금리는 0%보다 커야 합니다."); badLR = true; }
+    }
+    if (lim !== null) {
+      if (isNaN(lim)) { errs.push("대출 한도는 숫자만 입력하세요. (만 원 단위)"); badLim = true; }
+      else if (lim < 0) { errs.push("대출 한도는 0만 원 이상이어야 합니다."); badLim = true; }
+    }
+    markInvalid("loanDeposit", badDep);
+    markInvalid("equity", badEq);
+    markInvalid("loanRate", badLR);
+    markInvalid("loanLimit", badLim);
+
+    if (errs.length) {
+      setNotice($("bErrors"), "입력 오류 — 계산을 진행할 수 없습니다", errs);
+      $("bResultEmpty").hidden = false;
+      $("bResultEmpty").textContent = "위 입력 오류를 수정하면 대출 시뮬레이션 결과가 표시됩니다.";
+      $("bResultBody").hidden = true;
+      return;
+    }
+    setNotice($("bErrors"), "", []);
+
+    var hasRate = lr !== null;
+    var loan = Math.max(0, dep - eq);
+    var beforeLoan = Math.max(0, a.D - eq);
+    var interestAfter = hasRate ? loan * lr / 100 / 12 : (loan === 0 ? 0 : null);
+    var interestBefore = hasRate ? beforeLoan * lr / 100 / 12 : (beforeLoan === 0 ? 0 : null);
+    var totalAfter = interestAfter === null ? null : a.afterR + interestAfter;
+    var totalBefore = interestBefore === null ? null : a.R + interestBefore;
+    var delta = (totalAfter !== null && totalBefore !== null) ? totalAfter - totalBefore : null;
+
+    var html = "";
+    if (loan === 0) {
+      html += '<div class="notice notice-ok"><span class="notice-title">대출 0만 원</span>보유 현금(' + fmt(eq) + "만 원)이 보증금(" + fmt(dep) +
+        "만 원)보다 " + fmt(eq - dep) + "만 원 많아 대출이 필요하지 않습니다.</div>";
+    }
+    html += '<div class="metric-list" style="margin-top:10px;">';
+    html += metric("적용 전환 후 보증금", fmt(dep) + "만 원");
+    html += metric("필요 대출 원금", fmt(loan) + "만 원", "main");
+    html += metric("월 예상 대출 이자 (만기일시상환)", interestAfter === null ? "금리 입력 필요" : fmt(interestAfter) + "만 원");
+    html += metric("전환 후 월세 (A 결과)", fmt(a.afterR) + "만 원");
+    html += metric("전환 후 월 총 주거비 (월세 + 이자)", totalAfter === null ? "금리 입력 필요" : fmt(totalAfter) + "만 원", "main");
+    html += metric("전환 전 월 총 주거비 (전환 전 월세 + 이자)", totalBefore === null ? "금리 입력 필요" : fmt(totalBefore) + "만 원");
+    html += metric("전환 전 대비 증감", delta === null ? "금리 입력 필요" : signed(delta) + "만 원", "main");
+    html += "</div>";
+    html += '<p class="metric-foot">월 예상 이자는 원금 × 연이율 ÷ 12로 계산한 <b>만기일시상환·이자만</b> 기준입니다(원금 상환·수수료·세금 미포함). 전환 전 월 총 주거비는 전환 전 보증금(' +
+      fmt(a.D) + "만 원)에 같은 자기자본(" + fmt(eq) + "만 원)을 적용해 계산했습니다.</p>";
+
+    if (!hasRate && (loan > 0 || beforeLoan > 0)) {
+      html += '<div class="notice notice-info"><span class="notice-title">대출 금리를 입력하면</span>월 예상 이자와 전환 전 대비 월 총 주거비 증감이 표시됩니다. 위의 금리 예시 버튼(2.5~4.0%)을 눌러도 됩니다.</div>';
+    }
+    if (hasRate && lr > 15) {
+      html += '<div class="notice notice-warn"><span class="notice-title">대출 금리 확인</span>적용 대출 금리가 ' + fmtRate(lr) + "%로 높게 입력되었습니다. 숫자 오타 여부를 확인하세요.</div>";
+    }
+
+    if (lim !== null) {
+      if (loan > lim) {
+        var over = loan - lim;
+        var needEq = Math.max(0, dep - lim);
+        html += '<div class="notice notice-warn" id="loanLimitWarn"><span class="notice-title">대출 한도 초과 — 부족 자기자본 ' + fmt(over) + "만 원</span>" +
+          "필요 대출 " + fmt(loan) + "만 원이 입력한 대출 한도 " + fmt(lim) + "만 원을 " + fmt(over) + "만 원 초과합니다. " +
+          "한도 안에서 빌리려면 자기자본을 최소 " + fmt(needEq) + "만 원(현재 " + fmt(eq) + "만 원)으로 늘리거나 보증금을 낮춰야 합니다.</div>";
+      } else {
+        html += '<div class="notice notice-ok"><span class="notice-title">대출 한도 이내</span>필요 대출 ' + fmt(loan) + "만 원은 입력한 대출 한도 " + fmt(lim) + "만 원 이내입니다.</div>";
+      }
+    }
+
+    html += '<h3 class="res-sub">손익분기 안내 — 전환이율 vs 대출금리</h3>';
+    if (loan === 0) {
+      html += '<div class="notice notice-info">필요 대출이 0만 원이라 대출금리와의 손익분기 비교는 해당 없습니다.</div>';
+    } else if (!hasRate) {
+      html += '<div class="notice notice-info">대출 금리를 입력하면 전환이율과의 손익분기 비교가 표시됩니다.</div>';
+    } else if (a.A <= 0) {
+      html += '<div class="notice notice-info">전환 금액이 0만 원이면 비교할 손익분기가 없습니다.</div>';
+    } else {
+      var conv = a.rate;
+      var diffBe = a.appliedAmount * Math.abs(conv - lr) / 100 / 12;
+      var beTitle, beBody, beCls;
+      var convTxt = fmtRate(conv), lrTxt = fmtRate(lr);
+      if (Math.abs(conv - lr) < 1e-9) {
+        beCls = "notice-info";
+        beTitle = "전환이율과 대출금리 같음";
+        beBody = "전환이율 " + convTxt + "% = 대출금리 " + lrTxt + "%로 이자 기준 차이가 없습니다.";
+      } else if (a.dir === "increase") {
+        if (conv > lr) {
+          beCls = "notice-ok";
+          beTitle = "유리 — 전환이율 > 대출금리";
+          beBody = "전환이율 " + convTxt + "% &gt; 대출금리 " + lrTxt + "% → 보증금 증액이 이자 기준으로 유리합니다. (전환 금액 " +
+            fmt(a.appliedAmount) + "만 원 기준 월 약 " + fmt(diffBe) + "만 원 차이)";
+        } else {
+          beCls = "notice-warn";
+          beTitle = "불리 — 전환이율 < 대출금리";
+          beBody = "전환이율 " + convTxt + "% &lt; 대출금리 " + lrTxt + "% → 보증금 증액이 이자 기준으로 불리합니다. (전환 금액 " +
+            fmt(a.appliedAmount) + "만 원 기준 월 약 " + fmt(diffBe) + "만 원 차이)";
+        }
+      } else {
+        if (lr > conv) {
+          beCls = "notice-ok";
+          beTitle = "유리 — 대출금리 > 전환이율";
+          beBody = "대출금리 " + lrTxt + "% &gt; 전환이율 " + convTxt + "% → 보증금 감액(대출 상환)이 이자 기준으로 유리합니다. (전환 금액 " +
+            fmt(a.appliedAmount) + "만 원 기준 월 약 " + fmt(diffBe) + "만 원 차이)";
+        } else {
+          beCls = "notice-warn";
+          beTitle = "불리 — 대출금리 < 전환이율";
+          beBody = "대출금리 " + lrTxt + "% &lt; 전환이율 " + convTxt + "% → 보증금 감액이 이자 기준으로 불리합니다. (전환 금액 " +
+            fmt(a.appliedAmount) + "만 원 기준 월 약 " + fmt(diffBe) + "만 원 차이)";
+        }
+      }
+      html += '<div class="notice ' + beCls + '"><span class="notice-title">' + beTitle + "</span>" + beBody + "</div>";
+    }
+    html += '<p class="metric-foot">※ 위 손익분기는 전환이율과 대출금리를 단순 비교한 참고용 안내이며 대출 한도·수수료·세금·기회비용은 반영하지 않았습니다.</p>';
+
+    $("bResultBody").innerHTML = html;
+    $("bResultBody").hidden = false;
+    $("bResultEmpty").hidden = true;
+  }
+
+  // 이벤트 연결
+  ["baseDeposit", "baseRent", "convertAmount", "rate"].forEach(function (id) {
+    $(id).addEventListener("input", calcA);
+  });
+  $("round100").addEventListener("change", calcA);
+  $("dirInc").addEventListener("click", function () { setDir("increase"); });
+  $("dirDec").addEventListener("click", function () { setDir("decrease"); });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-rate-preset]"), function (b) {
+    b.addEventListener("click", function () {
+      var d = b.getAttribute("data-dir");
+      if (d) setDir(d, true);
+      $("rate").value = b.getAttribute("data-rate-preset");
+      calcA();
+    });
+  });
+
+  $("loanDeposit").addEventListener("input", function () {
+    bManual = true;
+    $("resyncRow").hidden = false;
+    calcB();
+  });
+  ["equity", "loanRate", "loanLimit"].forEach(function (id) {
+    $(id).addEventListener("input", calcB);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-loan-rate]"), function (b) {
+    b.addEventListener("click", function () {
+      $("loanRate").value = b.getAttribute("data-loan-rate");
+      calcB();
+    });
+  });
+  $("resyncBtn").addEventListener("click", function () {
+    bManual = false;
+    $("resyncRow").hidden = true;
+    if (A_STATE.valid) $("loanDeposit").value = fmt(A_STATE.afterD);
+    calcB();
+  });
+
+  updateDirUI();
+  calcA();
+})();
+</script>
+</body>
+</html>

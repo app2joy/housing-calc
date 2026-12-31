@@ -43,6 +43,7 @@
     "priceCurrency": "KRW"
   },
   "featureList": [
+    "전환 비율(%) 또는 금액으로 입력하는 상호전환 계산",
     "보증금 증액·감액에 따른 월세 전환 계산",
     "전환이율이 지나치게 낮거나 높을 때 경고",
     "100만 원 단위 절사 적용 옵션",
@@ -64,6 +65,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "공공임대 임대차계약에서 보증금 일부를 월세로 바꾸거나(보증금 감액·월세 증액), 월세 일부를 보증금으로 바꾸는(보증금 증액·월세 감액) 제도입니다. 전환이율은 공고문에 적힌 연 이율을 적용하며, SH·LH 공고에서 자주 보이는 값은 증액 연 6.0~6.7%, 감액 연 2.5~3.5% 수준입니다. 공고마다 이율·전환 한도·절사 단위가 다르고, LH 일부 유형(Ⅱ형 등)은 증액 전환이나 상호전환 자체가 되지 않는 경우가 있으니 반드시 해당 공고문을 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "보증금 전환 비율(%)은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "비율(%) 모드는 기본 월세·보증금 중 몇 %를 상호전환할지로 계산합니다. 보증금 증액(월세↓)은 기본 월세의 입력 비율만큼을 줄어드는 월세로 보고, 줄어든 월세 × 12 ÷ 전환이율로 필요한 증액 보증금을 역산합니다. 예를 들어 기본 월세 51만 원의 50%면 월 25.5만 원이 줄고, 25.5 × 12 ÷ 0.06 = 5,100만 원을 보증금으로 더합니다. 보증금 감액(월세↑)은 기본 보증금의 입력 비율만큼을 줄이는 보증금으로 보고, 줄어든 보증금 × 전환이율 ÷ 12만큼 월세가 늘어납니다. 예를 들어 기본 보증금 10,000만 원의 50%면 5,000만 원이 줄고, 5,000 × 0.025 ÷ 12 = 10.42만 원이 월세에 더해집니다. 100만 원 단위 절사를 켜면 비율로 계산한 전환 금액을 100만 원 단위로 내림한 뒤 다시 계산합니다."
       }
     },
     {
@@ -383,6 +392,41 @@
     text-decoration: underline;
     cursor: pointer;
   }
+  .input-row input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+  .input-row input[type="number"]::-webkit-outer-spin-button,
+  .input-row input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .chip[aria-pressed="true"] {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: 700;
+  }
+  .pct-range {
+    display: block;
+    width: 100%;
+    height: 24px;
+    margin: 10px 0 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  .pct-preview {
+    margin: 10px 0 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    border: 1px solid rgba(29, 78, 216, 0.18);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+  .pct-preview.muted {
+    background: var(--surface-sub);
+    border-color: var(--border);
+    color: var(--text-sub);
+    font-weight: 500;
+  }
 
   /* 결과 표시 */
   .empty-state {
@@ -534,6 +578,36 @@
       </div>
 
       <div class="field">
+        <div class="field-head"><span class="field-label" id="modeLabel">전환 입력 방식</span></div>
+        <div class="seg" role="group" aria-labelledby="modeLabel">
+          <button type="button" id="modePercent" aria-pressed="true">비율(%)로 계산</button>
+          <button type="button" id="modeAmount" aria-pressed="false">금액으로 직접 입력</button>
+        </div>
+      </div>
+
+      <div class="field" id="percentField">
+        <div class="field-head">
+          <label class="field-label" for="convertPct">전환 비율</label>
+          <span class="hint" id="pctBasis">기본 월세의 %</span>
+        </div>
+        <div class="input-row">
+          <input type="number" id="convertPct" class="num" inputmode="decimal" min="0" max="100" step="any" autocomplete="off" placeholder="예: 50" value="50" aria-label="전환 비율 (%)">
+          <span class="unit">%</span>
+        </div>
+        <input type="range" id="pctRange" class="pct-range" min="0" max="100" step="1" value="50" aria-label="전환 비율 슬라이더 (%)">
+        <div class="quick-chips" role="group" aria-label="전환 비율 빠른 선택">
+          <button type="button" class="chip" data-pct-preset="20" aria-pressed="false">20%</button>
+          <button type="button" class="chip" data-pct-preset="30" aria-pressed="false">30%</button>
+          <button type="button" class="chip" data-pct-preset="50" aria-pressed="true">50%</button>
+          <button type="button" class="chip" data-pct-preset="60" aria-pressed="false">60%</button>
+          <button type="button" class="chip" data-pct-preset="80" aria-pressed="false">80%</button>
+          <button type="button" class="chip" data-pct-preset="100" aria-pressed="false">100%</button>
+        </div>
+        <p class="pct-preview muted" id="pctPreview" aria-live="polite">전환 비율을 0~100% 사이 숫자로 입력하면 환산 금액이 여기에 표시됩니다.</p>
+        <p class="field-note" id="pctHelp">기본 월세 중 입력한 비율만큼을 보증금으로 전환합니다. 줄어드는 월세 × 12 ÷ 전환이율(연)로 필요한 증액 보증금을 역산합니다.</p>
+      </div>
+
+      <div class="field" id="amountField" hidden>
         <div class="field-head"><label class="field-label" for="convertAmount">전환 금액</label></div>
         <div class="input-row">
           <input type="text" id="convertAmount" class="num" inputmode="numeric" autocomplete="off" placeholder="예: 5100" aria-label="전환 금액 (만 원)">
@@ -570,7 +644,7 @@
 
     <div class="card" aria-labelledby="aResultTitle">
       <h2 class="card-title" id="aResultTitle">전환 결과</h2>
-      <div id="aResultEmpty" class="empty-state">보증금·월세·전환 금액·전환이율을 입력하면 전환 결과가 바로 표시됩니다.</div>
+      <div id="aResultEmpty" class="empty-state">보증금·월세·전환 비율(또는 전환 금액)·전환이율을 입력하면 전환 결과가 바로 표시됩니다.</div>
       <div id="aResultBody" aria-live="polite" hidden>
         <div class="sum-chips" id="aSummary"></div>
         <div class="tbl-wrap">
@@ -675,6 +749,15 @@
   </details>
 
   <details>
+    <summary>보증금 전환 비율(%)은 어떻게 계산하나요?</summary>
+    <div class="faq-a">
+      <p>비율(%) 모드는 <b>기본 월세·보증금 중 몇 %를 상호전환할지</b>로 계산합니다. 보증금 증액(월세↓)은 기본 월세의 입력 비율만큼을 줄어드는 월세로 보고, <b>줄어든 월세 × 12 ÷ 전환이율</b>로 필요한 증액 보증금을 역산합니다. 예를 들어 기본 월세 51만 원의 50%면 월 25.5만 원이 줄고, 25.5 × 12 ÷ 0.06 = 5,100만 원을 보증금으로 더합니다.</p>
+      <p>보증금 감액(월세↑)은 기본 보증금의 입력 비율만큼을 줄이는 보증금으로 보고, <b>줄어든 보증금 × 전환이율 ÷ 12</b>만큼 월세가 늘어납니다. 예를 들어 기본 보증금 10,000만 원의 50%면 5,000만 원이 줄고, 5,000 × 0.025 ÷ 12 = 10.42만 원이 월세에 더해집니다.</p>
+      <p>100만 원 단위 절사를 켜면 비율로 계산한 전환 금액을 100만 원 단위로 내림한 뒤 전환 후 월세·연간 임대료·대출 시뮬레이션을 다시 계산하고, 절사 전 계산값과의 차액을 표시합니다. 슬라이더·프리셋(20·30·50·60·80·100%)으로 빠르게 바꿀 수 있고, '금액으로 직접 입력'으로 전환하면 현재 비율에 해당하는 금액이 그대로 옮겨집니다.</p>
+    </div>
+  </details>
+
+  <details>
     <summary>전환이율이 너무 낮거나 높으면 어떻게 되나요?</summary>
     <div class="faq-a">
       <p>0% 이하·음수·숫자가 아닌 값은 계산되지 않고 <b>오류</b>로 표시됩니다. 증액 3.0% 미만, 감액 1.0% 미만은 일반적인 공공임대 전환이율보다 낮다는 <b>주황색 경고</b>가 표시되고, 10%를 넘으면 법정 전월세전환율 상한(10%)을 넘는 높은 값이라는 경고가 표시됩니다.</p>
@@ -719,6 +802,7 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var dir = "increase";
+  var mode = "percent";
   var bManual = false;
   var A_STATE = { valid: false };
   var trackTimer = null;
@@ -765,9 +849,117 @@
   function updateDirUI() {
     $("dirInc").setAttribute("aria-pressed", dir === "increase" ? "true" : "false");
     $("dirDec").setAttribute("aria-pressed", dir === "decrease" ? "true" : "false");
+    $("pctBasis").textContent = dir === "increase" ? "기본 월세의 %" : "기본 보증금의 %";
+    $("pctHelp").textContent = dir === "increase"
+      ? "증액: 기본 월세 중 입력한 비율만큼을 보증금으로 전환합니다. 줄어드는 월세 × 12 ÷ 전환이율(연)로 필요한 증액 보증금을 역산합니다."
+      : "감액: 기본 보증금 중 입력한 비율만큼을 월세로 전환합니다. 줄어드는 보증금 × 전환이율(연) ÷ 12만큼 월세가 늘어납니다.";
     $("amountHint").textContent = dir === "increase"
       ? "증액하면 보증금이 늘고 월세가 줄어듭니다. 전환 후 월세가 0만 원 미만이 되지 않는 범위에서 입력하세요."
       : "감액하면 보증금이 줄고 월세가 늘어납니다. 기본 보증금을 넘겨 감액할 수 없습니다.";
+  }
+  function updatePctPresetUI() {
+    var v = parseNum($("convertPct").value);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pct-preset]"), function (b) {
+      var p = Number(b.getAttribute("data-pct-preset"));
+      b.setAttribute("aria-pressed", (!isNaN(v) && v === p) ? "true" : "false");
+    });
+  }
+  function setPctValue(v) {
+    $("convertPct").value = String(v);
+    if (v >= 0 && v <= 100) $("pctRange").value = String(Math.round(v));
+  }
+  // 비율(%) → 전환 금액(만 원). 계산할 수 없으면 null
+  function amountFromPct() {
+    var D = parseNum($("baseDeposit").value), R = parseNum($("baseRent").value), rate = parseNum($("rate").value);
+    var pct = parseNum($("convertPct").value);
+    if (isNaN(pct) || pct < 0 || pct > 100) return null;
+    if (dir === "increase") {
+      if (isNaN(R) || R <= 0 || isNaN(rate) || rate <= 0) return null;
+      return (R * pct / 100) * 12 / (rate / 100);
+    }
+    if (isNaN(D) || D <= 0) return null;
+    return D * pct / 100;
+  }
+  // 전환 금액(만 원) → 비율(%). 계산할 수 없으면 null
+  function pctFromAmount() {
+    var D = parseNum($("baseDeposit").value), R = parseNum($("baseRent").value), rate = parseNum($("rate").value);
+    var A = parseNum($("convertAmount").value);
+    if (isNaN(A) || A < 0) return null;
+    if (dir === "increase") {
+      if (isNaN(R) || R <= 0 || isNaN(rate) || rate <= 0) return null;
+      var maxInc = R * 12 / (rate / 100);
+      return Math.min(100, Math.max(0, A / maxInc * 100));
+    }
+    if (isNaN(D) || D <= 0) return null;
+    return Math.min(100, Math.max(0, A / D * 100));
+  }
+  function setMode(m) {
+    if (m === mode) return;
+    if (m === "amount") {
+      var a = amountFromPct();
+      $("convertAmount").value = a == null ? "" : fmt(Math.round(a * 100) / 100);
+    } else {
+      var p = pctFromAmount();
+      if (p != null) setPctValue(Math.round(p * 100) / 100);
+    }
+    mode = m;
+    $("modePercent").setAttribute("aria-pressed", mode === "percent" ? "true" : "false");
+    $("modeAmount").setAttribute("aria-pressed", mode === "amount" ? "true" : "false");
+    $("percentField").hidden = mode !== "percent";
+    $("amountField").hidden = mode !== "amount";
+    calcA();
+  }
+  function updatePreview() {
+    var el = $("pctPreview");
+    if (!el) return;
+    var rawP = $("convertPct").value;
+    var pct = parseNum(rawP);
+    var D = parseNum($("baseDeposit").value), R = parseNum($("baseRent").value), rate = parseNum($("rate").value);
+    var rounded = $("round100").checked;
+    var txt = "", live = false;
+    if (!String(rawP).trim() || isNaN(pct) || pct < 0 || pct > 100) {
+      txt = "전환 비율을 0~100% 사이 숫자로 입력하면 환산 금액이 여기에 표시됩니다.";
+    } else if (dir === "increase") {
+      if (isNaN(R) || R < 0) {
+        txt = "기본 월세를 입력하면 비율에 따른 환산 금액이 표시됩니다.";
+      } else if (R === 0) {
+        txt = "기본 월세가 0만 원이면 보증금 증액 전환 비율을 계산할 수 없습니다.";
+      } else {
+        var redRent = R * pct / 100;
+        if (isNaN(rate) || rate <= 0) {
+          txt = "월세 " + fmt(R) + "만 원의 " + fmt(pct) + "% = 월 " + fmt(redRent) + "만 원 감소 → 보증금 증액액은 전환이율 입력 시 표시됩니다.";
+        } else {
+          var amt = redRent * 12 / (rate / 100);
+          txt = "월세 " + fmt(R) + "만 원의 " + fmt(pct) + "% = 월 " + fmt(redRent) + "만 원 감소 → 보증금 " + signed(amt) + "만 원";
+          if (rounded) {
+            var ap = Math.floor((amt + 1e-6) / 100) * 100;
+            if (Math.abs(amt - ap) > 1e-6) txt += " (100만 원 절사 시 " + signed(ap) + "만 원)";
+          }
+          live = true;
+        }
+      }
+    } else {
+      if (isNaN(D) || D < 0) {
+        txt = "기본 보증금을 입력하면 비율에 따른 환산 금액이 표시됩니다.";
+      } else if (D === 0) {
+        txt = "기본 보증금이 0만 원이면 감액 전환 비율을 계산할 수 없습니다.";
+      } else {
+        var redDep = D * pct / 100;
+        if (isNaN(rate) || rate <= 0) {
+          txt = "보증금 " + fmt(D) + "만 원의 " + fmt(pct) + "% = " + signed(-redDep) + "만 원 → 월세 증가분은 전환이율 입력 시 표시됩니다.";
+        } else {
+          var rentInc = redDep * rate / 100 / 12;
+          txt = "보증금 " + fmt(D) + "만 원의 " + fmt(pct) + "% = " + signed(-redDep) + "만 원 → 월세 " + signed(rentInc) + "만 원";
+          if (rounded) {
+            var ap2 = Math.floor((redDep + 1e-6) / 100) * 100;
+            if (Math.abs(redDep - ap2) > 1e-6) txt += " (100만 원 절사 시 " + signed(-ap2) + "만 원 → 월세 " + signed(ap2 * rate / 100 / 12) + "만 원)";
+          }
+          live = true;
+        }
+      }
+    }
+    el.textContent = txt;
+    el.classList.toggle("muted", !live);
   }
   function setDir(d, silent) {
     dir = d;
@@ -781,26 +973,31 @@
       var st = A_STATE;
       if (!st || !st.valid) return;
       var band = st.rate < 3 ? "low" : (st.rate > 10 ? "high" : "normal");
-      // 금액 등 개인 입력값은 보내지 않고 방향·절사 여부·이율 구간만 집계한다
-      gtag("event", "calc_deposit_convert", { direction: st.dir, rounded: st.rounded, rate_band: band });
+      // 금액 등 개인 입력값은 보내지 않고 방향·절사 여부·이율 구간·입력 방식만 집계한다
+      gtag("event", "calc_deposit_convert", { direction: st.dir, rounded: st.rounded, rate_band: band, input_mode: st.mode });
     }, 900);
   }
 
   function calcA() {
     var rawD = $("baseDeposit").value, rawR = $("baseRent").value;
-    var rawAmt = $("convertAmount").value, rawRate = $("rate").value;
-    var idle = !String(rawD).trim() && !String(rawR).trim() && !String(rawAmt).trim() && !String(rawRate).trim();
+    var rawAmt = $("convertAmount").value, rawPct = $("convertPct").value, rawRate = $("rate").value;
+    var idle = !String(rawD).trim() && !String(rawR).trim() && !String(rawRate).trim() &&
+      (mode === "percent" || !String(rawAmt).trim());
     var errs = [], warns = [];
-    var D = parseNum(rawD), R = parseNum(rawR), A = parseNum(rawAmt), rate = parseNum(rawRate);
-    var badD = false, badR = false, badA = false, badRate = false;
+    var D = parseNum(rawD), R = parseNum(rawR), rate = parseNum(rawRate);
+    var A = NaN, pct = mode === "percent" ? parseNum(rawPct) : NaN;
+    var badD = false, badR = false, badA = false, badRate = false, badPct = false;
+
+    updatePreview();
+    updatePctPresetUI();
 
     if (idle) {
-      ["baseDeposit", "baseRent", "convertAmount", "rate"].forEach(function (id) { markInvalid(id, false); });
+      ["baseDeposit", "baseRent", "convertAmount", "convertPct", "rate"].forEach(function (id) { markInvalid(id, false); });
       A_STATE = { valid: false, idle: true };
       setNotice($("aErrors"), "", []);
       setNotice($("aWarnings"), "", []);
       $("aResultEmpty").hidden = false;
-      $("aResultEmpty").textContent = "보증금·월세·전환 금액·전환이율을 입력하면 전환 결과가 바로 표시됩니다.";
+      $("aResultEmpty").textContent = "보증금·월세·전환 비율(또는 전환 금액)·전환이율을 입력하면 전환 결과가 바로 표시됩니다.";
       $("aResultBody").hidden = true;
       calcB();
       return;
@@ -814,35 +1011,58 @@
     else if (isNaN(R)) { errs.push("기본 월세는 숫자만 입력하세요. (만 원 단위)"); badR = true; }
     else if (R < 0) { errs.push("기본 월세는 0만 원 이상이어야 합니다."); badR = true; }
 
-    if (!String(rawAmt).trim()) { errs.push("전환 금액을 입력하세요."); badA = true; }
-    else if (isNaN(A)) { errs.push("전환 금액은 숫자만 입력하세요. (만 원 단위)"); badA = true; }
-    else if (A < 0) { errs.push("전환 금액은 0만 원 이상이어야 합니다."); badA = true; }
+    if (mode === "percent") {
+      if (!String(rawPct).trim()) { errs.push("전환 비율을 입력하세요. (0~100%)"); badPct = true; }
+      else if (isNaN(pct)) { errs.push("전환 비율은 숫자만 입력하세요. (예: 50)"); badPct = true; }
+      else if (pct < 0 || pct > 100) { errs.push("전환 비율은 0% 이상 100% 이하여야 합니다. (입력값 " + fmt(pct) + "%)"); badPct = true; }
+    } else {
+      if (!String(rawAmt).trim()) { errs.push("전환 금액을 입력하세요."); badA = true; }
+      else if (isNaN(A = parseNum(rawAmt))) { errs.push("전환 금액은 숫자만 입력하세요. (만 원 단위)"); badA = true; }
+      else if (A < 0) { errs.push("전환 금액은 0만 원 이상이어야 합니다."); badA = true; }
+    }
 
     if (!String(rawRate).trim()) { errs.push("전환이율을 입력하세요. (연 %)"); badRate = true; }
     else if (isNaN(rate)) { errs.push("전환이율은 숫자만 입력하세요. (예: 6.0)"); badRate = true; }
     else if (rate <= 0) { errs.push("전환이율은 0%보다 커야 합니다. 0% 이하·음수는 계산할 수 없습니다."); badRate = true; }
 
-    var numericOk = !badD && !badR && !badA && !badRate;
+    var numericOk = !badD && !badR && !badA && !badRate && !badPct;
     if (numericOk) {
       if (D === 0 && R === 0) {
         errs.push("기본 보증금과 월세가 모두 0이면 계산할 수 없습니다.");
-      }
-      if (dir === "decrease" && A > D) {
-        errs.push("감액 금액 " + fmt(A) + "만 원이 기본 보증금 " + fmt(D) + "만 원을 초과할 수 없습니다.");
-        badA = true;
-      }
-      if (dir === "increase") {
-        var maxInc = R * 12 / (rate / 100);
-        if (A > maxInc + 1e-9) {
-          errs.push("증액 금액 " + fmt(A) + "만 원은 너무 커서 전환 후 월세가 0만 원 미만이 됩니다. 이 조건의 최대 증액 가능액은 " + fmt(maxInc) + "만 원입니다.");
+      } else if (mode === "percent") {
+        if (dir === "increase" && R === 0) {
+          errs.push("기본 월세가 0만 원이면 보증금 증액 전환 비율을 계산할 수 없습니다. 기본 월세를 입력하세요.");
+          badR = true;
+        } else if (dir === "decrease" && D === 0) {
+          errs.push("기본 보증금이 0만 원이면 보증금 감액 전환 비율을 계산할 수 없습니다. 기본 보증금을 입력하세요.");
+          badD = true;
+        } else if (dir === "increase") {
+          // 기본 월세의 비율만큼을 줄이는 월세로 보고, 줄어든 월세 × 12 ÷ 전환이율로 증액 보증금을 역산
+          A = (R * pct / 100) * 12 / (rate / 100);
+        } else {
+          // 기본 보증금의 비율만큼을 줄이는 보증금으로 보고 월세로 전환
+          A = D * pct / 100;
+        }
+      } else {
+        if (dir === "decrease" && A > D) {
+          errs.push("감액 금액 " + fmt(A) + "만 원이 기본 보증금 " + fmt(D) + "만 원을 초과할 수 없습니다.");
           badA = true;
+        }
+        if (dir === "increase") {
+          var maxInc = R * 12 / (rate / 100);
+          if (A > maxInc + 1e-9) {
+            errs.push("증액 금액 " + fmt(A) + "만 원은 너무 커서 전환 후 월세가 0만 원 미만이 됩니다. 이 조건의 최대 증액 가능액은 " + fmt(maxInc) + "만 원입니다.");
+            badA = true;
+          }
         }
       }
     }
     markInvalid("baseDeposit", badD);
     markInvalid("baseRent", badR);
     markInvalid("convertAmount", badA);
+    markInvalid("convertPct", badPct);
     markInvalid("rate", badRate);
+    updatePctPresetUI();
 
     if (errs.length) {
       A_STATE = { valid: false, idle: false };
@@ -877,7 +1097,7 @@
     var appliedAmount = A;
     var afterD = exactD, afterR = exactR;
     if (rounded) {
-      appliedAmount = Math.floor(A / 100) * 100;
+      appliedAmount = Math.floor((A + 1e-6) / 100) * 100;
       if (appliedAmount < 0) appliedAmount = 0;
       afterD = dir === "increase" ? D + appliedAmount : D - appliedAmount;
       var amtDelta = appliedAmount * rate / 100 / 12;
@@ -886,7 +1106,7 @@
     }
 
     A_STATE = {
-      valid: true, idle: false, dir: dir, D: D, R: R, A: A, rate: rate,
+      valid: true, idle: false, dir: dir, D: D, R: R, A: A, rate: rate, mode: mode, pct: mode === "percent" ? pct : null,
       appliedAmount: appliedAmount, exactD: exactD, exactR: exactR,
       afterD: afterD, afterR: afterR, rounded: rounded, monthlyDelta: monthlyDelta
     };
@@ -910,17 +1130,31 @@
       '<tr><td>연간 임대료 (월세×12)</td><td class="num">' + fmt(annualBefore) + '</td><td class="num">' + fmt(annualAfter) + '</td><td class="num chg">' + signed(annualChg) + "</td></tr>" +
       "</tbody>";
 
+    var convDesc;
+    if (mode === "percent") {
+      convDesc = "전환 비율 " + fmt(pct) + "%(" +
+        (dir === "increase" ? "기본 월세 " + fmt(R) + "만 원의 " + fmt(pct) + "%" : "기본 보증금 " + fmt(D) + "만 원의 " + fmt(pct) + "%") +
+        ") → 전환 금액 " + fmt(A) + "만 원";
+    } else {
+      convDesc = "전환 금액 " + fmt(A) + "만 원";
+    }
     $("aRateNote").textContent = "적용 전환이율 연 " + fmtRate(rate) + "% · " +
-      (dir === "increase" ? "보증금 증액(월세 감소)" : "보증금 감액(월세 증가)") +
-      " · 전환 금액 " + fmt(A) + "만 원" + (rounded ? " → 절사 적용 " + fmt(appliedAmount) + "만 원" : "") +
+      (dir === "increase" ? "보증금 증액(월세 감소)" : "보증금 감액(월세 증가)") + " · " + convDesc +
+      (rounded ? " → 절사 적용 " + fmt(appliedAmount) + "만 원" : "") +
       " · 월세 변화 계산식: 전환 금액 × 전환이율 ÷ 12";
 
     if (rounded) {
       $("aRoundNote").hidden = false;
+      var roundLabel = mode === "percent" ? "비율로 계산한 전환 금액" : "전환 금액";
+      var appliedPctTxt = "";
+      if (mode === "percent" && Math.abs(appliedAmount - A) > 1e-6) {
+        var baseAmt = dir === "increase" ? R * 12 / (rate / 100) : D;
+        if (baseAmt > 0) appliedPctTxt = " 절사 후 실제 적용 비율은 약 " + fmt(appliedAmount / baseAmt * 100) + "%입니다.";
+      }
       $("aRoundNote").innerHTML = '<span class="notice-title">100만 원 단위 절사 적용</span>' +
-        "전환 금액을 100만 원 단위로 내림: " + fmt(A) + "만 원 → " + fmt(appliedAmount) + "만 원. " +
+        roundLabel + "을 100만 원 단위로 내림: " + fmt(A) + "만 원 → " + fmt(appliedAmount) + "만 원. " +
         "절사 전(보증금 " + fmt(exactD) + "만 원 · 월세 " + fmt(exactR) + "만 원) 대비 보증금 " + signed(afterD - exactD) +
-        "만 원, 월세 " + signed(afterR - exactR) + "만 원 차이입니다.";
+        "만 원, 월세 " + signed(afterR - exactR) + "만 원 차이입니다." + appliedPctTxt;
     } else {
       $("aRoundNote").hidden = true;
       $("aRoundNote").innerHTML = "";
@@ -1086,6 +1320,25 @@
   ["baseDeposit", "baseRent", "convertAmount", "rate"].forEach(function (id) {
     $(id).addEventListener("input", calcA);
   });
+  $("convertPct").addEventListener("input", function () {
+    var v = parseNum($("convertPct").value);
+    if (!isNaN(v) && v >= 0 && v <= 100) $("pctRange").value = String(v);
+    calcA();
+  });
+  $("pctRange").addEventListener("input", function () {
+    $("convertPct").value = $("pctRange").value;
+    calcA();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pct-preset]"), function (b) {
+    b.addEventListener("click", function () {
+      var v = b.getAttribute("data-pct-preset");
+      $("convertPct").value = v;
+      $("pctRange").value = v;
+      calcA();
+    });
+  });
+  $("modePercent").addEventListener("click", function () { setMode("percent"); });
+  $("modeAmount").addEventListener("click", function () { setMode("amount"); });
   $("round100").addEventListener("change", calcA);
   $("dirInc").addEventListener("click", function () { setDir("increase"); });
   $("dirDec").addEventListener("click", function () { setDir("decrease"); });

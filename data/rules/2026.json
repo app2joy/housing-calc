@@ -3439,6 +3439,736 @@
           41300
         ]
       }
+    },
+    "lh_gyeongginam_sinhon1": {
+      "name": "LH 경기남부 신혼·신생아 매입임대 Ⅰ형",
+      "audience": "신혼",
+      "tab": {
+        "name": "경기남부 매입임대 Ⅰ형",
+        "sub": "소득 70% · 맞벌이 90% · 총자산 3.45억"
+      },
+      "formLabel": "경기남부 Ⅰ형",
+      "minSize": 1,
+      "dual": {
+        "on": "맞벌이 (90%)",
+        "off": "외벌이 (70%)",
+        "onPct": "90%",
+        "offPct": "70%"
+      },
+      "income": {
+        "single": {
+          "1": 343.2,
+          "2": 469.3,
+          "3": 571.8,
+          "4": 616.2,
+          "5": 652.9
+        },
+        "dual": {
+          "1": 419.5,
+          "2": 586.6,
+          "3": 735.2,
+          "4": 792.2,
+          "5": 839.4
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": {
+        "car": [
+          4542,
+          4996,
+          5451
+        ],
+        "totalAsset": [
+          34500,
+          37900,
+          41300
+        ]
+      }
+    },
+    "lh_gyeongginam_sinhon2": {
+      "name": "LH 경기남부 신혼·신생아 매입임대 Ⅱ형 (전세형)",
+      "audience": "신혼",
+      "tab": {
+        "name": "경기남부 매입임대 Ⅱ형",
+        "sub": "소득 130% · 맞벌이 200% · 총자산 3.62억"
+      },
+      "formLabel": "경기남부 Ⅱ형",
+      "minSize": 1,
+      "dual": {
+        "on": "맞벌이 (200%)",
+        "off": "외벌이 (130%)",
+        "onPct": "200%",
+        "offPct": "130%"
+      },
+      "income": {
+        "single": {
+          "1": 572.0,
+          "2": 821.3,
+          "3": 1061.9,
+          "4": 1144.3,
+          "5": 1212.5
+        },
+        "dual": {
+          "1": 838.9,
+          "2": 1231.9,
+          "3": 1633.7,
+          "4": 1760.4,
+          "5": 1865.4
+        }
+      },
+      "realEstateMax": null,
+      "carMax": null,
+      "totalAssetMax": 36200,
+      "birth": {
+        "car": null,
+        "totalAsset": [
+          36200,
+          39600,
+          43100
+        ]
+      }
+    },
+    "lh_busan_sinhon1": {
+      "name": "LH 부산 신혼부부Ⅰ 매입임대주택",
+      "audience": "신혼",
+      "tab": {
+        "name": "부산 매입임대 Ⅰ형",
+        "sub": "소득 70% · 맞벌이 90% · 총자산 3.45억"
+      },
+      "formLabel": "부산 Ⅰ형",
+      "minSize": 1,
+      "dual": {
+        "on": "맞벌이 (90%)",
+        "off": "외벌이 (70%)",
+        "onPct": "90%",
+        "offPct": "70%"
+      },
+      "income": {
+        "single": {
+          "1": 343.2,
+          "2": 469.3,
+          "3": 571.8,
+          "4": 616.2,
+          "5": 652.9
+        },
+        "dual": {
+          "1": 419.5,
+          "2": 586.6,
+          "3": 735.2,
+          "4": 792.2,
+          "5": 839.4
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": {
+        "car": [
+          4542,
+          4996,
+          5451
+        ],
+        "totalAsset": [
+          34500,
+          37900,
+          41300
+        ]
+      }
+    },
+    "lh_busan_sinhon2": {
+      "name": "LH 부산 신혼부부Ⅱ(전세형) 매입임대주택",
+      "audience": "신혼",
+      "tab": {
+        "name": "부산 매입임대 Ⅱ형",
+        "sub": "소득 130% · 맞벌이 200% · 총자산 3.62억"
+      },
+      "formLabel": "부산 Ⅱ형",
+      "minSize": 1,
+      "dual": {
+        "on": "맞벌이 (200%)",
+        "off": "외벌이 (130%)",
+        "onPct": "200%",
+        "offPct": "130%"
+      },
+      "income": {
+        "single": {
+          "1": 572.0,
+          "2": 821.3,
+          "3": 1061.9,
+          "4": 1144.3,
+          "5": 1212.5
+        },
+        "dual": {
+          "1": 838.9,
+          "2": 1231.9,
+          "3": 1633.7,
+          "4": 1760.4,
+          "5": 1865.4
+        }
+      },
+      "realEstateMax": null,
+      "carMax": null,
+      "totalAssetMax": 36200,
+      "birth": {
+        "car": null,
+        "totalAsset": [
+          36200,
+          39600,
+          43100
+        ]
+      }
+    },
+    "lh_daegyeong_sinhon1": {
+      "name": "LH 대구경북 신혼·신생아 매입임대 Ⅰ형",
+      "audience": "신혼",
+      "tab": {
+        "name": "대구경북 매입임대 Ⅰ형",
+        "sub": "소득 70% · 맞벌이 90% · 총자산 3.45억"
+      },
+      "formLabel": "대구경북 Ⅰ형",
+      "minSize": 1,
+      "dual": {
+        "on": "맞벌이 (90%)",
+        "off": "외벌이 (70%)",
+        "onPct": "90%",
+        "offPct": "70%"
+      },
+      "income": {
+        "single": {
+          "1": 343.2,
+          "2": 469.3,
+          "3": 571.8,
+          "4": 616.2,
+          "5": 652.9
+        },
+        "dual": {
+          "1": 419.5,
+          "2": 586.6,
+          "3": 735.2,
+          "4": 792.2,
+          "5": 839.4
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": {
+        "car": [
+          4542,
+          4996,
+          5451
+        ],
+        "totalAsset": [
+          34500,
+          37900,
+          41300
+        ]
+      }
+    },
+    "lh_daegyeong_sinhon2": {
+      "name": "LH 대구경북 신혼·신생아 매입임대 Ⅱ형 (전세형)",
+      "audience": "신혼",
+      "tab": {
+        "name": "대구경북 매입임대 Ⅱ형",
+        "sub": "소득 130% · 맞벌이 200% · 총자산 3.62억"
+      },
+      "formLabel": "대구경북 Ⅱ형",
+      "minSize": 1,
+      "dual": {
+        "on": "맞벌이 (200%)",
+        "off": "외벌이 (130%)",
+        "onPct": "200%",
+        "offPct": "130%"
+      },
+      "income": {
+        "single": {
+          "1": 572.0,
+          "2": 821.3,
+          "3": 1061.9,
+          "4": 1144.3,
+          "5": 1212.5
+        },
+        "dual": {
+          "1": 838.9,
+          "2": 1231.9,
+          "3": 1633.7,
+          "4": 1760.4,
+          "5": 1865.4
+        }
+      },
+      "realEstateMax": null,
+      "carMax": null,
+      "totalAssetMax": 36200,
+      "birth": {
+        "car": null,
+        "totalAsset": [
+          36200,
+          39600,
+          43100
+        ]
+      }
+    },
+    "lh_busan_youth_r2": {
+      "name": "LH 부산 청년 매입임대 2순위 (본인+부모)",
+      "audience": "청년",
+      "tab": {
+        "name": "LH 부산 청년매입 2순위",
+        "sub": "소득 100% · 총자산 3.45억"
+      },
+      "incomeLabel": "본인+부모 월평균소득",
+      "sizeHint": "본인+부모, 최대 3인",
+      "minSize": 1,
+      "maxSize": 3,
+      "dual": null,
+      "pct": {
+        "1": 120,
+        "2": 110,
+        "3": 100
+      },
+      "income": {
+        "single": {
+          "1": 457.6,
+          "2": 645.3,
+          "3": 816.8
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": null
+    },
+    "lh_busan_youth_r3": {
+      "name": "LH 부산 청년 매입임대 3순위 (본인 소득)",
+      "audience": "청년",
+      "tab": {
+        "name": "LH 부산 청년매입 3순위",
+        "sub": "소득 100% · 총자산 2.51억"
+      },
+      "incomeLabel": "본인 월평균소득",
+      "sizeHint": "3순위는 본인 1인 가구 기준",
+      "minSize": 1,
+      "maxSize": 1,
+      "dual": null,
+      "pct": {
+        "1": 120
+      },
+      "income": {
+        "single": {
+          "1": 457.6
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 25100,
+      "birth": null
+    },
+    "lh_gyeonggi_dorm_r2": {
+      "name": "경기 기숙사형 청년주택 2순위 (본인+부모)",
+      "audience": "청년",
+      "tab": {
+        "name": "경기 기숙사형 2순위",
+        "sub": "소득 100% · 자산 기준 없음"
+      },
+      "formLabel": "경기 기숙사형 2순위",
+      "incomeLabel": "본인+부모 월평균소득",
+      "sizeHint": "본인+부모, 최대 3인",
+      "minSize": 1,
+      "maxSize": 3,
+      "dual": null,
+      "pct": {
+        "1": 120,
+        "2": 110,
+        "3": 100
+      },
+      "income": {
+        "single": {
+          "1": 457.6,
+          "2": 645.3,
+          "3": 816.8
+        }
+      },
+      "realEstateMax": null,
+      "carMax": null,
+      "totalAssetMax": null,
+      "birth": null
+    },
+    "lh_gyeonggi_dorm_r3": {
+      "name": "경기 기숙사형 청년주택 3순위 (본인 소득)",
+      "audience": "청년",
+      "tab": {
+        "name": "경기 기숙사형 3순위",
+        "sub": "소득 100% · 자산 기준 없음"
+      },
+      "formLabel": "경기 기숙사형 3순위",
+      "incomeLabel": "본인 월평균소득",
+      "sizeHint": "3순위는 본인 1인 기준",
+      "minSize": 1,
+      "maxSize": 1,
+      "dual": null,
+      "pct": {
+        "1": 120
+      },
+      "income": {
+        "single": {
+          "1": 457.6
+        }
+      },
+      "realEstateMax": null,
+      "carMax": null,
+      "totalAssetMax": null,
+      "birth": null
+    },
+    "lh_busan_dorm_r2": {
+      "name": "부산 기숙사형 청년주택 2순위 (본인+부모)",
+      "audience": "청년",
+      "tab": {
+        "name": "부산 기숙사형 2순위",
+        "sub": "소득 100% · 자산 기준 없음"
+      },
+      "formLabel": "부산 기숙사형 2순위",
+      "incomeLabel": "본인+부모 월평균소득",
+      "sizeHint": "본인+부모, 최대 3인",
+      "minSize": 1,
+      "maxSize": 3,
+      "dual": null,
+      "pct": {
+        "1": 120,
+        "2": 110,
+        "3": 100
+      },
+      "income": {
+        "single": {
+          "1": 457.6,
+          "2": 645.3,
+          "3": 816.8
+        }
+      },
+      "realEstateMax": null,
+      "carMax": null,
+      "totalAssetMax": null,
+      "birth": null
+    },
+    "lh_busan_dorm_r3": {
+      "name": "부산 기숙사형 청년주택 3순위 (본인 소득)",
+      "audience": "청년",
+      "tab": {
+        "name": "부산 기숙사형 3순위",
+        "sub": "소득 100% · 자산 기준 없음"
+      },
+      "formLabel": "부산 기숙사형 3순위",
+      "incomeLabel": "본인 월평균소득",
+      "sizeHint": "3순위는 본인 1인 기준",
+      "minSize": 1,
+      "maxSize": 1,
+      "dual": null,
+      "pct": {
+        "1": 120
+      },
+      "income": {
+        "single": {
+          "1": 457.6
+        }
+      },
+      "realEstateMax": null,
+      "carMax": null,
+      "totalAssetMax": null,
+      "birth": null
+    },
+    "lh_uiwang_tonghap_new": {
+      "name": "LH 의왕초평 A-4 통합공공임대 일반공급 (신혼부부·한부모가족)",
+      "audience": "신혼",
+      "tab": {
+        "name": "의왕초평 통합 신혼·한부모",
+        "sub": "중위소득 150%(맞벌이 180%) · 총자산 3.45억"
+      },
+      "formLabel": "의왕초평 통합 신혼·한부모",
+      "incomeLabel": "기준 중위소득 대비 월평균 합산 소득",
+      "sizeHint": "2인 160%(맞벌이 190%) · 3인 이상 150%(맞벌이 180%), 기준 중위소득 대비",
+      "minSize": 2,
+      "maxSize": 5,
+      "dual": {
+        "on": "맞벌이 (190~180%)",
+        "off": "외벌이 (160~150%)",
+        "onPct": "190~180%",
+        "offPct": "160~150%"
+      },
+      "pct": {
+        "2": 160,
+        "3": 150,
+        "4": 150,
+        "5": 150
+      },
+      "dualPct": {
+        "2": 190,
+        "3": 180,
+        "4": 180,
+        "5": 180
+      },
+      "income": {
+        "single": {
+          "2": 671.9,
+          "3": 803.9,
+          "4": 974.2,
+          "5": 1133.5
+        },
+        "dual": {
+          "2": 797.9,
+          "3": 964.6,
+          "4": 1169.1,
+          "5": 1360.2
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": {
+        "car": [
+          4542,
+          4996,
+          5451
+        ],
+        "totalAsset": [
+          34500,
+          37900,
+          41300
+        ]
+      }
+    },
+    "lh_uiwang_tonghap_general": {
+      "name": "LH 의왕초평 A-4 통합공공임대 일반공급 (청년·고령자·일반·주거약자)",
+      "audience": "일반",
+      "tab": {
+        "name": "의왕초평 통합 일반·청년",
+        "sub": "중위소득 150%(1인 170%·2인 160%) · 총자산 3.45억"
+      },
+      "formLabel": "의왕초평 통합 일반·청년",
+      "incomeLabel": "기준 중위소득 대비 월평균 합산 소득",
+      "sizeHint": "1인 170% · 2인 160% · 3인 이상 150% (기준 중위소득 대비)",
+      "minSize": 1,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "1": 170,
+        "2": 160,
+        "3": 150,
+        "4": 150,
+        "5": 150
+      },
+      "income": {
+        "single": {
+          "1": 435.9,
+          "2": 671.9,
+          "3": 803.9,
+          "4": 974.2,
+          "5": 1133.5
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": {
+        "car": [
+          4542,
+          4996,
+          5451
+        ],
+        "totalAsset": [
+          34500,
+          37900,
+          41300
+        ]
+      }
+    },
+    "lh_yeonho_a3_new": {
+      "name": "LH 대구연호 A-3BL 일자리연계형 통합공공임대 일반공급 (신혼부부·한부모가족)",
+      "audience": "신혼",
+      "tab": {
+        "name": "연호 A-3 일자리 신혼·한부모",
+        "sub": "중위소득 150%(맞벌이 180%) · 총자산 3.45억"
+      },
+      "formLabel": "연호 A-3 일자리 신혼·한부모",
+      "incomeLabel": "기준 중위소득 대비 월평균 합산 소득",
+      "sizeHint": "2인 160%(맞벌이 190%) · 3인 이상 150%(맞벌이 180%), 기준 중위소득 대비",
+      "minSize": 2,
+      "maxSize": 5,
+      "dual": {
+        "on": "맞벌이 (190~180%)",
+        "off": "외벌이 (160~150%)",
+        "onPct": "190~180%",
+        "offPct": "160~150%"
+      },
+      "pct": {
+        "2": 160,
+        "3": 150,
+        "4": 150,
+        "5": 150
+      },
+      "dualPct": {
+        "2": 190,
+        "3": 180,
+        "4": 180,
+        "5": 180
+      },
+      "income": {
+        "single": {
+          "2": 671.9,
+          "3": 803.9,
+          "4": 974.2,
+          "5": 1133.5
+        },
+        "dual": {
+          "2": 797.9,
+          "3": 964.6,
+          "4": 1169.1,
+          "5": 1360.2
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": {
+        "car": [
+          4542,
+          4996,
+          5451
+        ],
+        "totalAsset": [
+          34500,
+          37900,
+          41300
+        ]
+      }
+    },
+    "lh_yeonho_a3_general": {
+      "name": "LH 대구연호 A-3BL 일자리연계형 통합공공임대 일반공급 (청년·고령자·일반·주거약자)",
+      "audience": "일반",
+      "tab": {
+        "name": "연호 A-3 일자리 일반·청년",
+        "sub": "중위소득 150%(1인 170%·2인 160%) · 총자산 3.45억"
+      },
+      "formLabel": "연호 A-3 일자리 일반·청년",
+      "incomeLabel": "기준 중위소득 대비 월평균 합산 소득",
+      "sizeHint": "1인 170% · 2인 160% · 3인 이상 150% (기준 중위소득 대비)",
+      "minSize": 1,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "1": 170,
+        "2": 160,
+        "3": 150,
+        "4": 150,
+        "5": 150
+      },
+      "income": {
+        "single": {
+          "1": 435.9,
+          "2": 671.9,
+          "3": 803.9,
+          "4": 974.2,
+          "5": 1133.5
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": {
+        "car": [
+          4542,
+          4996,
+          5451
+        ],
+        "totalAsset": [
+          34500,
+          37900,
+          41300
+        ]
+      }
+    },
+    "lh_munsan_50": {
+      "name": "LH 문산당동1단지 50년 공공임대 (청약 1·2순위)",
+      "audience": "일반",
+      "tab": {
+        "name": "문산당동 50년 임대",
+        "sub": "소득·자산 기준 없음 · 무주택·청약통장"
+      },
+      "formLabel": "문산당동 50년 임대",
+      "sizeHint": "무주택세대구성원 · 수도권(서울·경기·인천) 거주 · 청약통장 순위",
+      "minSize": 1,
+      "maxSize": 5,
+      "dual": null,
+      "income": {
+        "single": {}
+      },
+      "realEstateMax": null,
+      "carMax": null,
+      "totalAssetMax": null,
+      "birth": null
+    },
+    "lh_gunpo_yeonggu": {
+      "name": "LH 군포시 영구임대 (일반입주자 50% 이하)",
+      "audience": "일반",
+      "tab": {
+        "name": "군포 영구임대",
+        "sub": "소득 50%(1인 70%·2인 60%) · 총자산 2.45억"
+      },
+      "formLabel": "군포 영구임대",
+      "sizeHint": "일반입주자 50% 이하(1인 70%·2인 60%), 1~5인",
+      "minSize": 1,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "1": 70,
+        "2": 60,
+        "3": 50,
+        "4": 50,
+        "5": 50
+      },
+      "income": {
+        "single": {
+          "1": 266.9,
+          "2": 352.0,
+          "3": 408.4,
+          "4": 440.1,
+          "5": 466.3
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 24500,
+      "birth": {
+        "car": [
+          4542,
+          4996,
+          5451
+        ],
+        "totalAsset": [
+          24500,
+          27000,
+          29400
+        ]
+      }
+    },
+    "lh_sejong_dundeun": {
+      "name": "LH 세종시 분양전환형 든든전세주택",
+      "audience": "일반",
+      "tab": {
+        "name": "세종 든든전세",
+        "sub": "소득·자산 기준 없음 · 무주택·대전세종충남"
+      },
+      "formLabel": "세종 든든전세",
+      "sizeHint": "무주택세대구성원 · 대전·세종·충남 거주 (분양전환 요건은 별도)",
+      "minSize": 1,
+      "maxSize": 5,
+      "dual": null,
+      "income": {
+        "single": {}
+      },
+      "realEstateMax": null,
+      "carMax": null,
+      "totalAssetMax": null,
+      "birth": null
     }
   }
 }

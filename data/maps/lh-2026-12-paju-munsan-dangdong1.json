@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "lh-2026-12-paju-munsan-dangdong1",
+  "title": "LH 문산당동1단지 50년 공공임대주택 공급현황",
+  "subtitle": "LH 문산당동1단지 50년 공공임대 · 공고일 2026.12.29 · 1개 단지 예비 30호",
+  "source": "LH 문산당동1단지 50년 공공임대주택 예비입주자 모집공고(입주자모집공고일 2026.12.29.)",
+  "unitHeaders": [
+    "주택형",
+    "전용",
+    "모집호수",
+    "보증금",
+    "월임대료"
+  ],
+  "note": "입주자모집공고일은 2026.12.29.이고, 문산당동1단지 39형(전용 39.64㎡, 계약면적 59.6698㎡) 예비입주자 30호를 모집합니다(건설 178호, 기존 대기 예비자 9명). 공고일 현재 경기도·인천광역시·서울특별시에 거주하는 무주택세대구성원이 대상이고, 공고문에 소득·자산 기준은 없습니다. 1순위는 주택청약종합저축(청약저축 포함) 가입 1년 경과·12회 이상 납입자, 2순위는 그 외 가입자입니다.",
+  "types": [
+    {
+      "id": "public50",
+      "label": "50년 공공임대",
+      "short": "50년",
+      "sourceLabel": "50년 공공임대",
+      "color": "#0369a1",
+      "softColor": "#e0f2fe",
+      "textColor": "#075985",
+      "conditions": [
+        {
+          "id": "general",
+          "label": "일반 (청약 1·2순위)",
+          "terms": "general"
+        },
+        {
+          "id": "generalConv",
+          "label": "일반 · 보증금 최대전환",
+          "terms": "general",
+          "conv": true
+        }
+      ]
+    }
+  ],
+  "pois": [
+    {
+      "id": "LHMD-01",
+      "type": "public50",
+      "typeLabel": "50년 공공임대",
+      "district": "파주시 문산읍",
+      "neighborhood": "당동리",
+      "name": "문산당동1단지",
+      "label": "문산당동1단지",
+      "complex": "LH 50년 공공임대 문산당동1단지",
+      "address": "경기도 파주시 문산읍 방촌로 1660",
+      "households": 30,
+      "householdsNote": "예비 30호",
+      "areaMin": 39.64,
+      "areaMax": 39.64,
+      "depositMin": 26744000,
+      "depositMax": 26744000,
+      "rentMin": 68100,
+      "rentMax": 68100,
+      "units": [
+        {
+          "name": "39형",
+          "count": 30,
+          "area": 39.64,
+          "areaMax": 39.64,
+          "sub": "계약 59.6698㎡ · 예비 30 · 건설 178호",
+          "terms": {
+            "general": {
+              "deposit": 26744000,
+              "rent": 68100,
+              "convDeposit": 27744000,
+              "convRent": 63100,
+              "convUpRate": 6.0,
+              "convUpLimitAmount": 1000000,
+              "convMinDeposit": 3744000,
+              "convMaxRent": 135180,
+              "convDownRate": 3.5,
+              "convDownLimitAmount": 23000000
+            }
+          }
+        }
+      ],
+      "lat": 37.8613031,
+      "lng": 126.7803124
+    }
+  ],
+  "conversion": {
+    "available": true,
+    "unit": 1000000,
+    "unitLabel": "100만 원 단위",
+    "note": "공고문 3쪽 임대조건 표의 '전환가능 보증금 한도액·최대전환시 임대조건' 기준. 임대보증금 100만 원 단위로 전환하며, 전환이율은 월임대료→보증금 연 6%, 보증금→월임대료 연 3.5%입니다(향후 전환이율이 변경되면 변경 이율 적용).",
+    "basis": "LH 문산당동1단지 50년 공공임대주택 예비입주자 모집공고(입주자모집공고일 2026.12.29.) 3쪽"
+  }
+}

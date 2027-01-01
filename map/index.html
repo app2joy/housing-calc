@@ -872,10 +872,10 @@ function addPoiLayers(){
       'text-halo-blur': 0
     }
   });
-  /* 보이지 않는 10px 점(핀 자리)을 심볼 자리잡기에서 먼저 차지하게 해, 이름 라벨이 다른 핀 위를 덮지 않게 한다.
+  /* 보이지 않는 6px 점(핀 자리)을 심볼 자리잡기에서 먼저 차지하게 해, 이름 라벨이 다른 핀 위를 덮지 않게 한다.
      MapLibre 는 스타일에서 위쪽(나중에 추가한) 심볼 레이어부터 자리를 잡으므로 이 레이어를 라벨 위에 둔다.
      그림 자체는 투명해서 화면에는 보이지 않고, 핀 점은 아래 pois-circle 레이어가 그대로 그린다. */
-  map.addImage('poi-dot-space', { width: 10, height: 10, data: new Uint8Array(10 * 10 * 4) });
+  map.addImage('poi-dot-space', { width: 6, height: 6, data: new Uint8Array(6 * 6 * 4) });
   map.addLayer({
     id: 'pois-dot-reserve', type: 'symbol', source: 'pois',
     layout: {

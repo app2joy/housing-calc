@@ -14,8 +14,8 @@
   d.setAttribute('data-theme', dark ? 'dark' : 'light');
 })();
 </script>
-<title>청약 주택 위치 지도 | 2026~2027 SH·LH 공공임대 39개 지도·1,214개 핀</title>
-<meta name="description" content="2026~2027년 SH·LH 공공임대 공고 50개 가운데 지도가 붙은 41건(지도 39개·1,214개 단지 핀)의 공급주택 위치를 OpenFreeMap 지도(한국어 지명)에 표시합니다. 서울·경기·인천·지방 공고를 지역으로 거르고, LH·SH 매입임대·행복주택·장기전세·국민임대·청년안심주택과 수요자맞춤형·사회주택·도전숙·특화형·영구임대까지 담았습니다. 공고 선택(공고일·접수 상태 표시), 유형·지역 필터, 전용면적·보증금·월임대료를 한눈에 확인하세요.">
+<title>SH·LH 공공임대 주택 위치 지도 | 서울·경기·인천·지방 행복주택·매입임대</title>
+<meta name="description" content="2026~2027년 SH·LH 공고 50건 중 39개 지도(1,214개 단지)에 행복주택·청년안심·매입임대·국민임대·장기전세 위치를 담았습니다. 서울·경기·인천·지방 필터로 전용면적·보증금·월임대료를 확인하세요.">
 <link rel="canonical" href="https://app2joy.github.io/housing-calc/map/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1d4ed8">
@@ -116,22 +116,87 @@
 }
 </script>
 
+<!-- 페이지 위치(빵 부스러기) 구조화 데이터 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "청약 자가진단기",
+      "item": "https://app2joy.github.io/housing-calc/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "주택 위치 지도",
+      "item": "https://app2joy.github.io/housing-calc/map/"
+    }
+  ]
+}
+</script>
+
+<!-- 자주 묻는 질문 구조화 데이터 (지도 화면에 보이는 필터·표시 내용과 같은 사실) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "서울·경기·인천·지방 공고는 어떻게 골라 보나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지도 위쪽 지역 칩에서 전체·서울·경기·인천·지방 가운데 하나를 고르면 그 지역 공고의 지도로 바로 바뀝니다. 이어서 공고 선택 상자로 같은 지역의 다른 공고를 고르고, 유형 칩·자치구 선택·주택명(구·동) 검색으로 핀을 좁힐 수 있습니다. 지도가 있는 공고 41건은 서울 39건, 경기·인천 1건, 지방 1건입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 종류의 공공임대 주택을 지도에서 볼 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SH·LH 행복주택, 청년안심주택, 청년·신혼·신생아·특화형 매입임대, 국민임대, 장기전세주택(제52차)·미리내집(장기전세2), 영구임대, 신혼부부·청년·고령자 수요자맞춤형, 사회주택, 도전숙, 집주인 임대주택, 의료안심주택 등 39개 지도 1,214개 단지를 담았습니다. 전세임대와 보증금지원형 장기안심주택처럼 입주자가 구한 주택을 지원하는 유형은 위치 지도 없이 소득·자산 자가진단기에서 기준을 확인합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "보증금·월임대료는 어느 공고 기준인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026~2027년 SH·LH 공고문의 공급주택 목록·공급현황에 적힌 임대보증금과 월임대료를 공급형·전용면적별로 옮긴 값입니다. 임대조건 선택에서 보증금 최대 전환을 고르면 그 공고문의 전환이율과 한도로 계산한 금액을 보여 줍니다. 공고마다 이율·한도·절사 기준이 다르므로 계약 전에는 반드시 공고문 원문을 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "지도에 표시된 핀 위치는 실제 단지 위치와 같은가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "핀은 공고문에 적힌 주소(도로명·지번)를 좌표로 바꿔 표시한 것이라 실제 출입구나 동 위치와 조금 다를 수 있습니다. 핀이나 주택 이름을 누르면 전용면적·보증금·월임대료 등 상세와 카카오맵·네이버지도 길찾기 링크가 열리니 실제 위치는 그쪽에서 확인하세요."
+      }
+    }
+  ]
+}
+</script>
+
 <!-- 공유 미리보기 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="청약 자가진단기 &amp; 주택 위치 지도">
-<meta property="og:title" content="청약 주택 위치 지도 | 2026~2027 SH·LH 공공임대 39개 지도·1,214개 핀">
-<meta property="og:description" content="2026~2027년 SH·LH 공공임대 공고 50개 가운데 지도가 붙은 41건(지도 39개·1,214개 단지 핀)의 공급주택 위치를 지도에 표시. 서울·경기·인천·지방 지역 필터, 공고 선택(공고일·접수 상태), 유형·지역 필터, 전용면적·보증금·월임대료를 확인하세요.">
+<meta property="og:title" content="SH·LH 공공임대 주택 위치 지도 | 서울·경기·인천·지방 행복주택·매입임대">
+<meta property="og:description" content="2026~2027년 SH·LH 공고 50건 중 39개 지도(1,214개 단지)에 행복주택·청년안심·매입임대·국민임대·장기전세 위치를 담았습니다. 서울·경기·인천·지방 필터로 전용면적·보증금·월임대료를 확인하세요.">
 <meta property="og:url" content="https://app2joy.github.io/housing-calc/map/">
-<meta property="og:image" content="https://app2joy.github.io/housing-calc/og-image.png">
+<meta property="og:image" content="https://app2joy.github.io/housing-calc/og-map.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="청약 주택 위치 지도 — SH·LH 공공임대 공급주택">
+<meta property="og:image:alt" content="SH·LH 공공임대 주택 위치 지도 — 서울 지역 지도에 표시된 행복주택·매입임대 단지 핀">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://app2joy.github.io/housing-calc/og-image.png">
-<meta name="twitter:title" content="청약 주택 위치 지도 | 2026~2027 SH·LH 공공임대 39개 지도·1,214개 핀">
-<meta name="twitter:description" content="2026~2027년 SH·LH 공공임대 공고 50개 가운데 지도가 붙은 41건(지도 39개·1,214개 단지 핀)의 공급주택 위치를 지도에 표시.">
+<meta name="twitter:image" content="https://app2joy.github.io/housing-calc/og-map.png">
+<meta name="twitter:image:alt" content="SH·LH 공공임대 주택 위치 지도 — 서울 지역 지도에 표시된 행복주택·매입임대 단지 핀">
+<meta name="twitter:title" content="SH·LH 공공임대 주택 위치 지도 | 서울·경기·인천·지방 행복주택·매입임대">
+<meta name="twitter:description" content="2026~2027년 SH·LH 공고 50건 중 39개 지도(1,214개 단지)에 행복주택·청년안심·매입임대·국민임대·장기전세 위치를 담았습니다. 서울·경기·인천·지방 필터로 전용면적·보증금·월임대료를 확인하세요.">
 
 <!-- 파비콘 (구글 검색 파비콘은 48의 배수 정사각형 PNG·ICO를 요구) -->
 <link rel="icon" href="/housing-calc/favicon.ico" sizes="any">

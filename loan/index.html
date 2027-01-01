@@ -395,9 +395,13 @@
   .field { margin-top: 14px; }
   .field:first-of-type { margin-top: 0; }
   .field-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; gap: 8px; }
-  .field-label { font-size: 13px; font-weight: 600; }
+  .field-label { font-size: 13px; font-weight: 600; word-break: keep-all; }
   label { font-size: 13px; font-weight: 600; }
-  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  /* 두 칸 나란히 놓인 필드: .field의 margin-top(첫 필드만 0)이 둘째 칸에만 붙어 한쪽이 14px 밀리던 문제를 없앤다.
+     각 칸의 위 여백은 그리드로 옮기고, 아래(입력칸) 기준으로 맞춰 한쪽 라벨이 2줄로 줄바꿈돼도 입력칸은 같은 높이에 온다. */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }
+  .grid-2 > .field { margin-top: 0; min-width: 0; }
+  .elig-form > .grid-2 { margin-top: 14px; }
   .input-row {
     display: flex;
     align-items: center;

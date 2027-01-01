@@ -26,7 +26,7 @@
 <link rel="dns-prefetch" href="https://tiles.openfreemap.org">
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 
-<!-- 데이터 조기 요청: leaflet·maplibre 스크립트를 내려받는 동안 공고 목록, 첫 화면 지도 JSON, 지도 스타일을 미리 받아 둔다 -->
+<!-- 데이터 조기 요청: maplibre 스크립트를 내려받는 동안 공고 목록, 첫 화면 지도 JSON, 지도 스타일을 미리 받아 둔다 -->
 <script>
 (function(){
   var P = window.__prefetch = { json: {} };
@@ -137,10 +137,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/housing-calc/favicon-192.png">
 <link rel="apple-touch-icon" href="/housing-calc/apple-touch-icon.png">
 
-<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="">
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js" integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin="">
-<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/dist/leaflet-maplibre-gl.js" integrity="sha384-tXYNKOHx4T02jMP7YYCtBxPIv1B5gaA5mcVPBzqMp6d7VzWzxJgI2aWF/nJLrQdS" crossorigin="">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="">
 <style>
   /* 공통 디자인 토큰: 계산기·지도·보증금·대출·개인정보 안내 4개 페이지가 같은 값을 쓴다 */
@@ -220,11 +217,9 @@
   body{font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--bg);overflow:hidden;-webkit-text-size-adjust:100%}
   button,input,select{font:inherit}
   #map{position:fixed;inset:0;z-index:1;background:var(--map-bg)}
-  .leaflet-container{font-family:inherit}
-  /* 벡터(WebGL) 배경은 Leaflet 이 팬·줌·터치를 계속 처리하도록 입력을 받지 않는다 */
-  .leaflet-gl-layer,.leaflet-gl-layer canvas{pointer-events:none;outline:none}
-  /* 다크 테마에서는 타일만 반전+색상회전해 어두운 지도로 맞춘다. 핀·라벨·패널은 이 레이어 밖이라 영향을 받지 않는다 */
-  :root[data-theme="dark"] .leaflet-gl-layer{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.92) saturate(.9)}
+  .maplibregl-map{font-family:inherit}
+  /* 다크 테마: 캔버스 필터를 쓰지 않는다. 배경·지명·도로 레이어 색을 스타일 페인트에서 직접 어둡게 바꾸고(applyMapTheme),
+     주택 핀·이름 라벨은 원래 색을 그대로 그리므로 다크에서도 선명하다 */
   .map-fallback{position:fixed;left:50%;top:calc(var(--site-nav-h) + var(--topbar-h) + 18px);transform:translateX(-50%);z-index:950;max-width:calc(100vw - 32px);background:var(--overlay-bg);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-float);padding:8px 12px;font-size:11.5px;font-weight:600;color:var(--text-sub);text-align:center}
   /* 첫 화면 로딩 안내: 지도·핀·패널 데이터가 준비되면 부드럽게 사라진다 */
   .map-loading{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:960;display:flex;align-items:center;gap:9px;background:var(--overlay-bg);border:1px solid var(--border);border-radius:999px;box-shadow:var(--shadow-float);padding:10px 16px;font-size:12.5px;font-weight:700;color:var(--text);pointer-events:none;opacity:1;transition:opacity .25s ease;white-space:nowrap;max-width:calc(100vw - 32px)}
@@ -318,23 +313,10 @@
   /* 데이터를 그리기 전(로딩 중)에는 빈 범례·빈 선택 상자를 숨긴다 */
   .legend:empty,.filter-select:empty{display:none}
 
-  /* ---------- 지도 POI 핀 + 이름 라벨 ---------- */
-  .poi-marker{background:none!important;border:0!important;overflow:visible!important}
-  .poi-dot{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;border:2px solid var(--marker-ring);box-sizing:border-box;background:var(--i);box-shadow:0 1px 4px rgba(0,0,0,.45);transition:width .12s,height .12s,left .12s,top .12s}
-  .poi-label{position:absolute;left:0;top:0;transform:translate(8px,-50%);white-space:nowrap;font-size:11px;font-weight:700;line-height:1.15;letter-spacing:-.02em;color:var(--text);background:var(--overlay-bg);border:1px solid var(--border-strong);border-radius:6px;padding:2px 5px 2px 4px;box-shadow:0 1px 4px rgba(15,23,42,.2);cursor:pointer;user-select:none;-webkit-user-select:none;display:inline-flex;align-items:center;gap:4px;pointer-events:auto}
-  .poi-label::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--c,var(--i));flex:none;display:inline-block}
-  .poi-marker.label-hidden .poi-label{opacity:0;pointer-events:none}
-  .poi-label{transition:opacity .12s ease}
-  .poi-marker:hover{z-index:100000!important}
-  .poi-marker:hover .poi-label{border-color:var(--text-sub)}
-  /* 겹쳐서 숨겨진 라벨도 마우스를 올린 핀의 라벨만 제자리에서 보여 준다. 라벨 배치(declutter)는 다시 계산하지 않아 이웃 라벨이 밀리거나 깜빡이지 않는다 */
-  .poi-marker.label-hidden:hover .poi-label{opacity:1;pointer-events:auto;border-color:var(--text-sub);box-shadow:0 2px 8px rgba(15,23,42,.25)}
-  .poi-marker.selected{z-index:100001!important}
-  .poi-marker.selected .poi-dot{width:14px;height:14px;left:-2px;top:-2px;box-shadow:0 0 0 4px var(--focus-ring),0 1px 4px rgba(0,0,0,.45)}
-  .poi-marker.selected .poi-label{border-color:var(--text);box-shadow:0 0 0 2px var(--focus-ring),0 3px 10px rgba(0,0,0,.26);font-weight:800}
-  #map[data-zoom="far"] .poi-label{font-size:9px;padding:1px 4px 1px 3px;gap:3px;border-radius:5px}
-  #map[data-zoom="far"] .poi-label::before{width:5px;height:5px}
-  #map[data-zoom="mid"] .poi-label{font-size:10px;padding:1.5px 4px 1.5px 3.5px;gap:3.5px}
+  /* ---------- 지도 POI 핀 + 이름 라벨 ----------
+     주택 핀(원)과 이름(외곽선 글씨)은 MapLibre GL 레이어가 배경 지도·역 이름과 같은 WebGL 프레임에서 한 번에 그린다.
+     DOM 마커를 쓰지 않으므로 줌·이동 때 핀과 배경이 어긋나거나 떨리지 않는다 */
+
 
   /* ---------- 상세 패널 ---------- */
   .panel{position:fixed;z-index:1200;top:calc(var(--site-nav-h) + var(--topbar-h) + 10px);right:12px;bottom:14px;width:min(420px,calc(100vw - 24px));background:var(--surface);border-radius:16px;box-shadow:var(--shadow-float);border:1px solid var(--border);display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));transition:transform .22s ease,opacity .2s ease;opacity:0;pointer-events:none;overflow:hidden}
@@ -382,13 +364,23 @@
   .note a:hover{text-decoration:underline}
   .no-units{font-size:12px;color:var(--text-sub);padding:10px 2px}
 
-  /* ---------- Leaflet 기본 컨트롤(줌·출처 표기)을 페이지 토큰에 맞춘다 ---------- */
-  .leaflet-bar{border-color:var(--border)!important;box-shadow:var(--shadow)!important}
-  .leaflet-bar a,.leaflet-bar a:hover{background:var(--surface)!important;color:var(--text)!important;border-bottom-color:var(--border)!important}
-  .leaflet-bar a:hover{background:var(--surface-sub)!important}
-  .leaflet-bar a.leaflet-disabled{background:var(--surface-sub)!important;color:var(--text-sub)!important}
-  .leaflet-container .leaflet-control-attribution{background:var(--overlay-bg)!important;color:var(--text-sub)!important}
-  .leaflet-container .leaflet-control-attribution a{color:var(--primary)!important}
+  /* ---------- MapLibre 기본 컨트롤(줌·출처 표기)을 페이지 토큰에 맞춘다 ---------- */
+  .maplibregl-ctrl-bottom-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin:0 10px 12px 0;pointer-events:none}
+  .maplibregl-ctrl-bottom-right .maplibregl-ctrl{float:none!important;margin:0!important}
+  .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group{order:1;pointer-events:auto}
+  .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib{order:2;pointer-events:auto}
+  .maplibregl-ctrl-group{background:var(--surface)!important;border:1px solid var(--border);border-radius:8px}
+  .maplibregl-ctrl-group:not(:empty){box-shadow:var(--shadow)!important}
+  .maplibregl-ctrl-group button{width:32px;height:32px;background:var(--surface)!important}
+  .maplibregl-ctrl-group button+button{border-top:1px solid var(--border)!important}
+  .maplibregl-ctrl-group button:hover,.maplibregl-ctrl-group button:focus-visible{background:var(--surface-sub)!important}
+  .maplibregl-ctrl-group button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23111827' viewBox='0 0 29 29'%3E%3Cpath d='M14.5 8.5c-.75 0-1.5.75-1.5 1.5v3h-3c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h3v3c0 .75.75 1.5 1.5 1.5S16 19.75 16 19v-3h3c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-3v-3c0-.75-.75-1.5-1.5-1.5'/%3E%3C/svg%3E")}
+  .maplibregl-ctrl-group button.maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23111827' viewBox='0 0 29 29'%3E%3Cpath d='M10 13c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h9c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13z'/%3E%3C/svg%3E")}
+  :root[data-theme="dark"] .maplibregl-ctrl-group button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23f3f4f6' viewBox='0 0 29 29'%3E%3Cpath d='M14.5 8.5c-.75 0-1.5.75-1.5 1.5v3h-3c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h3v3c0 .75.75 1.5 1.5 1.5S16 19.75 16 19v-3h3c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-3v-3c0-.75-.75-1.5-1.5-1.5'/%3E%3C/svg%3E")}
+  :root[data-theme="dark"] .maplibregl-ctrl-group button.maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' fill='%23f3f4f6' viewBox='0 0 29 29'%3E%3Cpath d='M10 13c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h9c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13z'/%3E%3C/svg%3E")}
+  .maplibregl-ctrl-attrib{background:var(--overlay-bg)!important;color:var(--text-sub)!important;border-radius:8px;padding:1px 6px!important;font-size:11px;line-height:1.4}
+  .maplibregl-ctrl-attrib a{color:var(--primary)!important;font-weight:600;text-decoration:none}
+  .maplibregl-ctrl-attrib a:hover{text-decoration:underline}
 
   @media (max-width: 760px){
     .topbar{padding:4px 6px 0}
@@ -414,7 +406,7 @@
     .theme-toggle{height:28px;padding:0 7px;gap:4px;font-size:11px}
     .theme-icon{width:13px;height:13px}
     .legend{left:8px;bottom:calc(31px + env(safe-area-inset-bottom));padding:6px 8px;font-size:10.5px}
-    .leaflet-control-attribution{max-width:calc(100vw - 130px);font-size:10px;line-height:1.35}
+    .maplibregl-ctrl-attrib{max-width:calc(100vw - 28px);font-size:10px;line-height:1.35}
     .legend-note{display:none}
     body.panel-open .legend{display:none}
     .panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:66vh;border-radius:18px 18px 0 0;transform:translateY(105%);border-left:0;border-right:0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}
@@ -498,10 +490,8 @@
   <div class="panel-body" id="panelBody"></div>
 </aside>
 
-<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<!-- maplibre(약 1MB)는 화면과 핀을 먼저 그린 뒤 비동기(defer)로 불러와 배경 지도에 붙인다 -->
-<script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js" integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin=""></script>
-<script defer src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/dist/leaflet-maplibre-gl.js" integrity="sha384-tXYNKOHx4T02jMP7YYCtBxPIv1B5gaA5mcVPBzqMp6d7VzWzxJgI2aWF/nJLrQdS" crossorigin="" onload="window.__attachBaseMap&&window.__attachBaseMap()" onerror="window.__attachBaseMap&&window.__attachBaseMap()"></script>
+<!-- 지도 엔진: MapLibre GL 단독(헤드의 preload 로 미리 받아 둔 스크립트). 배경 지도·핀·라벨을 모두 이 엔진이 한 프레임에서 그린다 -->
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js" integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin="" onerror="window.__maplibreLoadFailed=1"></script>
 <script>
 /* ── 데이터 로딩 ────────────────────────────────────────────────
    ../data/notices.json         공고 목록 (지도가 있는 공고만 지도에 나타난다)
@@ -600,76 +590,437 @@ const state = {
   cond: {}
 };
 
-/* zoomSnap: 0 — 한 손 더블탭+드래그 줌에서 setView(animate:false) 로 소수 단위까지 연속 확대·축소하기 위해 */
-const map = L.map('map', { zoomControl: false, minZoom: 9, maxZoom: 18, zoomSnap: 0, wheelPxPerZoomLevel: 110 });
-L.control.zoom({ position: 'bottomright' }).addTo(map);
-/* 서울시청 기준 초기 화면 — 배경 레이어를 붙이기 전에 뷰가 있어야 한다 */
-map.setView([37.5665, 126.9780], 11);
-
-/* ---------- 배경 지도: OpenFreeMap Liberty 벡터 타일 ----------
+/* ---------- 지도: MapLibre GL 단독 ----------
+   배경 지도(OpenFreeMap Liberty 벡터 타일)·주택 핀·이름 라벨을 모두 MapLibre 하나가 같은 WebGL 프레임에서 그린다.
    data/map-style-liberty.json 은 OpenFreeMap Liberty 스타일에서
    군사구역·비행장·상점/음식점 같은 세부 POI·도로 번호 표지(shield)·건물 3D 입체(extrusion)
    레이어를 걷어내고, 병원·학교·랜드마크 등 주요 공공 POI 이름과 한국어 지명을 우선하도록 고친 커스텀 스타일이다. */
-const MAP_ATTRIBUTION = '<a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
-let baseMap = null;
-let baseMapTried = false;
-/* maplibre-gl + leaflet-maplibre-gl 스크립트(defer)가 준비되면 호출된다.
-   주택 핀·필터·패널은 Leaflet 만으로 먼저 그려지고, 배경 지도는 준비되는 대로 아래에 붙는다. */
-function attachBaseMap(){
-  if (baseMapTried) return;
-  baseMapTried = true;
-  map.attributionControl.addAttribution(MAP_ATTRIBUTION);
-  try {
-    if (typeof L.maplibreGL !== 'function' || !window.maplibregl || !window.maplibregl.Map) throw new Error('maplibre-gl 스크립트를 불러오지 못했습니다');
-    baseMap = L.maplibreGL({
-      style: '../data/map-style-liberty.json',
-      attributionControl: { customAttribution: MAP_ATTRIBUTION },
-      /* 한글은 기기 글꼴로 그려 글리프 요청·로딩을 줄인다 */
-      localIdeographFontFamily: "'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR','Nanum Gothic',sans-serif",
-      padding: 0.1
-    }).addTo(map);
-  } catch (err) {
-    if (baseMap){ try { map.removeLayer(baseMap); } catch (e2) {} baseMap = null; }
-    const note = document.createElement('div');
-    note.className = 'map-fallback';
-    note.textContent = '이 브라우저에서는 지도 배경을 표시할 수 없습니다. 주택 핀과 상세 정보는 그대로 쓸 수 있습니다.';
-    document.body.appendChild(note);
-    if (window.console) console.warn('[map] 벡터 지도 초기화 실패', err);
+/* MapLibre zoom 은 512px 타일 기준이라 예전 Leaflet zoom 보다 1 작다(같은 화면 배율). 예전 9~18 → 8~19, 초기 11 → 10 */
+const MAP_INITIAL = { center: [126.9780, 37.5665], zoom: 10 };   /* 서울시청 기준 초기 화면 */
+const KR_FONT_FAMILY = "'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR','Nanum Gothic',sans-serif";
+let map = null;
+let mapReady = false;         /* 스타일 로드 + 주택 레이어 추가 완료 */
+let mapStyleDark = false;     /* 지도 생성 때 쓴 테마 */
+let mapThemeDark = null;      /* 지금 지도에 적용된 테마 */
+let lightPaints = null;       /* 배경 스타일 라이트 페인트 원본 (되돌릴 때 사용) */
+let darkPaints = null;        /* 배경 스타일 다크 페인트 (같은 필터 변환을 색 값에 직접 적용) */
+let poiSource = null;
+let hoverSource = null;
+let hoveredId = null;
+let hoverPoint = null;
+let hoverRaf = 0;
+let pendingFocusId = null;    /* 지도 준비 전에 요청된 해시(#주택id) 선택 */
+let mapLoadedOnce = false;
+const poiById = new Map();
+let activeIds = new Set();
+let currentList = [];
+
+function isDarkTheme(){ return document.documentElement.getAttribute('data-theme') === 'dark'; }
+
+/* ---------- 색 변환(다크 테마): 예전 CSS 필터와 같은 색을 스타일 페인트 값에서 직접 만든다 ----------
+   예전에는 지도 캔버스 전체에 filter: invert(1) hue-rotate(180deg) brightness(.92) contrast(.92) saturate(.9) 를 걸었다.
+   이제는 배경·지명·도로처럼 스타일이 정한 색에만 같은 변환을 적용하고, 주택 핀·라벨은 원래 색을 그대로 쓴다. */
+function parseColor(s){
+  s = String(s).trim();
+  let m;
+  if ((m = /^#([0-9a-f]{3,8})$/i.exec(s))){
+    const h = m[1];
+    if (h.length === 3 || h.length === 4){
+      return { r: parseInt(h[0] + h[0], 16) / 255, g: parseInt(h[1] + h[1], 16) / 255, b: parseInt(h[2] + h[2], 16) / 255, a: h.length === 4 ? parseInt(h[3] + h[3], 16) / 255 : 1 };
+    }
+    if (h.length === 6 || h.length === 8){
+      return { r: parseInt(h.slice(0, 2), 16) / 255, g: parseInt(h.slice(2, 4), 16) / 255, b: parseInt(h.slice(4, 6), 16) / 255, a: h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1 };
+    }
+    return null;
+  }
+  if ((m = /^rgba?\(([^)]+)\)$/i.exec(s))){
+    const p = m[1].split(/[,\s/]+/).filter(Boolean).map(Number);
+    if (p.length < 3 || p.some(isNaN)) return null;
+    return { r: p[0] / 255, g: p[1] / 255, b: p[2] / 255, a: p.length > 3 ? p[3] : 1 };
+  }
+  if ((m = /^hsla?\(([^)]+)\)$/i.exec(s))){
+    const p = m[1].split(/[,\s/]+/).filter(Boolean);
+    const h = parseFloat(p[0]) / 360, sat = parseFloat(p[1]) / 100, li = parseFloat(p[2]) / 100;
+    const a = p.length > 3 ? parseFloat(p[3]) : 1;
+    if (isNaN(h) || isNaN(sat) || isNaN(li)) return null;
+    const q = li < 0.5 ? li * (1 + sat) : li + sat - li * sat;
+    const pp = 2 * li - q;
+    const hue = t => { if (t < 0) t += 1; if (t > 1) t -= 1; if (t < 1 / 6) return pp + (q - pp) * 6 * t; if (t < 1 / 2) return q; if (t < 2 / 3) return pp + (q - pp) * (2 / 3 - t) * 6; return pp; };
+    return { r: hue(h + 1 / 3), g: hue(h), b: hue(h - 1 / 3), a: a };
+  }
+  return null;
+}
+function clamp01(x){ return x < 0 ? 0 : (x > 1 ? 1 : x); }
+function darkenColor(c){
+  /* invert(1) → hue-rotate(180deg) → brightness(.92) → contrast(.92) → saturate(.9) */
+  const r = 1 - c.r, g = 1 - c.g, b = 1 - c.b;
+  let R = clamp01(-0.574 * r + 1.430 * g + 0.144 * b);
+  let G = clamp01(0.426 * r + 0.430 * g + 0.144 * b);
+  let B = clamp01(0.426 * r + 1.430 * g - 0.856 * b);
+  R = clamp01(R * 0.92); G = clamp01(G * 0.92); B = clamp01(B * 0.92);
+  R = clamp01((R - 0.5) * 0.92 + 0.5); G = clamp01((G - 0.5) * 0.92 + 0.5); B = clamp01((B - 0.5) * 0.92 + 0.5);
+  const s = 0.9;
+  const R2 = clamp01((0.213 + 0.787 * s) * R + (0.715 - 0.715 * s) * G + (0.072 - 0.072 * s) * B);
+  const G2 = clamp01((0.213 - 0.213 * s) * R + (0.715 + 0.285 * s) * G + (0.072 - 0.072 * s) * B);
+  const B2 = clamp01((0.213 - 0.213 * s) * R + (0.715 - 0.715 * s) * G + (0.072 + 0.928 * s) * B);
+  return { r: R2, g: G2, b: B2, a: c.a };
+}
+function cssColor(c){
+  const r = Math.round(c.r * 255), g = Math.round(c.g * 255), b = Math.round(c.b * 255);
+  if (c.a >= 1) return `rgb(${r},${g},${b})`;
+  return `rgba(${r},${g},${b},${Math.round(c.a * 1000) / 1000})`;
+}
+function transformColorValue(v){
+  if (typeof v === 'string'){ const c = parseColor(v); return c ? cssColor(darkenColor(c)) : v; }
+  if (Array.isArray(v)) return v.map(transformColorValue);
+  return v;
+}
+function buildThemePaints(style){
+  lightPaints = {};
+  darkPaints = {};
+  for (const layer of (style.layers || [])){
+    const p = layer.paint;
+    if (!p) continue;
+    for (const k of Object.keys(p)){
+      if (!/-color$/.test(k)) continue;
+      if (!lightPaints[layer.id]) lightPaints[layer.id] = {};
+      if (!darkPaints[layer.id]) darkPaints[layer.id] = {};
+      lightPaints[layer.id][k] = p[k];
+      darkPaints[layer.id][k] = transformColorValue(p[k]);
+    }
   }
 }
-window.__attachBaseMap = attachBaseMap;
-if (typeof L.maplibreGL === 'function') attachBaseMap();
-
-/* ---------- 마커 ---------- */
-let entries = [];
-const entryById = new Map();
-const activeEntries = new Map();
-
-function buildMarkers(){
-  for (const e of entries){ if (map.hasLayer(e.marker)) map.removeLayer(e.marker); }
-  entries = [];
-  entryById.clear();
-  activeEntries.clear();
-  for (const poi of POIS){
-    const label = poi.label || poi.name;
-    const t = typeDef(poi.type);
-    const icon = L.divIcon({
-      className: `poi-marker type-${poi.type}`,
-      html: `<span class="poi-dot" style="background:${esc(t.color)}"></span><span class="poi-label" style="--c:${esc(t.color)}">${esc(label)}</span>`,
-      iconSize: [10, 10],
-      iconAnchor: [5, 5]
-    });
-    const marker = L.marker([poi.lat, poi.lng], {
-      icon, title: `${label} · ${poi.district} ${poi.neighborhood}`,
-      alt: label, keyboard: true, bubblingMouseEvents: false, riseOnHover: true
-    });
-    marker.on('click', () => selectPoi(poi.id, false));
-    /* 마우스 오버·아웃으로는 라벨 배치(declutter)를 다시 계산하지 않는다.
-       오버할 때마다 이웃 라벨을 밀어내고, 밀려난 자리에서 mouseout·mouseover 가 다시 일어나
-       라벨이 켜졌다 꺼졌다 하는 반복을 막는다. 오버 강조는 CSS(:hover)만 쓴다. */
-    entries.push({ poi, marker });
-    entryById.set(poi.id, entries[entries.length - 1]);
+function makeDarkStyle(style){
+  const dark = JSON.parse(JSON.stringify(style));
+  for (const layer of (dark.layers || [])){
+    const p = layer.paint;
+    if (!p) continue;
+    for (const k of Object.keys(p)){
+      if (!/-color$/.test(k)) continue;
+      p[k] = transformColorValue(p[k]);
+    }
   }
+  return dark;
+}
+
+function createMap(style){
+  try {
+    if (window.__maplibreLoadFailed || !window.maplibregl || typeof window.maplibregl.Map !== 'function') throw new Error('maplibre-gl 스크립트를 불러오지 못했습니다');
+    mapStyleDark = isDarkTheme();
+    map = new maplibregl.Map({
+      container: 'map',
+      style: mapStyleDark ? makeDarkStyle(style) : style,
+      center: MAP_INITIAL.center,
+      zoom: MAP_INITIAL.zoom,
+      minZoom: 8,
+      maxZoom: 19,
+      /* 평면 2D 지도: 기울이기·회전·3D 건물 없음 */
+      pitchWithRotate: false,
+      dragRotate: false,
+      touchPitch: false,
+      maxPitch: 0,
+      rollEnabled: false,
+      attributionControl: false,
+      /* 한글은 기기 글꼴로 그려 글리프 요청·로딩을 줄이고 또렷하게 그린다 */
+      localIdeographFontFamily: KR_FONT_FAMILY,
+      fadeDuration: 0
+    });
+    map.touchZoomRotate.disableRotation();
+    /* 확대·축소(+ / −) 버튼과 출처 표기 */
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false, visualizePitch: false }), 'bottom-right');
+    /* 출처 표기: OpenFreeMap 타일의 TileJSON 이 주는 링크 붙은 출처(OpenFreeMap · © OpenMapTiles · OpenStreetMap)를 그대로 보여 준다 */
+    map.addControl(new maplibregl.AttributionControl({ compact: false }), 'bottom-right');
+    map.on('style.load', onStyleLoad);
+    map.on('load', onMapLoad);
+    map.on('click', onMapClick);
+    map.on('mousemove', onMapMouseMove);
+    map.getCanvas().addEventListener('mouseleave', clearHover);
+    return true;
+  } catch (err) {
+    if (window.console) console.warn('[map] 지도 초기화 실패', err);
+    map = null;
+    showMapFallback();
+    return false;
+  }
+}
+function showMapFallback(){
+  if (document.querySelector('.map-fallback')) return;
+  const note = document.createElement('div');
+  note.className = 'map-fallback';
+  note.textContent = '이 브라우저에서는 지도를 표시할 수 없습니다. WebGL을 지원하는 최신 브라우저로 열어 주세요.';
+  document.body.appendChild(note);
+}
+function emptyFC(){ return { type: 'FeatureCollection', features: [] }; }
+
+/* 스타일이 준비되면 주택 핀·라벨 소스/레이어를 붙이고, 대기 중이던 공고 데이터를 올린다 */
+function onStyleLoad(){
+  if (!map || mapReady) return;
+  try {
+    /* addSource 는 Map 을 돌려주므로, setData 를 쓰려면 getSource 로 GeoJSON 소스 객체를 받는다 */
+    map.addSource('pois', { type: 'geojson', data: emptyFC() });
+    map.addSource('poi-hover', { type: 'geojson', data: emptyFC() });
+    poiSource = map.getSource('pois');
+    hoverSource = map.getSource('poi-hover');
+    addPoiLayers();
+  } catch (err) {
+    if (window.console) console.warn('[map] 주택 핀 레이어를 만들지 못했습니다', err);
+  }
+  mapReady = true;
+  mapThemeDark = mapStyleDark;
+  applyPoiPaints(mapThemeDark);
+  applyMapTheme();                 /* 생성 뒤 테마가 바뀌었으면 여기서 맞춘다 */
+  if (DATASET){
+    pushPois();
+    fitTo(POIS, true);
+    if (pendingFocusId && poiById.has(pendingFocusId)){
+      const p = poiById.get(pendingFocusId);
+      map.jumpTo({ center: [p.lng, p.lat], zoom: 13 });
+      selectPoi(pendingFocusId, true);
+      pendingFocusId = null;
+    }
+  }
+}
+function onMapLoad(){
+  if (mapLoadedOnce) return;
+  mapLoadedOnce = true;
+  hideLoading();
+}
+
+/* ---------- 배경 스타일 테마(라이트/다크) 적용 ---------- */
+function applyMapTheme(force){
+  if (!map || !mapReady) return;
+  const dark = isDarkTheme();
+  if (!force && dark === mapThemeDark) return;
+  mapThemeDark = dark;
+  const paints = dark ? darkPaints : lightPaints;
+  if (paints){
+    for (const id in paints){
+      if (!map.getLayer(id)) continue;
+      const p = paints[id];
+      for (const k in p){
+        try { map.setPaintProperty(id, k, p[k]); } catch (err) {}
+      }
+    }
+  }
+  applyPoiPaints(dark);
+}
+/* 주택 핀·라벨 색: 라이트는 짙은 글씨 + 흰 외곽선, 다크는 밝은 글씨 + 어두운 외곽선. 선택된 주택은 강조색 */
+function applyPoiPaints(dark){
+  if (!map || !mapReady) return;
+  try {
+    map.setPaintProperty('pois-focus', 'circle-stroke-color', dark ? 'rgba(255,255,255,0.38)' : 'rgba(17,24,39,0.28)');
+    map.setPaintProperty('pois-label', 'text-color', ['case', ['boolean', ['get', 'selected'], false], dark ? '#93c5fd' : '#1d4ed8', dark ? '#f3f4f6' : '#111827']);
+    map.setPaintProperty('pois-label', 'text-halo-color', dark ? '#0f141d' : '#ffffff');
+    map.setPaintProperty('poi-hover-label', 'text-color', dark ? '#93c5fd' : '#1d4ed8');
+    map.setPaintProperty('poi-hover-label', 'text-halo-color', dark ? '#0f141d' : '#ffffff');
+  } catch (err) {}
+}
+/* 상단 테마 토글(또는 시스템 테마 변경)이 data-theme 속성을 바꾸면 지도 색도 따라 바꾼다 */
+try {
+  new MutationObserver(() => applyMapTheme()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+} catch (err) {}
+
+/* ---------- 주택 핀·라벨: GeoJSON 소스 하나 + 원/글씨 레이어 (DOM 마커 없음) ---------- */
+function addPoiLayers(){
+  /* 선택된 주택의 포커스 링: 점 바깥으로 번지는 테두리 */
+  map.addLayer({
+    id: 'pois-focus', type: 'circle', source: 'pois',
+    filter: ['==', ['get', 'selected'], true],
+    paint: {
+      'circle-radius': 7,
+      'circle-color': 'rgba(0,0,0,0)',
+      'circle-stroke-color': 'rgba(17,24,39,0.28)',
+      'circle-stroke-width': 4
+    }
+  });
+  /* 핀 점: 평소 지름 10px(반지름 3 + 흰 테두리 2), 마우스 오버 시 조금 커지고, 선택 시 지름 14px */
+  map.addLayer({
+    id: 'pois-circle', type: 'circle', source: 'pois',
+    paint: {
+      'circle-radius': ['case',
+        ['boolean', ['get', 'selected'], false], 5,
+        ['boolean', ['feature-state', 'hover'], false], 4.4,
+        3],
+      'circle-color': ['get', 'color'],
+      'circle-stroke-color': '#ffffff',
+      'circle-stroke-width': 2
+    }
+  });
+  /* 이름: 겹치면 MapLibre 가 스스로 숨긴다(선택된 주택 → 공급호수 많은 순으로 먼저 자리를 잡는다). 핀 점은 항상 남는다 */
+  map.addLayer({
+    id: 'pois-label', type: 'symbol', source: 'pois',
+    layout: {
+      'text-field': ['get', 'label'],
+      'text-font': ['Noto Sans Bold'],
+      /* 확대 단계별 크기(줌은 step 최상위에만 쓸 수 있어, 단계별 출력 안에서 선택 여부를 가린다) */
+      'text-size': ['step', ['zoom'],
+        ['case', ['boolean', ['get', 'selected'], false], 13, 11],
+        12,
+        ['case', ['boolean', ['get', 'selected'], false], 13.5, 12]],
+      'text-anchor': 'left',
+      'text-offset': [0.9, 0],
+      'text-max-width': 18,
+      'text-padding': 1,
+      'text-allow-overlap': false,
+      'text-ignore-placement': false,
+      'symbol-sort-key': ['get', 'sort']
+    },
+    paint: {
+      'text-color': '#111827',
+      'text-halo-color': '#ffffff',
+      'text-halo-width': 1.8,
+      'text-halo-blur': 0
+    }
+  });
+  /* 보이지 않는 10px 점(핀 자리)을 심볼 자리잡기에서 먼저 차지하게 해, 이름 라벨이 다른 핀 위를 덮지 않게 한다.
+     MapLibre 는 스타일에서 위쪽(나중에 추가한) 심볼 레이어부터 자리를 잡으므로 이 레이어를 라벨 위에 둔다.
+     그림 자체는 투명해서 화면에는 보이지 않고, 핀 점은 아래 pois-circle 레이어가 그대로 그린다. */
+  map.addImage('poi-dot-space', { width: 10, height: 10, data: new Uint8Array(10 * 10 * 4) });
+  map.addLayer({
+    id: 'pois-dot-reserve', type: 'symbol', source: 'pois',
+    layout: {
+      'icon-image': 'poi-dot-space',
+      'icon-size': 1,
+      'icon-allow-overlap': false,
+      'icon-ignore-placement': false,
+      'icon-padding': 0,
+      'symbol-sort-key': ['get', 'sort']
+    }
+  });
+  /* 겹쳐서 숨겨진 라벨의 핀에 마우스를 올렸을 때만 그 자리 위에 이름을 띄운다 */
+  map.addLayer({
+    id: 'poi-hover-label', type: 'symbol', source: 'poi-hover',
+    layout: {
+      'text-field': ['get', 'label'],
+      'text-font': ['Noto Sans Bold'],
+      'text-size': 12.5,
+      'text-anchor': 'left',
+      'text-offset': [0.9, 0],
+      'text-max-width': 18,
+      'text-allow-overlap': true,
+      'text-ignore-placement': true
+    },
+    paint: {
+      'text-color': '#1d4ed8',
+      'text-halo-color': '#ffffff',
+      'text-halo-width': 2.2,
+      'text-halo-blur': 0
+    }
+  });
+}
+function poiSortKey(p){
+  const h = Math.max(0, Math.min(999999, Number(p.households) || 0));
+  return p.id === state.selectedId ? 0 : (1000001 - h);
+}
+function buildPoiFC(list){
+  return {
+    type: 'FeatureCollection',
+    features: list.map(p => {
+      const t = typeDef(p.type);
+      return {
+        type: 'Feature',
+        id: p.id,
+        geometry: { type: 'Point', coordinates: [p.lng, p.lat] },
+        properties: {
+          id: p.id,
+          label: p.label || p.name,
+          type: p.type,
+          color: t.color || '#2563eb',
+          households: p.households || 0,
+          selected: p.id === state.selectedId,
+          sort: poiSortKey(p)
+        }
+      };
+    })
+  };
+}
+function pushPois(list){
+  currentList = list || getFiltered();
+  if (!mapReady || !poiSource) return;
+  try { poiSource.setData(buildPoiFC(currentList)); } catch (err) {}
+  if (hoveredId && activeIds.has(hoveredId)){
+    const hid = hoveredId;
+    requestAnimationFrame(() => { try { map.setFeatureState({ source: 'pois', id: hid }, { hover: true }); } catch (err) {} });
+  } else if (hoveredId){
+    clearHover();
+  }
+}
+
+/* ---------- 클릭·호버 ---------- */
+function featurePoiId(f){
+  const id = f && f.properties && f.properties.id;
+  return (id && activeIds.has(id)) ? id : null;
+}
+function nearestPoiIn(feats, point){
+  let best = null, bd = Infinity;
+  for (const f of feats){
+    const id = featurePoiId(f);
+    if (!id) continue;
+    const pt = map.project(f.geometry.coordinates);
+    const d = Math.hypot(pt.x - point.x, pt.y - point.y);
+    if (d < bd){ bd = d; best = id; }
+  }
+  return best;
+}
+function poiAtPoint(point){
+  /* ① 글씨 라벨: 글자 상자 안이면 그 주택 (겹침으로 숨은 라벨은 hit 대상이 아니다)
+     ② 핀 점: MapLibre 는 원 레이어를 점 좌표로만 맞히므로 둘레 6px 상자를 조회해 가장 가까운 핀을 고른다 */
+  const labels = map.queryRenderedFeatures([point.x, point.y], { layers: ['pois-label'] });
+  for (const f of labels){ const id = featurePoiId(f); if (id) return id; }
+  const near = map.queryRenderedFeatures([[point.x - 6, point.y - 6], [point.x + 6, point.y + 6]], { layers: ['pois-circle'] });
+  const id = nearestPoiIn(near, point);
+  if (!id) return null;
+  /* 상자 모서리(8.5px)에 걸린 이웃 핀은 누르지 않는다: 핀 중심에서 7.5px 안까지만 */
+  const poi = poiById.get(id);
+  if (!poi) return null;
+  const pt = map.project([poi.lng, poi.lat]);
+  return Math.hypot(pt.x - point.x, pt.y - point.y) <= 7.5 ? id : null;
+}
+function onMapClick(e){
+  const id = poiAtPoint(e.point);
+  if (id){ selectPoi(id, false); return; }
+  if (state.selectedId) selectPoi(null, false);
+}
+function onMapMouseMove(e){
+  hoverPoint = e.point;
+  if (hoverRaf) return;
+  hoverRaf = requestAnimationFrame(() => { hoverRaf = 0; updateHover(); });
+}
+function updateHover(){
+  if (!mapReady || !map || !hoverPoint) return;
+  const id = poiAtPoint(hoverPoint);
+  if (id === hoveredId) return;
+  if (hoveredId){ try { map.setFeatureState({ source: 'pois', id: hoveredId }, { hover: false }); } catch (err) {} }
+  hoveredId = id;
+  map.getCanvas().style.cursor = id ? 'pointer' : '';
+  if (id){ try { map.setFeatureState({ source: 'pois', id }, { hover: true }); } catch (err) {} }
+  updateHoverLabel();
+}
+/* 이미 보이는 라벨이면 점만 커지게 두고, 겹침 때문에 숨겨진 라벨일 때만 핀 위에 이름을 띄운다 */
+function updateHoverLabel(){
+  if (!hoverSource) return;
+  if (!hoveredId){ hoverSource.setData(emptyFC()); return; }
+  const poi = poiById.get(hoveredId);
+  if (!poi){ hoverSource.setData(emptyFC()); return; }
+  const pt = map.project([poi.lng, poi.lat]);
+  const near = map.queryRenderedFeatures([[pt.x + 4, pt.y - 9], [pt.x + 150, pt.y + 9]], { layers: ['pois-label'] });
+  const shown = near.some(f => f.properties && f.properties.id === hoveredId);
+  if (shown){ hoverSource.setData(emptyFC()); return; }
+  hoverSource.setData({
+    type: 'FeatureCollection',
+    features: [{
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: [poi.lng, poi.lat] },
+      properties: { id: poi.id, label: poi.label || poi.name }
+    }]
+  });
+}
+function clearHover(){
+  hoverPoint = null;
+  if (hoveredId && map && mapReady){ try { map.setFeatureState({ source: 'pois', id: hoveredId }, { hover: false }); } catch (err) {} }
+  hoveredId = null;
+  if (map) map.getCanvas().style.cursor = '';
+  if (hoverSource) hoverSource.setData(emptyFC());
 }
 
 /* ---------- 필터 ---------- */
@@ -751,347 +1102,48 @@ function getFiltered(){
 
 function applyFilters(opts = {}){
   const list = getFiltered();
-  const ids = new Set(list.map(p => p.id));
-  for (const e of entries){
-    const isActive = ids.has(e.poi.id);
-    const onMap = map.hasLayer(e.marker);
-    if (isActive && !onMap) e.marker.addTo(map);
-    else if (!isActive && onMap) map.removeLayer(e.marker);
-    if (isActive) activeEntries.set(e.poi.id, e);
-    else activeEntries.delete(e.poi.id);
-  }
+  activeIds = new Set(list.map(p => p.id));
   renderSummary(list);
-  if (state.selectedId && !ids.has(state.selectedId)) selectPoi(null, false);
-  scheduleDeclutter();
+  if (state.selectedId && !activeIds.has(state.selectedId)) selectPoi(null, false);
+  pushPois(list);
   if (opts.fit){
     fitTo(list, !!opts.instant);
-    if (state.selectedId && ids.has(state.selectedId)){
-      const sp = entryById.get(state.selectedId).poi;
+    if (state.selectedId && activeIds.has(state.selectedId)){
+      const sp = poiById.get(state.selectedId);
       setTimeout(() => ensureVisible(sp, false), 380);
     }
   }
 }
 
+/* 보이는 주택 전체가 화면(상단 바·모바일 시트 자리 제외)에 들어오도록 맞춘다 */
 function fitTo(list, instant = false){
-  if (!list.length) return;
+  if (!mapReady || !list.length) return;
   if (list.length === 1){
-    map.setView([list[0].lat, list[0].lng], 15, { animate: !instant });
+    map.easeTo({ center: [list[0].lng, list[0].lat], zoom: 14, duration: instant ? 0 : 300 });
     return;
+  }
+  let minLng = Infinity, minLat = Infinity, maxLng = -Infinity, maxLat = -Infinity;
+  for (const p of list){
+    if (p.lng < minLng) minLng = p.lng;
+    if (p.lng > maxLng) maxLng = p.lng;
+    if (p.lat < minLat) minLat = p.lat;
+    if (p.lat > maxLat) maxLat = p.lat;
   }
   const top = $('.topbar').getBoundingClientRect().bottom + 14;
-  const bounds = L.latLngBounds(list.map(p => [p.lat, p.lng]));
-  map.fitBounds(bounds, {
-    paddingTopLeft: [24, top],
-    paddingBottomRight: [24, 34],
+  map.fitBounds([[minLng, minLat], [maxLng, maxLat]], {
+    padding: { top: top, bottom: 34, left: 24, right: 24 },
     maxZoom: 15,
-    animate: !instant
+    duration: instant ? 0 : 450
   });
-}
-
-/* ---------- 라벨 배치: 라벨은 자기 핀에 붙어 있고, 겹치면 숨긴다 ---------- */
-let declutterRaf = null;
-function scheduleDeclutter(){
-  if (declutterRaf) cancelAnimationFrame(declutterRaf);
-  declutterRaf = requestAnimationFrame(() => { declutterRaf = null; declutter(); });
-}
-function rectOverlap(a, b){
-  const x = Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x));
-  const y = Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
-  return x * y;
-}
-const LABEL_GAP = 9;        /* 핀과 라벨 사이 간격(px) */
-const LABEL_MAX_DIST = 40;  /* 핀 중심 ~ 라벨 중심 허용 거리(px). 라벨은 핀에서 이 이상 떨어지지 않는다 */
-/* 후보 위치: 핀의 위·아래·오른쪽·왼쪽에 바로 붙는 네 곳뿐. 밀어내기 없음 */
-function labelCandidates(w, h){
-  const g = LABEL_GAP;
-  return [
-    { dx: -w / 2, dy: -h - g, pos: 'n' },   /* 위 (핀 가운데 정렬) */
-    { dx: -w / 2, dy: g,      pos: 's' },   /* 아래 */
-    { dx: g,      dy: -h / 2, pos: 'e' },   /* 오른쪽 */
-    { dx: -w - g, dy: -h / 2, pos: 'w' }    /* 왼쪽 */
-  ];
-}
-function applyLabel(el, labelEl, dx, dy){
-  labelEl.style.transform = `translate(${Math.round(dx + 5)}px, ${Math.round(dy + 5)}px)`;
-}
-function declutter(){
-  const container = map.getContainer();
-  const z = map.getZoom();
-  container.dataset.zoom = z <= 10 ? 'far' : (z <= 12 ? 'mid' : 'near');
-  const size = map.getSize();
-  const vcx = size.x / 2, vcy = size.y / 2;
-  const items = [];
-  for (const e of activeEntries.values()){
-    const el = e.marker.getElement();
-    if (!el) continue;
-    const labelEl = el.querySelector('.poi-label');
-    if (!labelEl) continue;
-    const pt = map.latLngToContainerPoint([e.poi.lat, e.poi.lng]);
-    if (pt.x < -60 || pt.y < -60 || pt.x > size.x + 60 || pt.y > size.y + 60) continue;
-    items.push({
-      e, el, labelEl, pt,
-      w: labelEl.offsetWidth, h: labelEl.offsetHeight,
-      selected: e.poi.id === state.selectedId,
-      households: e.poi.households || 0,
-      centerDist: Math.hypot(pt.x - vcx, pt.y - vcy)
-    });
-  }
-  /* 우선순위: ① 선택된 POI ② 공급호수 많은 순 ③ 화면 안쪽(중앙에 가까운) 순
-     (마우스 오버는 배치에 끼어들지 않는다 — 숨겨진 라벨은 CSS :hover 로만 보여 준다) */
-  items.sort((a, b) =>
-    (Number(b.selected) - Number(a.selected)) ||
-    (b.households - a.households) ||
-    (a.centerDist - b.centerDist) ||
-    (a.pt.y - b.pt.y) || (a.pt.x - b.pt.x)
-  );
-  const placed = [];
-  const dots = items.map(it => ({ x: it.pt.x - 5, y: it.pt.y - 5, w: 10, h: 10 }));
-  const PAD = 1;
-  let visible = 0;
-  for (let idx = 0; idx < items.length; idx++){
-    const it = items[idx];
-    const cands = labelCandidates(it.w || 60, it.h || 14);
-    const forced = it.selected;
-    let chosen = null;
-    for (const c of cands){
-      const rect = { x: it.pt.x + c.dx - PAD, y: it.pt.y + c.dy - PAD, w: it.w + PAD * 2, h: it.h + PAD * 2 };
-      if (Math.hypot(rect.x + rect.w / 2 - it.pt.x, rect.y + rect.h / 2 - it.pt.y) > LABEL_MAX_DIST) continue;
-      let clash = false;
-      for (const p of placed){ if (rectOverlap(rect, p)) { clash = true; break; } }
-      if (!clash && !forced){
-        /* 다른 핀의 점을 덮어 핀이 가려지는 자리도 피한다 */
-        for (let j = 0; j < dots.length; j++){
-          if (j === idx) continue;
-          if (rectOverlap(rect, dots[j])) { clash = true; break; }
-        }
-      }
-      if (!clash){ chosen = { dx: c.dx, dy: c.dy, rect }; break; }
-    }
-    if (!chosen && forced){ chosen = cands[0]; chosen.rect = null; }
-    if (!chosen){
-      /* 겹치는 라벨은 숨긴다. 핀 점은 그대로 남는다 */
-      if (!it.el.classList.contains('label-hidden')) it.el.classList.add('label-hidden');
-      applyLabel(it.el, it.labelEl, cands[0].dx, cands[0].dy);
-      continue;
-    }
-    if (it.el.classList.contains('label-hidden')) it.el.classList.remove('label-hidden');
-    applyLabel(it.el, it.labelEl, chosen.dx, chosen.dy);
-    if (chosen.rect) placed.push(chosen.rect);
-    else placed.push({ x: it.pt.x + chosen.dx, y: it.pt.y + chosen.dy, w: it.w, h: it.h });
-    visible++;
-  }
-  container.dataset.visible = visible;
-  container.dataset.total = items.length;
-  window.__labelStats = { visible, total: items.length, zoom: z };
-}
-/* ---------- 한 손 더블탭 + 위아래 드래그 줌(모바일) ----------
-   네이버지도·카카오맵·구글지도와 같은 방향: 지도를 한 손가락으로 두 번 탭한 뒤
-   손가락을 떼지 않고 아래로 끌면 확대(deltaY > 0), 위로 끌면 축소한다.
-   두 번째 탭만 하고 바로 떼면 화면 중앙이 아니라 그 더블탭한 지점을 고정한 채 +1단계 확대한다. */
-const oneFingerZoom = {
-  lastTap: null,       /* 첫 번째 탭이 끝난 시각·위치 { time, x, y } */
-  tapCandidate: null,  /* 지금 닿아 있는 탭 후보 { x, y } */
-  pending: false,      /* 두 번째 탭이 내려앉아 줌 대기 중 */
-  active: false,       /* 세로 드래그로 한 손 줌 중 */
-  startX: 0,
-  startY: 0,
-  startZoom: 0,
-  lastZoom: 0,
-  anchorPoint: null,   /* 두 번째 탭 지점(지도 컨테이너 기준 px) — 줌하는 동안 이 자리를 고정한다 */
-  anchorLatLng: null   /* 같은 지점의 지리 좌표 — 매번 이 좌표와 anchorPoint 로 새 중심을 계산한다 */
-};
-const ONE_FINGER_ZOOM = {
-  doubleTapMs: 320,     /* 두 탭 사이 최대 간격 */
-  doubleTapDist: 35,    /* 두 탭 사이 최대 거리(px) */
-  zoomStartPx: 7,       /* 이만큼 세로로 움직이면 한 손 줌 시작(6~8px) */
-  panBlockPx: 3,        /* Leaflet 기본 드래그(clickTolerance 3px)가 앞서기 전에 막는다 */
-  tapSlopPx: 10,        /* 이 이상 움직이면 탭이 아닌 드래그로 본다 */
-  zoomPerPx: 0.0085     /* 세로 1px 당 줌 변화량(화면 높이만큼 끌면 약 5~7단계) */
-};
-map.on('moveend zoomend resize', () => { if (!oneFingerZoom.active) scheduleDeclutter(); });
-
-function isOneFingerZoomArea(target){
-  /* POI 마커·이름 라벨과 지도 컨트롤(확대·축소 버튼, 출처 링크) 위 터치는 방해하지 않는다 */
-  return !(target && target.closest && target.closest('.poi-marker, .poi-label, .poi-dot, .leaflet-control-container, .leaflet-popup'));
-}
-function stopLeafletTouch(e){
-  if (e.cancelable) e.preventDefault();
-  e.stopImmediatePropagation();
-}
-function clearOneFingerAnchor(){
-  const zs = oneFingerZoom;
-  zs.anchorPoint = null;
-  zs.anchorLatLng = null;
-}
-function endOneFingerZoom(){
-  const zs = oneFingerZoom;
-  if (!zs.active) return;
-  zs.active = false;
-  zs.pending = false;
-  clearOneFingerAnchor();
-  if (!map.dragging.enabled()) map.dragging.enable();
-  scheduleDeclutter();
-}
-function cancelOneFingerGesture(){
-  const zs = oneFingerZoom;
-  zs.pending = false;
-  if (zs.active) endOneFingerZoom();
-  else clearOneFingerAnchor();
-}
-/* 더블탭한 지점(anchorLatLng)을 anchorPoint 에 고정한 채 targetZoom 으로 바꾼다.
-   현재 화면에서 한 번 더 계산하는 방식과 달리, 두 번째 탭 때 기록한 좌표에서 매번 직접
-   새 중심을 구하므로 반복 호출해도 픽셀 오차가 쌓이지 않는다. */
-function setZoomAroundOneFingerAnchor(targetZoom, animate){
-  const zs = oneFingerZoom;
-  const zoom = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), targetZoom));
-  if (!zs.anchorLatLng || !zs.anchorPoint){
-    map.setZoom(zoom, { animate: !!animate });
-    return;
-  }
-  const size = map.getSize();
-  const centerPx = map.project(zs.anchorLatLng, zoom)
-    .add(L.point(size.x / 2, size.y / 2))
-    .subtract(zs.anchorPoint);
-  map.setView(map.unproject(centerPx, zoom), zoom, { animate: !!animate });
-}
-/* 우리가 단순 더블탭(+1)을 직접 처리한 직후 브라우저가 보내는 dblclick(또는 Leaflet 이 click 두 번으로
-   합성하는 dblclick)이 Leaflet 기본 더블클릭 줌까지 한 번 더 실행하지 않도록 잠시 꺼 둔다. */
-let dblclickZoomResumeTimer = null;
-function suppressLeafletDblclickZoom(){
-  if (map.doubleClickZoom && map.doubleClickZoom.enabled()) map.doubleClickZoom.disable();
-  clearTimeout(dblclickZoomResumeTimer);
-  dblclickZoomResumeTimer = setTimeout(() => {
-    dblclickZoomResumeTimer = null;
-    if (map.doubleClickZoom && !map.doubleClickZoom.enabled()) map.doubleClickZoom.enable();
-  }, 600);
-}
-function applyOneFingerZoom(clientY){
-  const zs = oneFingerZoom;
-  const dy = clientY - zs.startY;
-  const target = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), zs.startZoom + dy * ONE_FINGER_ZOOM.zoomPerPx));
-  if (Math.abs(target - zs.lastZoom) < 0.004) return;
-  zs.lastZoom = target;
-  setZoomAroundOneFingerAnchor(target, false);
-}
-
-function onOneFingerZoomStart(e){
-  const zs = oneFingerZoom;
-  if (e.touches.length > 1){
-    /* 두 번째 손가락이 닿으면 핀치 줌으로 넘긴다 */
-    cancelOneFingerGesture();
-    zs.tapCandidate = null;
-    zs.lastTap = null;
-    return;
-  }
-  if (e.touches.length !== 1) return;
-  if (!isOneFingerZoomArea(e.target)){ zs.tapCandidate = null; return; }
-  const t = e.touches[0];
-  const now = Date.now();
-  const lp = zs.lastTap;
-  if (!zs.active && lp && now - lp.time <= ONE_FINGER_ZOOM.doubleTapMs &&
-      Math.hypot(t.clientX - lp.x, t.clientY - lp.y) <= ONE_FINGER_ZOOM.doubleTapDist){
-    zs.lastTap = null;
-    zs.tapCandidate = null;
-    zs.pending = true;
-    zs.startX = t.clientX;
-    zs.startY = t.clientY;
-    zs.startZoom = map.getZoom();
-    zs.lastZoom = zs.startZoom;
-    /* 두 번째 탭이 닿은 지점을 지도 컨테이너 기준 좌표와 지리 좌표로 함께 기록한다 */
-    const rect = map.getContainer().getBoundingClientRect();
-    zs.anchorPoint = L.point(t.clientX - rect.left, t.clientY - rect.top);
-    zs.anchorLatLng = map.containerPointToLatLng(zs.anchorPoint);
-    return;
-  }
-  zs.tapCandidate = { x: t.clientX, y: t.clientY };
-}
-function onOneFingerZoomMove(e){
-  const zs = oneFingerZoom;
-  if (!zs.pending && !zs.active){
-    /* 탭 후보가 크게 움직이면 평소처럼 지도 드래그(팬) */
-    if (zs.tapCandidate && e.touches.length === 1){
-      const t = e.touches[0];
-      if (Math.hypot(t.clientX - zs.tapCandidate.x, t.clientY - zs.tapCandidate.y) > ONE_FINGER_ZOOM.tapSlopPx) zs.tapCandidate = null;
-    }
-    return;
-  }
-  if (e.touches.length !== 1){
-    cancelOneFingerGesture();
-    return;
-  }
-  const t = e.touches[0];
-  if (zs.active){
-    applyOneFingerZoom(t.clientY);
-    stopLeafletTouch(e);
-    return;
-  }
-  /* 두 번째 탭 대기 중: Leaflet 드래그(팬)보다 먼저 touchmove 를 가로채 전파를 끊는다 */
-  const dx = t.clientX - zs.startX;
-  const dy = t.clientY - zs.startY;
-  if (Math.abs(dx) + Math.abs(dy) >= ONE_FINGER_ZOOM.panBlockPx) stopLeafletTouch(e);
-  if (Math.abs(dy) >= ONE_FINGER_ZOOM.zoomStartPx && Math.abs(dy) >= Math.abs(dx)){
-    zs.pending = false;
-    zs.active = true;
-    zs.startY = t.clientY;
-    zs.startZoom = map.getZoom();
-    zs.lastZoom = zs.startZoom;
-    if (map.dragging.enabled()) map.dragging.disable();
-    if (window.gtag) gtag('event', 'map_one_finger_zoom', { method: 'double_tap_drag' });
-  }
-}
-function onOneFingerZoomEnd(e){
-  const zs = oneFingerZoom;
-  if (e.touches.length > 0){
-    /* 핀치 등 여러 손가락 제스처로 넘어감 */
-    cancelOneFingerGesture();
-    zs.tapCandidate = null;
-    zs.lastTap = null;
-    return;
-  }
-  if (zs.active){
-    endOneFingerZoom();
-    return;
-  }
-  if (zs.pending){
-    /* 드래그 없이 두 번째 탭만 하고 떼면 화면 중앙이 아니라 그 지점을 고정한 채 +1단계 확대 */
-    zs.pending = false;
-    zs.lastTap = null;
-    const target = Math.min(map.getMaxZoom(), zs.startZoom + 1);
-    if (target > zs.startZoom + 1e-6){
-      suppressLeafletDblclickZoom();
-      setZoomAroundOneFingerAnchor(target, true);
-    }
-    clearOneFingerAnchor();
-    return;
-  }
-  if (zs.tapCandidate){
-    const t = e.changedTouches && e.changedTouches[0];
-    const x = t ? t.clientX : zs.tapCandidate.x;
-    const y = t ? t.clientY : zs.tapCandidate.y;
-    if (e.type === 'touchend' && Math.hypot(x - zs.tapCandidate.x, y - zs.tapCandidate.y) <= ONE_FINGER_ZOOM.tapSlopPx){
-      zs.lastTap = { time: Date.now(), x, y };
-    }
-    zs.tapCandidate = null;
-    return;
-  }
-  if (e.type === 'touchcancel') zs.lastTap = null;
-}
-
-/* touchstart 는 지도 컨테이너에, move/end 는 document 에 단 리스너를 둔다.
-   document 리스너는 Leaflet 이 touchstart 때 document 에 붙이는 드래그·핀치 리스너보다
-   먼저 등록되므로, stopImmediatePropagation 으로 Leaflet 쪽 touchmove 를 막을 수 있다. */
-if ('ontouchstart' in window || navigator.maxTouchPoints > 0){
-  map.getContainer().addEventListener('touchstart', onOneFingerZoomStart, { passive: true });
-  document.addEventListener('touchmove', onOneFingerZoomMove, { passive: false });
-  document.addEventListener('touchend', onOneFingerZoomEnd, { passive: true });
-  document.addEventListener('touchcancel', onOneFingerZoomEnd, { passive: true });
 }
 
 /* ---------- 상세 패널 ---------- */
 function ensureVisible(poi, forceCenter = false){
+  if (!mapReady || !map) return;
   const panel = $('#panel');
-  const size = map.getSize();
-  const pt = map.latLngToContainerPoint([poi.lat, poi.lng]);
+  const rect = map.getContainer().getBoundingClientRect();
+  const size = { x: rect.width, y: rect.height };
+  const pt = map.project([poi.lng, poi.lat]);
   const top = $('.topbar').getBoundingClientRect().bottom;
   const isMobile = window.innerWidth <= 760;
   const panelW = panel.offsetWidth || 390;
@@ -1103,7 +1155,8 @@ function ensureVisible(poi, forceCenter = false){
   const cy = top + (bottom - top) / 2;
   const comfortable = pt.x > 60 && pt.x < right - 80 && pt.y > top + 40 && pt.y < bottom - 40;
   if (forceCenter || !comfortable){
-    map.panBy([pt.x - cx, pt.y - cy], { animate: true, duration: 0.3 });
+    /* panBy: 양수 offset 만큼 지도 내용이 왼쪽/위로 움직여, 핀이 (cx, cy) 자리로 온다 */
+    map.panBy([pt.x - cx, pt.y - cy], { duration: 300 });
   }
 }
 
@@ -1274,12 +1327,6 @@ function renderPanel(poi){
 }
 
 function selectPoi(id, focus = true){
-  const prev = state.selectedId;
-  if (prev && entryById.has(prev)){
-    const prevEl = entryById.get(prev).marker.getElement();
-    if (prevEl) prevEl.classList.remove('selected');
-    entryById.get(prev).marker.setZIndexOffset(0);
-  }
   state.selectedId = id || null;
   const panel = $('#panel');
   if (!id){
@@ -1291,23 +1338,23 @@ function selectPoi(id, focus = true){
     $('#panelLoc').textContent = '';
     $('#panelAddr').textContent = '';
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-    scheduleDeclutter();
+    pushPois();
+    updateHoverLabel();
     return;
   }
-  const e = entryById.get(id);
-  if (!e) return;
-  const el = e.marker.getElement();
-  if (el) el.classList.add('selected');
-  e.marker.setZIndexOffset(100000);
-  renderPanel(e.poi);
+  const poi = poiById.get(id);
+  if (!poi) return;
+  renderPanel(poi);
   panel.classList.add('open');
   panel.setAttribute('aria-hidden', 'false');
   document.body.classList.add('panel-open');
   history.replaceState(null, '', '#' + id);
-  if (focus) ensureVisible(e.poi, true);
-  else requestAnimationFrame(() => ensureVisible(e.poi, false));
-  scheduleDeclutter();
-  if (window.gtag) gtag('event', 'map_select_house', { house_id: id, house_type: e.poi.type, district: e.poi.district });
+  /* 선택 표시(포커스 링·큰 점·강조 이름)는 GeoJSON 의 selected·sort 값을 바꿔 지도에 반영한다 */
+  pushPois();
+  if (focus) ensureVisible(poi, true);
+  else requestAnimationFrame(() => ensureVisible(poi, false));
+  updateHoverLabel();
+  if (window.gtag) gtag('event', 'map_select_house', { house_id: id, house_type: poi.type, district: poi.district });
 }
 
 /* ---------- 검색 ---------- */
@@ -1536,13 +1583,11 @@ function bindUI(){
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && state.selectedId) selectPoi(null, false);
   });
-  map.on('click', () => { if (state.selectedId) selectPoi(null, false); });
 }
 
 function updateLayoutVar(){
   const h = $('.topbar').getBoundingClientRect().height;
   document.documentElement.style.setProperty('--topbar-h', Math.round(h) + 'px');
-  scheduleDeclutter();
 }
 window.addEventListener('resize', updateLayoutVar);
 
@@ -1579,22 +1624,29 @@ function applyNotice(notice){
   if (noticeSel && !noticeSel.hidden && notice.id) noticeSel.value = notice.id;
   document.title = (data.title || '서울 청약 주택 위치 지도') + ' | 서울 청약 주택 위치 지도';
 
-  buildMarkers();
+  poiById.clear();
+  for (const q of POIS) poiById.set(q.id, q);
+  clearHover();
   buildFilterUI();
   updateLayoutVar();
   applyFilters({ instant: true });
   fitTo(POIS, true);
-  setTimeout(() => { updateLayoutVar(); scheduleDeclutter(); }, 120);
-  setTimeout(() => scheduleDeclutter(), 500);
+  setTimeout(updateLayoutVar, 120);
 
-  if (initialId && entryById.has(initialId)){
-    const p = entryById.get(initialId).poi;
-    map.setView([p.lat, p.lng], 14, { animate: false });
-    selectPoi(initialId, true);
+  pendingFocusId = null;
+  if (initialId && poiById.has(initialId)){
+    if (mapReady){
+      const p = poiById.get(initialId);
+      map.jumpTo({ center: [p.lng, p.lat], zoom: 13 });
+      selectPoi(initialId, true);
+    } else {
+      pendingFocusId = initialId;   /* 지도 스타일이 준비되면 onStyleLoad 에서 선택한다 */
+    }
   }
 }
 
 /* ---------- 시작 ---------- */
+let loadingFallbackTimer = null;
 async function init(){
   try {
     showLoading();
@@ -1613,8 +1665,18 @@ async function init(){
     const first = list.find(n => n.id === wanted) || list[0];
     /* 첫 화면에 필요한 지도 파일 하나만 먼저 받는다. 나머지는 공고를 바꿀 때 지연 로드한다 */
     await ensureNoticeData(first);
-    applyNotice(first);
-    hideLoading();
+    const style = await loadJson('../data/map-style-liberty.json');
+    buildThemePaints(style);
+    if (createMap(style)){
+      /* 지도 스타일이 준비되기 전에도 공고 데이터·필터·패널은 먼저 준비해 두고, onStyleLoad 에서 핀과 라벨을 지도에 올린다 */
+      applyNotice(first);
+      clearTimeout(loadingFallbackTimer);
+      loadingFallbackTimer = setTimeout(hideLoading, 12000);
+    } else {
+      hideLoading();
+      const el = $('#brandSub');
+      if (el) el.textContent = '지도를 표시할 수 없습니다';
+    }
   } catch (e) {
     hideLoading();
     const el = $('#brandSub');

@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "id": "lh-2026-12-suwon-dangsu-happy",
+  "title": "LH 수원당수 A-5블록 신혼희망타운 행복주택 공급현황",
+  "subtitle": "LH 수원당수 A-5블록 신혼희망타운 행복주택 · 2026.12.23 공고 · 예비 120호(6개 형)",
+  "source": "LH 수원당수 A-5블록 신혼희망타운 행복주택 예비입주자 모집공고(2026.12.23.)",
+  "unitHeaders": [
+    "공급형",
+    "전용"
+  ],
+  "note": "입주자모집공고일은 2026.12.23.이고, 공급호수는 금회 모집 예비자 수입니다(46A-s 20·46B 10·55A-s 20·55B-s 20·55D 30·55D-s 20, 합계 120호). 46A-s·55A-s·55B-s·55D-s는 주거약자용으로 주거약자 요건을 갖춘 신혼부부·한부모가족만 신청할 수 있습니다. 보증금·월임대료는 공고일 기준이며 표준임대조건이 매년 4월 1일 갱신되어 계약 시점에 달라질 수 있습니다. 입주 예정 2027.6.",
+  "types": [
+    {
+      "id": "happy",
+      "label": "행복주택",
+      "short": "행복",
+      "sourceLabel": "행복주택",
+      "color": "#0d9488",
+      "softColor": "#ccfbf1",
+      "textColor": "#0f766e",
+      "conditions": [
+        {
+          "id": "newlywed",
+          "label": "신혼부부·한부모",
+          "terms": "newlywed"
+        },
+        {
+          "id": "newlywedConv",
+          "label": "신혼부부·한부모 · 보증금 최대전환",
+          "terms": "newlywed",
+          "conv": true
+        }
+      ]
+    }
+  ],
+  "pois": [
+    {
+      "id": "SD-01",
+      "type": "happy",
+      "typeLabel": "행복주택",
+      "district": "수원시 권선구",
+      "neighborhood": "당수동",
+      "name": "수원당수 A-5",
+      "label": "수원당수 A-5",
+      "complex": "LH 행복주택 수원당수 A-5블록",
+      "address": "경기도 수원시 권선구 당수동 388-19",
+      "households": 120,
+      "householdsNote": "예비 120호",
+      "areaMin": 46.75,
+      "areaMax": 55.91,
+      "depositMin": 87600000,
+      "depositMax": 104000000,
+      "rentMin": 372300,
+      "rentMax": 442000,
+      "units": [
+        {
+          "name": "46A-s",
+          "sub": "전용 46.90㎡ · 주거약자용 · 예비 20 · 건설 5",
+          "area": 46.9,
+          "areaMax": null,
+          "count": 20,
+          "terms": {
+            "newlywed": {
+              "deposit": 88000000,
+              "rent": 374000,
+              "convDeposit": 132000000,
+              "convRent": 154000,
+              "convUpRate": 6.0,
+              "convUpLimitAmount": 44000000,
+              "convMinDeposit": 15000000,
+              "convMaxRent": 586910,
+              "convDownRate": 3.5,
+              "convDownLimitAmount": 73000000
+            }
+          }
+        },
+        {
+          "name": "46B",
+          "sub": "전용 46.75㎡ · 예비 10 · 건설 6",
+          "area": 46.75,
+          "areaMax": null,
+          "count": 10,
+          "terms": {
+            "newlywed": {
+              "deposit": 87600000,
+              "rent": 372300,
+              "convDeposit": 131600000,
+              "convRent": 152300,
+              "convUpRate": 6.0,
+              "convUpLimitAmount": 44000000,
+              "convMinDeposit": 14600000,
+              "convMaxRent": 585210,
+              "convDownRate": 3.5,
+              "convDownLimitAmount": 73000000
+            }
+          }
+        },
+        {
+          "name": "55A-s",
+          "sub": "전용 55.87㎡ · 주거약자용 · 예비 20 · 건설 5",
+          "area": 55.87,
+          "areaMax": null,
+          "count": 20,
+          "terms": {
+            "newlywed": {
+              "deposit": 104000000,
+              "rent": 442000,
+              "convDeposit": 157000000,
+              "convRent": 177000,
+              "convUpRate": 6.0,
+              "convUpLimitAmount": 53000000,
+              "convMinDeposit": 17000000,
+              "convMaxRent": 695750,
+              "convDownRate": 3.5,
+              "convDownLimitAmount": 87000000
+            }
+          }
+        },
+        {
+          "name": "55B-s",
+          "sub": "전용 55.91㎡ · 주거약자용 · 예비 20 · 건설 5",
+          "area": 55.91,
+          "areaMax": null,
+          "count": 20,
+          "terms": {
+            "newlywed": {
+              "deposit": 104000000,
+              "rent": 442000,
+              "convDeposit": 157000000,
+              "convRent": 177000,
+              "convUpRate": 6.0,
+              "convUpLimitAmount": 53000000,
+              "convMinDeposit": 17000000,
+              "convMaxRent": 695750,
+              "convDownRate": 3.5,
+              "convDownLimitAmount": 87000000
+            }
+          }
+        },
+        {
+          "name": "55D",
+          "sub": "전용 55.75㎡ · 예비 30 · 건설 42",
+          "area": 55.75,
+          "areaMax": null,
+          "count": 30,
+          "terms": {
+            "newlywed": {
+              "deposit": 102400000,
+              "rent": 435200,
+              "convDeposit": 154400000,
+              "convRent": 175200,
+              "convUpRate": 6.0,
+              "convUpLimitAmount": 52000000,
+              "convMinDeposit": 17400000,
+              "convMaxRent": 683110,
+              "convDownRate": 3.5,
+              "convDownLimitAmount": 85000000
+            }
+          }
+        },
+        {
+          "name": "55D-s",
+          "sub": "전용 55.75㎡ · 주거약자용 · 예비 20 · 건설 5",
+          "area": 55.75,
+          "areaMax": null,
+          "count": 20,
+          "terms": {
+            "newlywed": {
+              "deposit": 102400000,
+              "rent": 435200,
+              "convDeposit": 154400000,
+              "convRent": 175200,
+              "convUpRate": 6.0,
+              "convUpLimitAmount": 52000000,
+              "convMinDeposit": 17400000,
+              "convMaxRent": 683110,
+              "convDownRate": 3.5,
+              "convDownLimitAmount": 85000000
+            }
+          }
+        }
+      ],
+      "lat": 37.2842537,
+      "lng": 126.9449074
+    }
+  ],
+  "conversion": {
+    "available": true,
+    "unit": 1000000,
+    "unitLabel": "100만 원 단위",
+    "note": "공고문 2쪽 임대조건 표의 '전환 가능 보증금 한도액·최대전환시 임대조건' 기준. 임대보증금 100만 원 단위로 전환하며, 전환이율은 월임대료→보증금 연 6.0%, 보증금→월임대료 연 3.5%입니다(향후 전환이율이 변경되면 변경 이율 적용)."
+  }
+}

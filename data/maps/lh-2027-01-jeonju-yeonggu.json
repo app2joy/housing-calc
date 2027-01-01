@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "id": "lh-2027-01-jeonju-yeonggu",
+  "title": "LH 전주시 영구임대주택 공급현황(전주평화1·전주평화4)",
+  "subtitle": "LH 전주시 영구임대주택 · 공고일 2027.01.01 · 2개 단지 700호(평화1 400·평화4 300)",
+  "source": "LH 전주시(전주평화1,전주평화4) 영구임대주택 예비입주자 모집공고(공고일 2027.01.01.)",
+  "unitHeaders": [
+    "주택형",
+    "전용"
+  ],
+  "note": "2027.01.01. 공고(예비입주자 상시모집) 기준입니다. 전주평화1·전주평화4의 전용 26.37㎡ 700호(평화1 400·평화4 300)를 모집하며, 가군(생계·의료급여 수급자 등)과 나군(일반 등) 임대조건이 다릅니다. 입주자모집공고일 현재 전주시에 거주하는 성년 무주택세대구성원이 대상이고, 공고문에 적힌 소득·자산 기준(일반입주자 50% 이하·1인 70%·2인 60%, 총자산 2억 4,500만·자동차 4,542만 원)은 2026년 적용 금액입니다. 전용 31㎡·40㎡는 별도 공고로 모집합니다.",
+  "types": [
+    {
+      "id": "permanent",
+      "label": "영구임대",
+      "short": "영구",
+      "sourceLabel": "영구임대",
+      "color": "#475569",
+      "softColor": "#e2e8f0",
+      "textColor": "#334155",
+      "conditions": [
+        {
+          "id": "basic",
+          "label": "가군(생계·의료급여 수급자 등)",
+          "terms": "basic"
+        },
+        {
+          "id": "general",
+          "label": "나군(일반 등)",
+          "terms": "general"
+        }
+      ]
+    }
+  ],
+  "pois": [
+    {
+      "id": "LHJJ-01",
+      "type": "permanent",
+      "typeLabel": "영구임대",
+      "district": "전주시 완산구",
+      "neighborhood": "평화동1가",
+      "name": "전주평화1",
+      "label": "전주평화1",
+      "complex": "LH 영구임대 전주평화1(평화주공1단지)",
+      "address": "전북특별자치도 전주시 완산구 덕적골2길 25",
+      "households": 400,
+      "householdsNote": "예비 400호",
+      "areaMin": 26.37,
+      "areaMax": 26.37,
+      "depositMin": 2681000,
+      "depositMax": 4563000,
+      "rentMin": 53310,
+      "rentMax": 84730,
+      "units": [
+        {
+          "name": "26.37㎡",
+          "sub": "전용 26.37㎡ · 예비 400 · 건설 1,470세대",
+          "area": 26.37,
+          "areaMax": null,
+          "count": 400,
+          "terms": {
+            "basic": {
+              "deposit": 2681000,
+              "rent": 53310
+            },
+            "general": {
+              "deposit": 4563000,
+              "rent": 84730
+            }
+          }
+        }
+      ],
+      "lat": 35.7959338,
+      "lng": 127.1422185
+    },
+    {
+      "id": "LHJJ-02",
+      "type": "permanent",
+      "typeLabel": "영구임대",
+      "district": "전주시 완산구",
+      "neighborhood": "평화동2가",
+      "name": "전주평화4",
+      "label": "전주평화4",
+      "complex": "LH 영구임대 전주평화4(평화주공4단지)",
+      "address": "전북특별자치도 전주시 완산구 모악로 4726",
+      "households": 300,
+      "householdsNote": "예비 300호",
+      "areaMin": 26.37,
+      "areaMax": 26.37,
+      "depositMin": 2681000,
+      "depositMax": 9996000,
+      "rentMin": 53310,
+      "rentMax": 142450,
+      "units": [
+        {
+          "name": "26.37㎡",
+          "sub": "전용 26.37㎡ · 예비 300 · 건설 925세대",
+          "area": 26.37,
+          "areaMax": null,
+          "count": 300,
+          "terms": {
+            "basic": {
+              "deposit": 2681000,
+              "rent": 53310
+            },
+            "general": {
+              "deposit": 9996000,
+              "rent": 142450
+            }
+          }
+        }
+      ],
+      "lat": 35.7920885,
+      "lng": 127.1327729
+    }
+  ],
+  "conversion": {
+    "available": false,
+    "reason": "공고문에 상호전환(보증금·월임대료 전환) 제도 안내가 없습니다."
+  }
+}

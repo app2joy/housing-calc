@@ -14,8 +14,8 @@
   d.setAttribute('data-theme', dark ? 'dark' : 'light');
 })();
 </script>
-<title>보증금·월세 상호전환 계산기 &amp; 전세대출 이자 계산 | SH·LH 공공임대</title>
-<meta name="description" content="SH·LH 공공임대 상호전환 계산기. 보증금 증액·감액에 따른 월세 전환과 전환이율 경고, 100만 원 단위 절사, 전세대출 이자·월 총 주거비·손익분기, 전세대출 상품별 가능 여부·한도 비교를 브라우저에서 계산합니다. 참고용 시뮬레이션입니다.">
+<title>보증금·월세 상호전환 계산기 &amp; 전세대출 이자 계산(2027 순자산·지역 기준) | SH·LH 공공임대</title>
+<meta name="description" content="SH·LH 공공임대 상호전환 계산기. 보증금 증액·감액에 따른 월세 전환과 전환이율 경고, 전세대출 이자·월 총 주거비, 2027년 순자산 기준 3억 7,400만 원이 반영된 버팀목·신생아 특례·민간 전세대출 상품별 가능 여부·한도 비교를 수도권·지방 기준으로 브라우저에서 계산합니다.">
 <link rel="canonical" href="https://app2joy.github.io/housing-calc/loan/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1d4ed8">
@@ -40,7 +40,7 @@
   "name": "보증금·월세 상호전환 & 전세대출 계산기",
   "alternateName": ["상호전환 계산기", "보증금 월세 전환 계산기", "공공임대 대출 이자 계산기", "SH LH 전환보증금 계산기"],
   "url": "https://app2joy.github.io/housing-calc/loan/",
-  "description": "SH·LH 공공임대 보증금·월세 상호전환(증액·감액)에 따른 월세 변화와 전환이율 경고, 100만 원 단위 절사, 전세대출 이자·월 총 주거비·손익분기, 전세대출 상품별 가능 여부·한도 비교를 계산하는 참고용 도구입니다. 입력값은 브라우저 안에서만 계산됩니다.",
+  "description": "SH·LH 공공임대 보증금·월세 상호전환(증액·감액)에 따른 월세 변화와 전환이율 경고, 100만 원 단위 절사, 전세대출 이자·월 총 주거비·손익분기, 2027년 순자산 기준 3억 7,400만 원과 수도권·지방별 기준을 반영한 전세대출 상품별 가능 여부·한도 비교를 계산하는 참고용 도구입니다. 입력값은 브라우저 안에서만 계산됩니다.",
   "applicationCategory": "FinanceApplication",
   "applicationSubCategory": "보증금 월세 전환·대출 이자 계산",
   "operatingSystem": "Any",
@@ -124,7 +124,15 @@
       "name": "신혼부부 버팀목 한도 판별은 어떻게 계산되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "신혼부부 전용 버팀목 전세자금대출의 최대 한도는 ① 호당 한도(수도권 2억 5,000만 원, HF 보증은 최고 2억 2,200만 원) ② 임차보증금의 80% ③ 보증기관 보증한도 중 가장 작은 금액입니다. 이 계산기는 min(호당 한도, 전환 후 보증금 × 80%)으로 최대 가능 한도를 계산하고 필요 대출액(보증금 − 자기자본)과 비교합니다. 보증금 4억 원·부부합산 연소득 7,500만 원·순자산 3.45억 원(2026-12-31 접수분까지, 2027-01-01 이후 접수분부터 3.74억 원) 상한을 넘으면 조건 초과로, 자격은 통과하나 한도가 부족하면 부족 자기자본(필요 대출액 − 최대 한도)을 표시합니다. 기본금리는 연 1.9~3.3%(2026-10-19 고시)이고 실제 승인·한도·금리는 은행·보증기관 심사에 따라 달라집니다."
+        "text": "신혼부부 전용 버팀목 전세자금대출의 최대 한도는 ① 호당 한도(수도권 2억 5,000만 원, HF 보증은 최고 2억 2,200만 원) ② 임차보증금의 80% ③ 보증기관 보증한도 중 가장 작은 금액입니다. 이 계산기는 min(호당 한도, 전환 후 보증금 × 80%)으로 최대 가능 한도를 계산하고 필요 대출액(보증금 − 자기자본)과 비교합니다. 보증금 수도권 4억 원·지방 3억 원, 부부합산 연소득 7,500만 원, 순자산 3.74억 원(2027-01-01 이후 접수분; 2026-12-31 이전 접수분은 3.45억 원) 상한을 넘으면 조건 초과로, 자격은 통과하나 한도가 부족하면 부족 자기자본(필요 대출액 − 최대 한도)을 표시합니다. 기본금리는 연 1.9~3.3%(2026-10-19 고시)이고 임차주택이 지방이면 0.2%p 낮아집니다. 실제 승인·한도·금리는 은행·보증기관 심사에 따라 달라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "수도권(서울·경기·인천)과 지방은 기준이 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기금 전세대출 4종(신혼부부·청년·신생아 특례·일반 버팀목)은 보증금 상한과 호당 한도가 수도권(서울·경기·인천)과 지방(비수도권)에서 다르고, 임차주택이 지방이면 기본금리에서 연 0.2%p 낮아집니다. 신혼부부 전용은 보증금 수도권 4억·지방 3억 원, 한도 수도권 2억 5,000만·지방 1억 6,000만 원이며, 일반 버팀목(일반가구)은 보증금 수도권 3억·지방 2억 원, 한도 수도권 1억 2,000만·지방 8,000만 원입니다. 청년전용은 보증금 3억·한도 1억 5,000만 원으로 지역 구분이 없고 지방이면 금리만 0.2%p 낮고, 신생아 특례는 보증금 수도권 5억·지방 4억 원, 한도 2억 4,000만 원입니다. 민간 은행 전세대출은 HF·HUG 보증금 상한이 수도권 7억·지방 5억 원, HUG 보증 한도가 수도권 4억·지방 3억 2,000만 원이고 금리는 은행별로 달라 일률적인 지방 0.2%p 인하는 없습니다. 순자산 기준은 2027-01-01 이후 접수분부터 3억 7,400만 원, 2026-12-31 이전 접수분은 3억 4,500만 원입니다."
       }
     }
   ]
@@ -135,7 +143,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="청약 자가진단기 &amp; 서울 주택 지도">
 <meta property="og:title" content="보증금·월세 상호전환 계산기 &amp; 전세대출 이자 계산 | SH·LH 공공임대">
-<meta property="og:description" content="SH·LH 공공임대 상호전환 계산기. 보증금 증액·감액에 따른 월세 전환과 전환이율 경고, 전세대출 이자·월 총 주거비·손익분기를 참고용으로 계산합니다.">
+<meta property="og:description" content="SH·LH 공공임대 상호전환 계산기. 보증금 전환·대출 이자·월 총 주거비와 2027년 순자산 3억 7,400만 원 기준 전세대출 상품별 가능 여부·한도를 수도권·지방별로 참고 계산합니다.">
 <meta property="og:url" content="https://app2joy.github.io/housing-calc/loan/">
 <meta property="og:image" content="https://app2joy.github.io/housing-calc/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -894,7 +902,7 @@
 
   <!-- ───────────── B-2. 대출 상품별 가능 여부·한도 비교 (참고용) ───────────── -->
   <section class="card elig-panel" id="eligPanel" aria-labelledby="eligTitle">
-    <h2 class="card-title" id="eligTitle">대출 상품별 가능 여부·한도 비교 <span class="hint">참고용 · 2026-12-31 기준</span></h2>
+    <h2 class="card-title" id="eligTitle">대출 상품별 가능 여부·한도 비교 <span class="hint">참고용 · 2027-01-02 기준</span></h2>
 
     <div class="notice notice-info elig-banner" role="note">
       <span class="notice-title">주담대 안내</span>
@@ -902,6 +910,13 @@
     </div>
 
     <div class="elig-form">
+      <div class="field">
+        <div class="field-head"><span class="field-label" id="eligRegionLabel">주택 소재 지역</span><span class="hint">보증금 상한·한도·지방 금리 0.2%p 인하에 반영</span></div>
+        <div class="elig-chips" role="group" aria-labelledby="eligRegionLabel">
+          <button type="button" class="chip" data-region="metro" aria-pressed="true">수도권(서울·경기·인천)</button>
+          <button type="button" class="chip" data-region="local" aria-pressed="false">지방(비수도권)</button>
+        </div>
+      </div>
       <div class="field">
         <div class="field-head"><span class="field-label" id="eligTypeLabel">가구 유형</span><span class="hint">선택하면 가장 맞는 상품을 맨 위에 강조</span></div>
         <div class="elig-chips" role="group" aria-labelledby="eligTypeLabel">
@@ -921,14 +936,14 @@
           </div>
         </div>
         <div class="field">
-          <div class="field-head"><label class="field-label" for="eligAsset">순자산 가액</label></div>
+          <div class="field-head"><label class="field-label" for="eligAsset">순자산 가액</label><span class="hint">2027-01-01 이후 접수분 3억 7,400만 원</span></div>
           <div class="input-row">
             <input type="text" id="eligAsset" class="num" inputmode="numeric" autocomplete="off" placeholder="미입력" aria-label="순자산 가액 (만 원, 선택)">
             <span class="unit">만 원</span>
           </div>
         </div>
       </div>
-      <p class="field-note">보증금은 위 B의 <b>전환 후 보증금</b>, 자기자본은 <b>자기자본(보유 현금)</b> 입력값을 그대로 사용합니다. 소득·순자산은 선택 입력이고 비워 두면 <b>미입력(자격 확인 필요)</b>으로 표시됩니다. (예: 연소득 4,000만 원 → 4000, 순자산 2억 원 → 20000)</p>
+      <p class="field-note">보증금은 위 B의 <b>전환 후 보증금</b>, 자기자본은 <b>자기자본(보유 현금)</b> 입력값을 그대로 사용합니다. 소득·순자산은 선택 입력이고 비워 두면 <b>미입력(자격 확인 필요)</b>으로 표시됩니다. (예: 연소득 4,000만 원 → 4000, 순자산 2억 원 → 20000)<br><b>순자산 기준</b>: 2027-01-01 이후 신규 접수분은 3억 7,400만 원 이하, 2026-12-31 이전 접수분은 3억 4,500만 원 이하입니다(주택도시기금 공지 2026-12-15).</p>
     </div>
 
     <div class="sum-chips elig-summary" id="eligSummary" aria-live="polite"></div>
@@ -948,15 +963,17 @@
           <li><b>공공임대 보증금도 전세대출 대상이 될 수 있음</b> — SH·LH가 임대인인 행복주택·장기안심·매입임대 등의 보증금도 소득·자산·무주택 요건을 갖추면 버팀목 전세대출을 받을 수 있는 경우가 있습니다(SH·LH는 채권양도협약기관). 다만 <b>대출접수일 현재 다른 공공임대주택에 입주 중이면 원칙적으로 불가</b>하며, 신청 물건지가 그 임대주택이거나 신청인·배우자가 퇴거하는 경우에만 가능합니다.</li>
           <li><b>공고별 확인</b> — 일부 공고는 전세자금대출 불가·제한(보증금 규모, 보증기관 HF·HUG 취급 여부, 준공·등기 일정 등)을 명시하니 해당 입주자모집공고문과 수탁은행에서 확인하세요. LH 전세임대는 LH가 임대인으로 계약하는 구조라 일반 전세대출과 다릅니다.</li>
           <li><b>중복·전환보증금</b> — 이미 전세자금대출이나 주택담보대출을 이용 중이면 신규 대출이 불가합니다(기존 대출 상환 후 신청). 공공임대 상호전환으로 보증금을 올리는 경우에도 기존 전세대출이 있으면 전환·대환 가능 여부를 취급 은행에 먼저 확인하세요. 신생아 특례 버팀목은 공공임대 입주 중 원칙적으로 불가(해당 목적물이거나 퇴거 시 가능)입니다.</li>
-          <li><b>기준 시점</b> — 순자산 기준 34,500만 원은 2026-12-31 접수분까지 적용되며, 2027-01-01 이후 신규 접수분부터 37,400만 원으로 상향됩니다(주택도시기금 공지 2026-12-15).</li>
+          <li><b>기준 시점</b> — 순자산 기준은 2027-01-01 이후 신규 접수분부터 3억 7,400만 원 이하이며, 2026-12-31 이전 접수분은 3억 4,500만 원 이하입니다(주택도시기금 공지 2026-12-15). 기준일은 계약일·실행일이 아니라 기금 접수일입니다.</li>
+          <li><b>수도권·지방 차이</b> — 기금 전세대출 4종은 임차보증금 상한·호당 한도가 수도권(서울·경기·인천)과 지방(비수도권)에서 다르고, 임차주택이 지방이면 기본금리에서 연 0.2%p 낮아집니다. 민간 은행 전세대출은 보증기관(HF·HUG)별 보증금 상한·한도가 다르고 금리는 은행별로 정해집니다.</li>
+          <li><b>시행 예정</b> — 2026-12-22 정부 발표(12-30 브리핑)로 2027-01-28부터 일반 버팀목 보증금 상한이 수도권 4억·지방 3억 원, 청년 버팀목이 4억 원(연령 만 39세까지)으로 완화될 예정입니다. 2027-01-02 현재 기금 공고에는 반영 전이어서 이 계산기는 시행 전 기준을 적용합니다.</li>
         </ul>
-        <p style="margin:6px 0 0;">출처: <a href="https://nhuf.molit.go.kr" target="_blank" rel="noopener">주택도시기금(nhuf.molit.go.kr)</a> 상품안내(2026-10-19 고시 등) · 수탁은행 공시 · 확인일 2026-12-31.</p>
+        <p style="margin:6px 0 0;">출처: <a href="https://nhuf.molit.go.kr" target="_blank" rel="noopener">주택도시기금(nhuf.molit.go.kr)</a> 상품안내(2026-10-19 고시 등) · HUG·HF 보증기준 · 2026-12-15 순자산 기준 공지 · 확인일 2027-01-02.</p>
       </div>
     </details>
 
     <div class="notice notice-ref elig-disclaimer" role="note">
       <span class="notice-title">참고용 안내</span>
-      공식 기준 요약 기반의 단순 참고용이며, 실제 승인·한도·금리는 개인 신용·DSR·재직기간·기존 대출·공고별 전세대출 가능 여부·은행/보증기관 심사에 따라 달라집니다. 확인일: 2026-12-31, 출처: 주택도시기금(nhuf.molit.go.kr)
+      공식 기준 요약 기반의 단순 참고용이며, 실제 승인·한도·금리는 개인 신용·DSR·재직기간·기존 대출·공고별 전세대출 가능 여부·은행/보증기관 심사에 따라 달라집니다. 확인일: 2027-01-02, 출처: 주택도시기금(nhuf.molit.go.kr)
     </div>
   </section>
 </main>
@@ -1017,14 +1034,23 @@
   <details>
     <summary>신혼부부 버팀목 한도 판별은 어떻게 계산되나요?</summary>
     <div class="faq-a">
-      <p>신혼부부 전용 버팀목 전세자금대출의 최대 한도는 <b>① 호당 한도(수도권 2억 5,000만 원, HF 보증은 최고 2억 2,200만 원) ② 임차보증금의 80% ③ 보증기관 보증한도</b> 중 가장 작은 금액입니다. 이 계산기는 <b>min(호당 한도, 전환 후 보증금 × 80%)</b>으로 최대 가능 한도를 계산하고 필요 대출액(보증금 − 자기자본)과 비교합니다.</p>
-      <p>보증금 4억 원·부부합산 연소득 7,500만 원·순자산 3.45억 원(2026-12-31 접수분까지, 2027-01-01 이후 접수분부터 3.74억 원) 상한을 넘으면 <b>조건 초과</b>로, 자격은 통과하나 한도가 부족하면 <b>부족 자기자본(필요 대출액 − 최대 한도)</b>을 표시합니다. 기본금리는 연 1.9~3.3%(2026-10-19 고시)이고 실제 승인·한도·금리는 은행·보증기관 심사에 따라 달라집니다.</p>
+      <p>신혼부부 전용 버팀목 전세자금대출의 최대 한도는 <b>① 호당 한도(수도권 2억 5,000만 원·지방 1억 6,000만 원, HF 보증은 최고 2억 2,200만 원) ② 임차보증금의 80% ③ 보증기관 보증한도</b> 중 가장 작은 금액입니다. 이 계산기는 <b>min(호당 한도, 전환 후 보증금 × 80%)</b>으로 최대 가능 한도를 계산하고 필요 대출액(보증금 − 자기자본)과 비교합니다.</p>
+      <p>보증금 수도권 4억 원·지방 3억 원, 부부합산 연소득 7,500만 원, 순자산 3.74억 원(2027-01-01 이후 접수분; 2026-12-31 이전 접수분은 3.45억 원) 상한을 넘으면 <b>조건 초과</b>로, 자격은 통과하나 한도가 부족하면 <b>부족 자기자본(필요 대출액 − 최대 한도)</b>을 표시합니다. 기본금리는 연 1.9~3.3%(2026-10-19 고시)이고 임차주택이 지방이면 0.2%p 낮아집니다. 실제 승인·한도·금리는 은행·보증기관 심사에 따라 달라집니다.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>수도권(서울·경기·인천)과 지방은 기준이 어떻게 다른가요?</summary>
+    <div class="faq-a">
+      <p>기금 전세자금대출 4종(신혼부부·청년·신생아 특례·일반 버팀목)은 임차보증금 상한과 호당 한도가 수도권(서울·경기·인천)과 지방(비수도권)에서 다르고, <b>임차주택이 지방에 있으면 기본금리에서 연 0.2%p</b>를 낮춰 줍니다.</p>
+      <p><b>신혼부부 전용</b> — 보증금 수도권 4억·지방 3억 원, 호당 한도 수도권 2억 5,000만·지방 1억 6,000만 원. <b>일반 버팀목(일반가구)</b> — 보증금 수도권 3억·지방 2억 원, 한도 수도권 1억 2,000만·지방 8,000만 원. <b>청년전용</b> — 보증금 3억 원·한도 1억 5,000만 원(만 25세 미만 단독세대주 1억 2,000만 원)으로 지역 구분이 없고 지방이면 금리만 0.2%p 낮습니다. <b>신생아 특례</b> — 보증금 수도권 5억·지방 4억 원, 한도 2억 4,000만 원. <b>민간 은행 전세대출</b> — HF·HUG 보증금 상한은 수도권 7억·지방 5억 원, HUG 전세안심보증 한도는 수도권 4억·지방 3억 2,000만 원(HF는 지방에 8/9를 적용하지 않아 최대 약 4.4억 원, SGI는 최대 5억 원)이고, 금리는 은행별로 달라 일률적인 지방 0.2%p 인하는 없습니다.</p>
+      <p>2026-12-22 정부 발표(2026-12-30 제6차 주택공급 정례브리핑)로 <b>2027-01-28부터</b> 일반 버팀목 보증금 상한이 수도권 4억·지방 3억 원, 청년 버팀목이 4억 원(연령 만 39세까지)으로 완화될 예정입니다. 2027-01-02 현재 기금 공고에는 반영 전이라 이 계산기는 시행 전 기준을 적용합니다.</p>
     </div>
   </details>
 </section>
 
 <footer>
-  <p class="foot-meta">최종 확인 2026-12-31 · 상호전환·대출 참고 계산기(비공식) · 공고문·취급 은행 기준이 우선합니다</p>
+  <p class="foot-meta">최종 확인 2027-01-02 · 상호전환·대출 참고 계산기(비공식) · 공고문·취급 은행 기준이 우선합니다</p>
   <div class="foot-box">
     <b>개인정보·쿠키</b> 입력한 보증금·월세·전환이율·자기자본·대출 금리·대출 한도는 브라우저 안에서만 계산되고 서버로 전송되거나 저장되지 않습니다.
     방문 통계를 위해 Google Analytics(GA4) 쿠키만 쓰고 있으며 입력값은 여기에도 포함되지 않습니다.
@@ -1412,88 +1438,105 @@
     queueCalcEvent();
   }
 
-  // ── 대출 상품별 가능 여부·한도 비교 (공식 기준 요약 · 확인일 2026-12-31) ──
-  // 출처: 주택도시기금(nhuf.molit.go.kr) 상품안내(2026-10-19 고시 등), KB국민은행 공시, HUG·HF·SGI 보증기준
-  var ASSET_CAP_2026 = 34500; // 전월세자금 순자산 기준: 2026-12-31 접수분까지 (2027-01-01 신규 접수분부터 37,400)
+  // ── 대출 상품별 가능 여부·한도 비교 (공식 기준 요약 · 확인일 2027-01-02) ──
+  // 출처: 주택도시기금(nhuf.molit.go.kr) 상품안내(2026-10-19 고시 등), 2026-12-15 순자산 기준 변경 공지(제138호),
+  //       HUG 전세안심보증·HF 일반전세자금보증 보증기준, 국토교통부 2026-12-22·12-30 발표(2027-01-28 시행 예정)
+  var ASSET_CAP_2027 = 37400; // 전월세자금 순자산 기준: 2027-01-01 이후 신규 접수분부터
+  var ASSET_CAP_2026 = 34500; // 2026-12-31 이전 접수분
   var household = "";
+  var loanRegion = "metro"; // metro: 수도권(서울·경기·인천), local: 지방(비수도권)
+  var REGION_LABEL = { metro: "수도권(서울·경기·인천)", local: "지방(비수도권)" };
   var APPLIED = null;
   var lastEval = {};
   var HOUSEHOLD_LABEL = { newlywed: "신혼·예비신혼", youth: "청년 (만 19~34세)", newborn: "신생아 (2년 내 출산)", general: "일반" };
   var PRODUCTS = [
     {
       id: "newlywed", type: "newlywed", name: "신혼부부 전용 버팀목 전세자금대출",
-      depositCap: 40000, incomeCap: 7500, assetCap: ASSET_CAP_2026, ltv: 80, maxLoan: 25000,
+      caps: { metro: { depositCap: 40000, maxLoan: 25000 }, local: { depositCap: 30000, maxLoan: 16000 } },
+      depositCap: 40000, incomeCap: 7500, assetCap: ASSET_CAP_2027, ltv: 80, maxLoan: 25000,
+      localRateDelta: 0.2,
       rateMin: 1.9, rateMax: 3.3,
       incomeBands: [2000, 4000, 6000, 7500], depBands: [5000, 10000, 15000],
       rateRows: [[1.9, 2.0, 2.1, 2.2], [2.2, 2.3, 2.4, 2.5], [2.6, 2.7, 2.8, 2.9], [3.0, 3.1, 3.2, 3.3]],
-      capText: "소득 상한 7,500만 원 · 순자산 상한 34,500만 원",
+      capText: "소득 상한 7,500만 원 · 순자산 상한 37,400만 원(2027-01-01 이후 접수분)",
       target: "혼인 7년 이내 또는 3개월 내 결혼 예정인 무주택 세대주(세대원 전원 무주택)",
       notes: [
         "부부합산 소득 7,500만 원 초과 시에도 신청인 본인 소득이 5,000만 원 이하(임차인)면 신청 가능하나, 보증금별 최고금리에 연 0.3%p가 가산됩니다.",
-        "호당 한도 2억 5,000만 원은 HUG 전세금안심보증 기준이며, HF(주택금융신용보증서)는 최고 2억 2,200만 원까지입니다.",
-        "기본금리 연 1.9~3.3%(2026-10-19 고시, 변동금리). 우대금리 최대 0.5%p(다자녀 0.7%) 적용 시 최저 연 1.0%.",
+        "보증금 상한은 수도권 4억 원·지방 3억 원, 호당 한도는 수도권 2억 5,000만 원·지방 1억 6,000만 원(HUG 전세금안심보증 기준)이며 HF(주택금융신용보증서)는 최고 2억 2,200만 원까지입니다.",
+        "기본금리 연 1.9~3.3%(2026-10-19 고시, 변동금리). 임차주택이 지방(서울·경기·인천 외)이면 0.2%p 인하됩니다. 우대금리 최대 0.5%p(다자녀 0.7%) 적용 시 최저 연 1.0%.",
+        "순자산 기준은 2027-01-01 이후 신규 접수분부터 3억 7,400만 원이며, 2026-12-31 이전 접수분은 3억 4,500만 원입니다.",
         "임차보증금의 5% 이상을 지급한 뒤 잔금일·전입일 중 빠른 날부터 3개월 내 신청해야 합니다.",
         "이미 전세자금대출·주택담보대출을 이용 중이면 신규 대출은 불가합니다."
       ]
     },
     {
       id: "youth", type: "youth", name: "청년전용 버팀목 전세자금대출",
-      depositCap: 30000, incomeCap: 5000, assetCap: ASSET_CAP_2026, ltv: 80, maxLoan: 15000,
+      caps: { metro: { depositCap: 30000, maxLoan: 15000 }, local: { depositCap: 30000, maxLoan: 15000 } },
+      depositCap: 30000, incomeCap: 5000, assetCap: ASSET_CAP_2027, ltv: 80, maxLoan: 15000,
+      localRateDelta: 0.2,
       rateMin: 2.2, rateMax: 3.3,
       incomeBands: [2000, 4000, 6000, 7500], rateRows: [[2.2], [2.5], [2.9], [3.3]],
-      capText: "소득 상한 5,000만 원 · 순자산 상한 34,500만 원",
+      capText: "소득 상한 5,000만 원 · 순자산 상한 37,400만 원(2027-01-01 이후 접수분)",
       target: "만 19~34세 무주택 세대주(예비 세대주 포함). 중소·중견기업 재직·창업 지원 청년은 병역 이행 시 최대 만 39세",
       notes: [
         "만 25세 미만 단독세대주는 호당 한도 1억 2,000만 원, 전용면적 60㎡ 이하 주택만 대상입니다.",
         "신혼가구 7,500만 원, 2자녀 이상 가구 6,000만 원까지 소득 기준이 완화됩니다(보증금 상한은 3억 원 그대로).",
-        "중소기업 취업(창업)청년 우대금리 연 0.3%p(최대 4년), 만 25세 미만 단독세대주 0.3%p, 부동산 전자계약 0.1%p(2026-12-31 신규 접수분까지) 등 우대 시 최저 연 1.0%.",
-        "기본금리 연 2.2~3.3%(2026-10-19 고시, 변동금리). 임차보증금 3억 원 이하(지역 구분 없음), 전용 85㎡ 이하."
+        "중소기업 취업(창업)청년 우대금리 연 0.3%p(최대 4년), 만 25세 미만 단독세대주 0.3%p 등 우대 시 최저 연 1.0%.",
+        "기본금리 연 2.2~3.3%(2026-10-19 고시, 변동금리). 임차보증금 3억 원 이하(지역 구분 없음), 전용 85㎡ 이하이고, 임차주택이 지방이면 0.2%p 인하됩니다.",
+        "2026-12-22 정부 발표로 2027-01-28부터 보증금 상한 4억 원·연령 만 39세까지 완화될 예정입니다(2027-01-02 현재 시행 전 기준)."
       ]
     },
     {
       id: "newborn", type: "newborn", name: "신생아 특례 버팀목 전세자금대출",
-      depositCap: 50000, incomeCap: 20000, assetCap: ASSET_CAP_2026, ltv: 80, maxLoan: 24000,
+      caps: { metro: { depositCap: 50000, maxLoan: 24000 }, local: { depositCap: 40000, maxLoan: 24000 } },
+      depositCap: 50000, incomeCap: 20000, assetCap: ASSET_CAP_2027, ltv: 80, maxLoan: 24000,
+      localRateDelta: 0.2,
       rateMin: 1.3, rateMax: 4.3,
       incomeBands: [2000, 4000, 6000, 7500, 10000, 13000, 15000, 17000, 20000], depBands: [5000, 10000, 15000],
       rateRows: [[1.3, 1.4, 1.5, 1.6], [1.6, 1.7, 1.8, 1.9], [1.9, 2.0, 2.1, 2.2], [2.2, 2.3, 2.4, 2.5], [2.55, 2.65, 2.75, 2.85], [2.9, 3.0, 3.1, 3.2], [3.25, 3.35, 3.45, 3.55], [3.6, 3.7, 3.8, 3.9], [4.0, 4.1, 4.2, 4.3]],
-      capText: "소득 상한 2억 원(1억 3,000만 원 이하, 맞벌이는 각 1.3억·합산 2억 이하) · 순자산 상한 34,500만 원",
+      capText: "소득 상한 2억 원(1억 3,000만 원 이하, 맞벌이는 각 1.3억·합산 2억 이하) · 순자산 상한 37,400만 원(2027-01-01 이후 접수분)",
       target: "대출접수일 기준 2년 내 출산·입양(2023-01-01 이후 출생아)한 무주택 세대주",
       notes: [
         "부부합산 연소득 1억 3,000만 원 이하, 맞벌이는 부부 각 1억 3,000만 원 이하이면서 합산 2억 원 이하입니다.",
-        "특례금리 연 1.3~4.3%(2026-11-26 고시)로 기본 4년 적용, 추가 출산 자녀 1명당 4년 연장(최장 12년). 우대금리 최대 0.5%p, 최종 하한 연 1.0%.",
-        "호당 한도 2억 4,000만 원(2025-06-27 이전 계약은 3억 원) · 수도권 보증금 5억 원 이하 · 전용 85㎡ 이하.",
+        "특례금리 연 1.3~4.3%(2026-11-26 고시, 2027.1.1. 기준 동일)로 기본 4년 적용, 추가 출산 자녀 1명당 4년 연장(최장 12년). 우대금리 최대 0.5%p, 최종 하한 연 1.0%. 임차주택이 지방이면 0.2%p 인하됩니다.",
+        "호당 한도 2억 4,000만 원(2025-06-27 이전 계약은 3억 원, 지역 구분 없음) · 보증금 상한 수도권 5억 원·지방 4억 원 · 전용 85㎡ 이하.",
+        "순자산 기준은 2027-01-01 이후 신규 접수분부터 3억 7,400만 원이며, 2026-12-31 이전 접수분은 3억 4,500만 원입니다.",
         "공공임대주택 입주 중에는 원칙적으로 불가(신청 물건지가 해당 목적물이거나 퇴거 시 가능)하고, 기금대출·은행 전세대출·주택담보대출 이용 중에도 중복 불가입니다.",
         "입양아는 만 2세 미만, 임신 중 태아는 출산 요건에 포함되지 않습니다."
       ]
     },
     {
       id: "general", type: "general", name: "일반 버팀목 전세자금대출",
-      depositCap: 30000, incomeCap: 5000, assetCap: ASSET_CAP_2026, ltv: 70, maxLoan: 12000,
+      caps: { metro: { depositCap: 30000, maxLoan: 12000 }, local: { depositCap: 20000, maxLoan: 8000 } },
+      depositCap: 30000, incomeCap: 5000, assetCap: ASSET_CAP_2027, ltv: 70, maxLoan: 12000,
+      localRateDelta: 0.2,
       rateMin: 2.5, rateMax: 3.5,
       incomeBands: [2000, 4000, 6000, 7500], depBands: [5000, 10000],
       rateRows: [[2.5, 2.6, 2.7], [2.7, 2.8, 2.9], [3.0, 3.1, 3.2], [3.3, 3.4, 3.5]],
-      capText: "소득 상한 5,000만 원 · 순자산 상한 34,500만 원",
+      capText: "소득 상한 5,000만 원 · 순자산 상한 37,400만 원(2027-01-01 이후 접수분)",
       target: "성년 무주택 세대주(단독세대주는 만 25세 이상)",
       notes: [
         "2자녀(미성년) 이상 가구·혁신도시 이전 공공기관 종사자 등은 소득 6,000만 원, 신혼가구는 7,500만 원까지 완화됩니다.",
-        "신혼가구·2자녀 이상 가구는 같은 상품에서도 보증금 상한 수도권 4억 원, 한도 2억 5,000만 원, 대출비율 80%로 올라갑니다(신혼부부 전용 상품이 기본금리는 더 낮습니다).",
+        "신혼가구·2자녀 이상 가구는 같은 상품에서도 보증금 상한 수도권 4억·지방 3억 원, 한도 수도권 2억 5,000만·지방 1억 6,000만 원, 대출비율 80%로 올라갑니다(2027-01-28부터 한도는 수도권 3억·지방 2억 원으로 완화 예정).",
+        "보증금 상한은 일반가구 수도권 3억 원·지방 2억 원, 호당 한도는 수도권 1억 2,000만 원·지방 8,000만 원입니다. 임차주택이 지방이면 기본금리에서 0.2%p 인하됩니다.",
         "기본금리 연 2.5~3.5%(2026-10-19 고시, 변동금리). 우대금리 최대 0.5%p(기초생활수급자·차상위·한부모 1.0%, 다자녀 0.7%) 적용 시 최저 연 1.3%.",
-        "일반가구 대출비율은 임차보증금의 70%입니다."
+        "일반가구 대출비율은 임차보증금의 70%입니다. 2027-01-28부터 일반 버팀목 보증금 상한이 수도권 4억·지방 3억 원으로 완화될 예정입니다(2027-01-02 현재 시행 전 기준)."
       ]
     },
     {
       id: "private", type: "private", name: "민간 은행 전세대출 (HF·HUG·SGI 보증)",
+      caps: { metro: { depositCap: 70000, maxLoan: 40000 }, local: { depositCap: 50000, maxLoan: 32000 } },
       depositCap: 70000, ltv: 80, maxLoan: 40000,
       noIncomeCheck: true, noAssetCheck: true,
       rateMin: 4.5, rateMax: 6.4, rateNote: "은행·신용·우대별 상이",
-      capText: "소득·순자산 상한 없음(DSR·신용·보증기관 심사)",
-      target: "무주택 세대주(본인·배우자 합산 1주택 이내) · 아파트·주택·주거용 오피스텔 · 보증금 수도권 7억 원 이하(HF·HUG)",
+      capText: "소득·순자산 상한 없음(DSR·신용·보증기관 심사) · 보증금 수도권 7억·지방 5억 원(HF·HUG)",
+      target: "무주택 세대주(본인·배우자 합산 1주택 이내) · 아파트·주택·주거용 오피스텔 · 보증금 수도권 7억·지방 5억 원 이하(HF·HUG)",
       notes: [
-        "HUG 전세안심보증: 보증금의 80%(신혼부부·청년가구 90%), 대출 한도 수도권 4억 원(신혼·청년 4억 5,000만 원), 보증금 수도권 7억 원 이하.",
-        "HF 일반전세자금보증: 보증금의 80%에 서울·경기·인천은 8/9를 적용(3억 원 전세 기준 약 2억 1,333만 원), 비대면은 2억 2,200만 원으로 제한하는 경우가 많습니다.",
-        "SGI 전세금대출보증: 보증금의 80%·최대 5억 원 범위에서 은행 상품별 한도 적용(수도권·규제지역은 선순위 채권+대출 ≤ 시세 80%).",
+        "HUG 전세안심보증: 보증금의 80%(신혼부부·청년가구 90%), 대출 한도 기준 수도권 4억·지방 3억 2,000만 원(신혼·청년 4억 5,000만·3억 6,000만 원), 보증금 수도권 7억·지방 5억 원 이하. 보증비율은 무주택자 수도권·규제지역 80%, 그 외 90%입니다.",
+        "HF 일반전세자금보증: 보증금의 80%와 4억 원 중 작은 금액(보증금 수도권 7억·지방 5억 원 이하)으로, 서울·경기·인천은 계산 결과의 8/9만 인정합니다(3억 원 전세 기준 약 2억 1,333만 원). 지방은 8/9를 적용하지 않아 상환능력이 충분하면 최대 약 4억 4,000만 원까지 가능하지만 비대면은 2억 2,200만 원으로 제한하는 경우가 많습니다.",
+        "SGI 전세금대출보증: 보증금의 80%·최대 5억 원 범위에서 은행 상품별 한도 적용(수도권·규제지역은 선순위 채권+대출 ≤ 시세 80%). 민간 은행 전세대출에는 일률적인 지방 0.2%p 금리 인하가 없고 금리는 은행별로 정해집니다.",
         "소득 상한은 없지만 소득 대비 이자비용(DSR), 신용평가, 보증기관 심사에 따라 한도·금리가 크게 달라지고 보증료·인지세가 별도로 붙습니다.",
-        "금리 참고: 2026-12-31 KB국민은행 전세금안심대출 금리표 최저 연 4.45%~최고 6.39%, 금융감독원 공시(2026-12) 은행별 최저 3.60%~최고 7.25%."
+        "금리 참고: 2026-12-31 KB국민은행 전세금안심대출 금리표 최저 연 4.45%~최고 6.39%, 금융감독원 공시(2026-12) 은행별 최저 3.60%~최고 7.25%. 2027-01-01부터 1주택자는 보증비율이 수도권·규제지역 70%·그 외 80%로 낮아지고 비거주 1주택자 보증 제한이 시행됩니다(무주택자 비율은 그대로)."
       ]
     }
   ];
@@ -1519,11 +1562,23 @@
     }
     return row[0];
   }
+  function regionCaps(p, reg) {
+    if (p.caps && p.caps[reg]) return p.caps[reg];
+    return { depositCap: p.depositCap, maxLoan: p.maxLoan };
+  }
+  function rateDelta(p) {
+    return (loanRegion === "local" && p.localRateDelta) ? p.localRateDelta : 0;
+  }
+  function adjRate(v, delta) {
+    return Math.max(1.0, Math.round((v - delta) * 10) / 10);
+  }
   function evalProduct(p, dep, eq, income, asset) {
+    var caps = regionCaps(p, loanRegion);
+    var depCap = caps.depositCap, maxLoan = caps.maxLoan;
     var reasons = [], pending = [], over = false;
-    if (dep > p.depositCap) {
+    if (dep > depCap) {
       over = true;
-      reasons.push("보증금 상한 초과 — 보증금 " + fmt(dep) + "만 원이 상한 " + fmt(p.depositCap) + "만 원보다 " + fmt(dep - p.depositCap) + "만 원 많습니다");
+      reasons.push("보증금 상한 초과 — 보증금 " + fmt(dep) + "만 원이 " + REGION_LABEL[loanRegion] + " 상한 " + fmt(depCap) + "만 원보다 " + fmt(dep - depCap) + "만 원 많습니다");
     }
     if (!p.noIncomeCheck) {
       if (!isNaN(income)) {
@@ -1542,7 +1597,7 @@
       } else pending.push("순자산 가액");
     }
     var ltvLimit = Math.max(0, Math.floor(dep * p.ltv / 100 + 1e-6));
-    var maxAvail = Math.max(0, Math.min(p.maxLoan, ltvLimit));
+    var maxAvail = Math.max(0, Math.min(maxLoan, ltvLimit));
     var need = Math.max(0, dep - eq);
     var shortfall = Math.max(0, need - maxAvail);
     var status;
@@ -1550,12 +1605,14 @@
     else if (pending.length) status = "pending";
     else if (shortfall > 0) status = "short";
     else status = "pass";
+    var delta = rateDelta(p);
     var appRate = rateFromGrid(p, income, dep);
-    var simRate = appRate != null ? appRate : Math.round((p.rateMin + p.rateMax) / 2 * 10) / 10;
+    if (appRate != null) appRate = adjRate(appRate, delta);
+    var simRate = appRate != null ? appRate : adjRate(Math.round((p.rateMin + p.rateMax) / 2 * 10) / 10, delta);
     return {
       p: p, reasons: reasons, pending: pending, status: status, ltvLimit: ltvLimit,
       maxAvail: maxAvail, need: need, shortfall: shortfall, appRate: appRate, simRate: simRate,
-      borrow: Math.min(need, maxAvail), dep: dep, eq: eq
+      borrow: Math.min(need, maxAvail), dep: dep, eq: eq, depCap: depCap, maxLoan: maxLoan, rateDelta: delta
     };
   }
   function evalDetail(r) {
@@ -1579,19 +1636,22 @@
     var p = r.p;
     var badge = { pass: "가능 (참고)", short: "한도 부족", fail: "조건 초과", pending: "자격 확인 필요" }[r.status];
     var isReco = household && p.type === household;
+    var d = r.rateDelta || 0;
+    var rMin = adjRate(p.rateMin, d), rMax = adjRate(p.rateMax, d);
     var h = '<div class="elig-card status-' + r.status + (isReco ? " is-reco" : "") + '" data-product="' + p.id + '">';
     h += '<div class="elig-head"><div class="elig-name">' + esc(p.name) + (isReco ? '<span class="elig-reco">추천</span>' : "") + '</div><span class="elig-badge ' + r.status + '">' + badge + '</span></div>';
     h += '<div class="elig-detail">' + evalDetail(r) + '</div>';
     h += '<div class="elig-facts">';
-    h += '<div class="row"><span>최대 가능 한도</span><span><b>' + fmt(r.maxAvail) + '만 원</b> <span class="hint">호당 ' + fmt(p.maxLoan) + ' · 보증금×' + p.ltv + '%</span></span></div>';
+    h += '<div class="row"><span>최대 가능 한도</span><span><b>' + fmt(r.maxAvail) + '만 원</b> <span class="hint">' + esc(REGION_LABEL[loanRegion]) + ' 호당 ' + fmt(r.maxLoan) + ' · 보증금×' + p.ltv + '%</span></span></div>';
     h += '<div class="row"><span>필요 대출액</span><span><b>' + fmt(r.need) + '만 원</b></span></div>';
-    h += '<div class="row"><span>참고 금리</span><span><b>연 ' + fmtRate(p.rateMin) + "~" + fmtRate(p.rateMax) + '%</b>' +
+    h += '<div class="row"><span>참고 금리</span><span><b>연 ' + fmtRate(rMin) + "~" + fmtRate(rMax) + '%</b>' +
+      (d > 0 ? ' <span class="hint">지방 소재 0.2%p 인하 반영</span>' : '') +
       (r.appRate != null ? ' <span class="hint">입력 조건 예상 기본금리 연 ' + fmtRate(r.appRate) + '%</span>' : (p.rateNote ? ' <span class="hint">' + esc(p.rateNote) + '</span>' : "")) + '</span></div>';
     h += '<div class="row"><span>월 예상 이자 (만기일시상환)</span><span><b>' +
-      (r.borrow > 0 ? fmt(r.borrow * p.rateMin / 100 / 12) + "~" + fmt(r.borrow * p.rateMax / 100 / 12) + "만 원" : "0만 원") + '</b>' +
+      (r.borrow > 0 ? fmt(r.borrow * rMin / 100 / 12) + "~" + fmt(r.borrow * rMax / 100 / 12) + "만 원" : "0만 원") + '</b>' +
       (r.borrow > 0 ? ' <span class="hint">(' + fmt(r.borrow) + '만 원 기준)</span>' : "") + '</span></div>';
     h += '</div>';
-    h += '<div class="elig-cond">대상: ' + esc(p.target) + '<br>기준: 보증금 상한 ' + fmt(p.depositCap) + '만 원 · ' + esc(p.capText) + ' · LTV ' + p.ltv + '% · 호당 최대 ' + fmt(p.maxLoan) + '만 원</div>';
+    h += '<div class="elig-cond">대상: ' + esc(p.target) + '<br>기준: 보증금 상한 ' + fmt(r.depCap) + '만 원(' + esc(REGION_LABEL[loanRegion]) + ') · ' + esc(p.capText) + ' · LTV ' + p.ltv + '% · 호당 최대 ' + fmt(r.maxLoan) + '만 원</div>';
     if (p.notes && p.notes.length) {
       h += '<details class="elig-more"><summary>자격·유의사항</summary><ul>' + p.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + '</ul></details>';
     }
@@ -1630,6 +1690,7 @@
     chips.push(chip(!isNaN(income) ? "부부합산 연소득 " + fmt(income) + "만 원" : (incBad ? "연소득 숫자 확인" : "부부합산 연소득 미입력"), !isNaN(income) ? "" : (incBad ? "alert" : "muted")));
     chips.push(chip(!isNaN(asset) ? "순자산 " + fmt(asset) + "만 원" : (astBad ? "순자산 숫자 확인" : "순자산 미입력"), !isNaN(asset) ? "" : (astBad ? "alert" : "muted")));
     chips.push(chip(household ? "가구 유형 " + HOUSEHOLD_LABEL[household] : "가구 유형 미선택", household ? "" : "muted"));
+    chips.push(chip("주택 지역 " + REGION_LABEL[loanRegion], ""));
     $("eligSummary").innerHTML = chips.join("");
 
     if (!depOk) {
@@ -1866,6 +1927,19 @@
   // 대출 상품별 가능 여부·한도 비교 패널 이벤트
   ["eligIncome", "eligAsset"].forEach(function (id) {
     $(id).addEventListener("input", updateEligibility);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-region]"), function (b) {
+    b.addEventListener("click", function () {
+      var v = b.getAttribute("data-region");
+      if (v === loanRegion) return;
+      loanRegion = v;
+      Array.prototype.forEach.call(document.querySelectorAll("[data-region]"), function (x) {
+        x.setAttribute("aria-pressed", x.getAttribute("data-region") === loanRegion ? "true" : "false");
+      });
+      APPLIED = null;
+      updateEligibility();
+      calcB();
+    });
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-household]"), function (b) {
     b.addEventListener("click", function () {

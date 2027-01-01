@@ -3175,6 +3175,270 @@
       "carMax": 4542,
       "totalAssetMax": 34500,
       "birth": null
+    },
+    "lh_jeonju_yeonggu": {
+      "name": "LH 전주시 영구임대 (일반입주자 50% 이하)",
+      "audience": "일반",
+      "tab": {
+        "name": "LH 전주 영구임대",
+        "sub": "소득 50%(1인 70%·2인 60%) · 총자산 2.45억"
+      },
+      "formLabel": "LH 전주 영구임대",
+      "sizeHint": "일반입주자 50% 이하(1인 70%·2인 60%), 1~5인",
+      "minSize": 1,
+      "maxSize": 5,
+      "dual": null,
+      "pct": {
+        "1": 70,
+        "2": 60,
+        "3": 50,
+        "4": 50,
+        "5": 50
+      },
+      "income": {
+        "single": {
+          "1": 266.9,
+          "2": 352.0,
+          "3": 408.4,
+          "4": 440.1,
+          "5": 466.3
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 24500,
+      "birth": {
+        "car": [
+          4542,
+          4996,
+          5451
+        ],
+        "totalAsset": [
+          24500,
+          27000,
+          29400
+        ]
+      }
+    },
+    "lh_daegu_youth_r2": {
+      "name": "LH 대구경북 청년 매입임대 2순위 (본인+부모)",
+      "audience": "청년",
+      "tab": {
+        "name": "LH 대구경북 청년 2순위",
+        "sub": "소득 100% · 총자산 3.45억"
+      },
+      "incomeLabel": "본인+부모 월평균소득",
+      "sizeHint": "본인+부모, 최대 3인",
+      "minSize": 1,
+      "maxSize": 3,
+      "dual": null,
+      "pct": {
+        "1": 120,
+        "2": 110,
+        "3": 100
+      },
+      "income": {
+        "single": {
+          "1": 457.6,
+          "2": 645.3,
+          "3": 816.8
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": null
+    },
+    "lh_daegu_youth_r3": {
+      "name": "LH 대구경북 청년 매입임대 3순위 (본인 소득)",
+      "audience": "청년",
+      "tab": {
+        "name": "LH 대구경북 청년 3순위",
+        "sub": "소득 100% · 총자산 2.51억"
+      },
+      "incomeLabel": "본인 월평균소득",
+      "sizeHint": "3순위는 본인 1인 가구 기준",
+      "minSize": 1,
+      "maxSize": 1,
+      "dual": null,
+      "pct": {
+        "1": 120
+      },
+      "income": {
+        "single": {
+          "1": 457.6
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 25100,
+      "birth": null
+    },
+    "lh_suwon_youth_r2": {
+      "name": "LH 수원시 청년 매입임대 2순위 (본인+부모)",
+      "audience": "청년",
+      "tab": {
+        "name": "LH 수원 청년매입 2순위",
+        "sub": "소득 100% · 총자산 3.45억"
+      },
+      "incomeLabel": "본인+부모 월평균소득",
+      "sizeHint": "본인+부모, 최대 3인",
+      "minSize": 1,
+      "maxSize": 3,
+      "dual": null,
+      "pct": {
+        "1": 120,
+        "2": 110,
+        "3": 100
+      },
+      "income": {
+        "single": {
+          "1": 457.6,
+          "2": 645.3,
+          "3": 816.8
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": null
+    },
+    "lh_suwon_youth_r3": {
+      "name": "LH 수원시 청년 매입임대 3순위 (본인 소득)",
+      "audience": "청년",
+      "tab": {
+        "name": "LH 수원 청년매입 3순위",
+        "sub": "소득 100% · 총자산 2.51억"
+      },
+      "incomeLabel": "본인 월평균소득",
+      "sizeHint": "3순위는 본인 1인 가구 기준",
+      "minSize": 1,
+      "maxSize": 1,
+      "dual": null,
+      "pct": {
+        "1": 120
+      },
+      "income": {
+        "single": {
+          "1": 457.6
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 25100,
+      "birth": null
+    },
+    "lh_incheon_youth_r2": {
+      "name": "LH 인천 청년 매입임대 2순위 (본인+부모)",
+      "audience": "청년",
+      "tab": {
+        "name": "LH 인천 청년매입 2순위",
+        "sub": "소득 100% · 총자산 3.45억"
+      },
+      "incomeLabel": "본인+부모 월평균소득",
+      "sizeHint": "본인+부모, 최대 3인",
+      "minSize": 1,
+      "maxSize": 3,
+      "dual": null,
+      "pct": {
+        "1": 120,
+        "2": 110,
+        "3": 100
+      },
+      "income": {
+        "single": {
+          "1": 457.6,
+          "2": 645.3,
+          "3": 816.8
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": null
+    },
+    "lh_incheon_youth_r3": {
+      "name": "LH 인천 청년 매입임대 3순위 (본인 소득)",
+      "audience": "청년",
+      "tab": {
+        "name": "LH 인천 청년매입 3순위",
+        "sub": "소득 100% · 총자산 2.51억"
+      },
+      "incomeLabel": "본인 월평균소득",
+      "sizeHint": "3순위는 본인 1인 가구 기준",
+      "minSize": 1,
+      "maxSize": 1,
+      "dual": null,
+      "pct": {
+        "1": 120
+      },
+      "income": {
+        "single": {
+          "1": 457.6
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 25100,
+      "birth": null
+    },
+    "lh_suwon_dangsu_new": {
+      "name": "LH 수원당수 A-5 행복주택 (신혼부부·한부모 계층)",
+      "audience": "신혼",
+      "tab": {
+        "name": "LH 수원당수 행복 신혼",
+        "sub": "소득 110~100% · 총자산 3.45억"
+      },
+      "formLabel": "수원당수 행복주택 신혼",
+      "sizeHint": "2인 110%(맞벌이 130%) · 3인 이상 100%(맞벌이 120%)",
+      "minSize": 2,
+      "dual": {
+        "on": "맞벌이 (130~120%)",
+        "off": "외벌이 (110~100%)",
+        "onPct": "130~120%",
+        "offPct": "110~100%"
+      },
+      "pct": {
+        "2": 110,
+        "3": 100,
+        "4": 100,
+        "5": 100
+      },
+      "dualPct": {
+        "2": 130,
+        "3": 120,
+        "4": 120,
+        "5": 120
+      },
+      "income": {
+        "single": {
+          "2": 645.3,
+          "3": 816.8,
+          "4": 880.2,
+          "5": 932.7
+        },
+        "dual": {
+          "2": 762.6,
+          "3": 980.2,
+          "4": 1056.3,
+          "5": 1119.2
+        }
+      },
+      "realEstateMax": null,
+      "carMax": 4542,
+      "totalAssetMax": 34500,
+      "birth": {
+        "car": [
+          4542,
+          4996,
+          5451
+        ],
+        "totalAsset": [
+          34500,
+          37900,
+          41300
+        ]
+      }
     }
   }
 }

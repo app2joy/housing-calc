@@ -234,9 +234,9 @@
   @keyframes mapSpin{to{transform:rotate(360deg)}}
   @media (prefers-reduced-motion: reduce){ .map-loading-spinner{animation-duration:2.4s} }
   /* 지도 POI 클릭 안내: 데스크톱·모바일 모두 상단 바 안에서 잘리지 않게 보인다 */
-  .poi-hint{margin:0;display:flex;align-items:center;justify-content:center;gap:5px;background:var(--primary-soft);border:1px solid var(--primary-line);border-radius:9px;padding:5px 9px;font-size:11.5px;font-weight:600;color:var(--primary);line-height:1.35;letter-spacing:-.01em;word-break:keep-all}
-  .poi-hint svg{width:14px;height:14px;flex:none;display:block}
-  .poi-hint b{font-weight:800;color:var(--primary)}
+  .poi-hint{margin:0;display:flex;align-items:center;justify-content:center;gap:4px;background:var(--primary-soft);border:1px solid var(--primary-line);border-radius:8px;padding:3px 8px;font-size:10.5px;font-weight:600;color:var(--primary);line-height:1.3;letter-spacing:-.01em;word-break:keep-all;text-align:center}
+  .poi-hint svg{width:12px;height:12px;flex:none;display:block}
+  .poi-hint b{font-weight:700;color:var(--primary)}
 
   /* ---------- 공통 상단 네비게이션 (계산기 · 지도 · 보증금·대출) + 화면 테마 토글 ---------- */
   .site-nav{position:fixed;top:0;left:0;right:0;z-index:1110;height:calc(var(--site-nav-h) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:var(--nav-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--nav-border)}
@@ -256,18 +256,14 @@
   :root[data-theme-mode="dark"] .theme-icon-dark{display:block}
 
   /* ---------- 상단 바 ---------- */
-  .topbar{position:fixed;inset:var(--site-nav-h) 0 auto 0;z-index:1100;padding:10px 12px 0;pointer-events:none}
-  .topbar-inner{pointer-events:auto;max-width:1440px;margin:0 auto;background:var(--overlay-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-float);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+  .topbar{position:fixed;inset:var(--site-nav-h) 0 auto 0;z-index:1100;padding:8px 12px 0;pointer-events:none}
+  .topbar-inner{pointer-events:auto;max-width:1440px;margin:0 auto;background:var(--overlay-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-float);padding:8px 12px;display:flex;flex-direction:column;gap:6px}
   .top-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:9px;min-width:0}
-  .brand-mark{width:34px;height:34px;border-radius:9px;background:#1d4ed8;display:grid;place-items:center;flex:none}
-  .brand-mark svg{width:22px;height:22px;display:block}
+  .brand{display:flex;align-items:center;gap:8px;min-width:0}
+  .brand-mark{width:30px;height:30px;border-radius:8px;background:#1d4ed8;display:grid;place-items:center;flex:none}
+  .brand-mark svg{width:19px;height:19px;display:block}
   .brand h1{font-size:16px;margin:0;line-height:1.2;letter-spacing:-.03em;white-space:nowrap}
-  .brand p{margin:2px 0 0;font-size:11.5px;color:var(--text-sub);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .top-actions{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .btn-ghost{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
-  .btn-ghost:hover{background:var(--surface-sub)}
-  .result-count{font-size:11.5px;color:var(--text-sub);font-weight:600;white-space:nowrap}
+  .brand p{margin:1px 0 0;font-size:11.5px;color:var(--text-sub);line-height:1.3;font-weight:600;letter-spacing:-.01em;word-break:keep-all}
   .controls-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .chips{display:flex;gap:6px;flex-wrap:wrap}
   .chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:700;cursor:pointer;line-height:1;white-space:nowrap}
@@ -286,16 +282,6 @@
   .filter-select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
   .notice-select{flex:0 1 auto;max-width:min(460px,100%);text-overflow:ellipsis}
   .notice-select[hidden]{display:none}
-  .notice-meta{display:flex;align-items:center;gap:5px 6px;flex-wrap:wrap;margin:0;font-size:11.5px;color:var(--text-sub);font-weight:600;line-height:1.3}
-  .notice-meta[hidden]{display:none}
-  .notice-badge{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;white-space:nowrap;border:1px solid transparent;line-height:1.35}
-  .notice-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
-  .notice-badge.open{background:var(--pass-bg);color:var(--pass);border-color:var(--pass-line)}
-  .notice-badge.upcoming{background:var(--primary-soft);color:var(--primary);border-color:var(--primary-line)}
-  .notice-badge.closed{background:var(--surface-sub);color:var(--text-sub);border-color:var(--border)}
-  .notice-meta .nm-date{font-variant-numeric:tabular-nums;white-space:nowrap}
-  .notice-meta .nm-sep{color:var(--border-strong)}
-  .notice-meta .nm-label{font-weight:700;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
   .search-wrap{position:relative;flex:1 1 190px;min-width:160px;max-width:330px;margin-left:auto}
   .search-input{width:100%;height:30px;border:1px solid var(--border);border-radius:10px;padding:0 28px 0 30px;font-size:12.5px;background:var(--surface);color:var(--text);outline:none;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
@@ -405,27 +391,22 @@
   .leaflet-container .leaflet-control-attribution a{color:var(--primary)!important}
 
   @media (max-width: 760px){
-    .topbar{padding:5px 6px 0}
-    .topbar-inner{border-radius:12px;padding:6px 8px;gap:5px;box-shadow:var(--shadow-float)}
+    .topbar{padding:4px 6px 0}
+    .topbar-inner{border-radius:12px;padding:5px 8px 6px;gap:4px;box-shadow:var(--shadow-float)}
     .top-row{gap:6px}
-    .brand{gap:7px}
-    .brand-mark{width:26px;height:26px;border-radius:7px}
-    .brand-mark svg{width:17px;height:17px}
+    .brand{gap:6px}
+    .brand-mark{width:24px;height:24px;border-radius:7px}
+    .brand-mark svg{width:16px;height:16px}
     .brand h1{font-size:13.5px}
-    .brand p{font-size:10px;max-width:none;margin-top:1px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-    .poi-hint{font-size:10.5px;padding:4px 8px;gap:4px;border-radius:8px}
-    .poi-hint svg{width:12px;height:12px}
-    .top-actions{gap:5px}
-    .btn-ghost{padding:5px 9px;font-size:11px;min-height:28px}
-    .result-count{font-size:10px}
-    .controls-row{gap:5px}
+    .brand p{font-size:10px;line-height:1.3;margin-top:0}
+    .poi-hint{font-size:10px;padding:2px 7px;gap:4px;border-radius:8px}
+    .poi-hint svg{width:11px;height:11px;flex:none}
+    .controls-row{gap:4px}
     .chips{gap:4px;flex:1 1 100%}
     .chip{padding:6px 3px;font-size:11px;gap:4px;flex:1 1 0;justify-content:center;min-height:30px}
     .chip .cnt{font-size:10px}
     .filter-select{height:30px;font-size:11.5px;flex:1 1 0;max-width:46%;min-width:0;padding:0 22px 0 8px;background-position:right 6px center}
     .notice-select{flex:1 1 100%;max-width:100%}
-    .notice-meta{font-size:10.5px;gap:3px 5px}
-    .notice-badge{font-size:10px;padding:1px 7px}
     .search-wrap{flex:1 1 0;min-width:0;max-width:none;margin-left:0}
     .search-input{height:30px;font-size:12px;padding:0 28px 0 26px;background-position:8px center;background-size:13px}
     .site-nav-inner{padding:0 8px;gap:2px}
@@ -480,12 +461,8 @@
         </span>
         <div>
           <h1>서울 청약 주택 위치 지도</h1>
-          <p id="brandSub">2026 SH·LH 공공임대 공급주택 · 위치 지도</p>
+          <p id="brandSub" aria-live="polite">불러오는 중…</p>
         </div>
-      </div>
-      <div class="top-actions">
-        <span class="result-count" id="resultCount" aria-live="polite">불러오는 중…</span>
-        <button type="button" class="btn-ghost" id="viewAll">서울 전체</button>
       </div>
     </div>
     <div class="controls-row">
@@ -498,10 +475,9 @@
         <div id="searchSuggest" class="search-suggest" role="listbox"></div>
       </div>
     </div>
-    <p class="notice-meta" id="noticeMeta" hidden></p>
     <p class="poi-hint" id="poiHint" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6h.01"/></svg>
-      <span>지도 위 <b>주택 핀·이름 버튼</b>을 누르면 전용면적·보증금·월임대료·최대 전환 보증금 등 <b>상세 정보</b>를 볼 수 있어요</span>
+      <span>핀·이름을 누르면 전용면적·보증금·월임대료 등 <b>상세 정보</b></span>
     </p>
   </div>
 </header>
@@ -538,6 +514,7 @@ const fmtNum = n => Math.round(n).toLocaleString('ko-KR');
 let POIS = [];
 let TYPES = [];
 let DATASET = null;
+let CURRENT_NOTICE = null;
 const typeById = new Map();
 let DATA_FILES = {};
 
@@ -714,6 +691,54 @@ function totalHouseholds(list){
   }
   return total;
 }
+/* 유형별 세대 수 — 묶음 공급(p.group)은 totalHouseholds 와 같은 방식으로 한 번만 센다 */
+function householdsByType(list){
+  const seenGroups = new Set();
+  const out = new Map();
+  for (const p of list){
+    let add;
+    if (p.group){
+      if (seenGroups.has(p.group)) continue;
+      seenGroups.add(p.group);
+      add = p.groupHouseholds != null ? p.groupHouseholds : (p.households || 0);
+    } else {
+      add = p.households || 0;
+    }
+    out.set(p.type, (out.get(p.type) || 0) + add);
+  }
+  return out;
+}
+/* 상단 요약 한 줄: 단지·세대 수(유형별 세대 수) + 접수 기간.
+   접수 상태·공고일·공고명은 공고 선택 상자에 이미 있으므로 여기서 되풀이하지 않는다. */
+function renderSummary(list){
+  const el = $('#brandSub');
+  if (!el) return;
+  const rows = list || [];
+  const households = totalHouseholds(rows);
+  let text = `${rows.length}개 단지 · ${households.toLocaleString('ko-KR')}세대`;
+  if (state.type === 'all'){
+    const byType = householdsByType(rows);
+    const parts = TYPES.map(t => {
+      const n = rows.filter(p => p.type === t.id).length;
+      return { label: t.short || t.label, n, h: byType.get(t.id) || 0 };
+    }).filter(x => x.n > 0);
+    if (parts.length >= 2 && parts.length <= 3){
+      text += ` (${parts.map(x => `${x.label} ${x.h.toLocaleString('ko-KR')}`).join(' · ')})`;
+    }
+  }
+  const n = CURRENT_NOTICE;
+  if (n){
+    const sel = $('#noticeSel');
+    if (sel && sel.hidden){
+      /* 공고가 하나뿐이라 선택 상자가 없을 때만 접수 상태·공고일을 여기서 보여 준다 */
+      const d = shortDate(n.published);
+      text = `${noticeTiming(n).label}${d ? ' ' + d : ''} · ` + text;
+    }
+    const period = noticePeriod(n);
+    if (period) text += ` · ${period}`;
+  }
+  el.textContent = text;
+}
 function getFiltered(){
   const q = state.query.trim().toLowerCase();
   return POIS.filter(p => {
@@ -735,8 +760,7 @@ function applyFilters(opts = {}){
     if (isActive) activeEntries.set(e.poi.id, e);
     else activeEntries.delete(e.poi.id);
   }
-  const households = totalHouseholds(list);
-  $('#resultCount').textContent = `${list.length}개 건물 · ${households.toLocaleString('ko-KR')}세대`;
+  renderSummary(list);
   if (state.selectedId && !ids.has(state.selectedId)) selectPoi(null, false);
   scheduleDeclutter();
   if (opts.fit){
@@ -1379,21 +1403,6 @@ function noticeOptionLabel(n){
   const t = (n.map && n.map.label) || n.title;
   return `[${st.label}] ${d ? d + ' · ' : ''}${t}`;
 }
-function renderNoticeMeta(n){
-  const el = $('#noticeMeta');
-  if (!el) return;
-  if (!n){ el.hidden = true; el.innerHTML = ''; return; }
-  const st = noticeTiming(n);
-  const d = shortDate(n.published);
-  const period = noticePeriod(n);
-  const t = (n.map && n.map.label) || n.title;
-  el.hidden = false;
-  el.innerHTML = `<span class="notice-badge ${st.key}">${esc(st.label)}</span>`
-    + (d ? `<span class="nm-date">공고일 ${esc(d)}</span>` : '')
-    + (period ? `<span class="nm-sep" aria-hidden="true">·</span><span class="nm-date">${esc(period)}</span>` : '')
-    + `<span class="nm-sep" aria-hidden="true">·</span><span class="nm-label">${esc(t)}</span>`;
-}
-
 /* ---------- 공고 선택 (지도가 있는 공고가 2개 이상일 때만 보인다) ---------- */
 function buildNoticeSelect(list){
   const sel = $('#noticeSel');
@@ -1438,8 +1447,8 @@ async function switchNotice(n){
     applyNotice(n);
   } catch (err) {
     if (window.console) console.error(err);
-    const rc = $('#resultCount');
-    if (rc) rc.textContent = '지도를 불러오지 못했습니다';
+    const sub = $('#brandSub');
+    if (sub) sub.textContent = '지도를 불러오지 못했습니다';
   } finally {
     if (sel) sel.disabled = false;
     hideLoading();
@@ -1523,12 +1532,6 @@ function bindUI(){
     if (!e.target.closest('.search-wrap')) $('#searchSuggest').classList.remove('open');
   });
 
-  $('#viewAll').addEventListener('click', () => {
-    state.district = '';
-    if ($('#districtSel')) $('#districtSel').value = '';
-    applyFilters({ fit: true });
-  });
-
   $('#panelClose').addEventListener('click', () => selectPoi(null, false));
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && state.selectedId) selectPoi(null, false);
@@ -1571,11 +1574,9 @@ function applyNotice(notice){
   const clearBtn = $('#searchClear');
   if (clearBtn) clearBtn.classList.remove('show');
 
-  const brandSub = $('#brandSub');
-  if (brandSub) brandSub.textContent = data.subtitle || notice.title;
+  CURRENT_NOTICE = notice;
   const noticeSel = $('#noticeSel');
   if (noticeSel && !noticeSel.hidden && notice.id) noticeSel.value = notice.id;
-  renderNoticeMeta(notice);
   document.title = (data.title || '서울 청약 주택 위치 지도') + ' | 서울 청약 주택 위치 지도';
 
   buildMarkers();
@@ -1616,7 +1617,7 @@ async function init(){
     hideLoading();
   } catch (e) {
     hideLoading();
-    const el = $('#resultCount');
+    const el = $('#brandSub');
     if (el) el.textContent = '데이터를 불러오지 못했습니다';
     const bar = $('.topbar-inner');
     if (bar) bar.setAttribute('title', String(e && e.message ? e.message : e));

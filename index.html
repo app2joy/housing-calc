@@ -388,38 +388,129 @@
   }
   .ncard-empty { font-size: 12px; color: var(--text-sub); padding: 12px; text-align: center; line-height: 1.7; }
 
-  /* 내 조건으로 전체 공고 비교 (역방향 진단) */
-  .cmp-sum { font-size: 11.5px; color: var(--text-sub); margin: -6px 0 8px; }
-  .cmp-list { display: grid; gap: 6px; }
+  /* 내 조건으로 전체 공고 비교 (역방향 진단) — 진단 결과 카드와 분리한 전체 폭 섹션 */
+  .cmp-wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .cmp-section .card-title { margin-bottom: 10px; }
+  .cmp-count {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-radius: 999px;
+    padding: 3px 10px;
+    white-space: nowrap;
+  }
+  .cmp-count:empty { display: none; }
+  .cmp-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .cmp-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cmp-toggle::before {
+    content: "";
+    width: 11px;
+    height: 11px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border-strong);
+    box-sizing: border-box;
+    flex: none;
+  }
+  .cmp-toggle:hover, .cmp-toggle:focus-visible { border-color: var(--primary); color: var(--primary); }
+  .cmp-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+  .cmp-toggle[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .cmp-toggle[aria-pressed="true"]::before {
+    border-color: var(--on-primary);
+    background: var(--on-primary);
+    box-shadow: inset 0 0 0 2.5px var(--primary);
+  }
+  .cmp-sum { font-size: 11.5px; color: var(--text-sub); margin: 8px 0 10px; line-height: 1.55; }
+  .cmp-list { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 640px) {
+    .cmp-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 960px) {
+    .cmp-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   .cmp-row {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
     width: 100%;
+    height: 100%;
     text-align: left;
     font: inherit;
-    padding: 9px 10px;
-    border-radius: 10px;
+    padding: 10px 11px;
+    border-radius: 11px;
     border: 1px solid var(--border);
     background: var(--surface-sub);
     color: var(--text);
     cursor: pointer;
   }
   .cmp-row:hover { border-color: var(--primary); }
-  .cmp-row.is-on { border-color: var(--primary); background: var(--primary-soft); }
-  .cmp-top { display: flex; align-items: center; gap: 6px; }
-  .cmp-name { font-size: 12.5px; font-weight: 700; flex: 1; word-break: keep-all; }
-  .cmp-badge { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .cmp-row:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+  .cmp-row.is-on { border-color: var(--primary); background: var(--primary-soft); box-shadow: inset 0 0 0 1px var(--primary-line); }
+  .cmp-top { display: flex; align-items: flex-start; gap: 6px; }
+  .cmp-top .badge-ag { flex: none; margin-top: 1px; }
+  .cmp-name { font-size: 12.5px; font-weight: 700; flex: 1; min-width: 0; word-break: keep-all; line-height: 1.35; }
+  .cmp-badge { flex: none; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
   .cmp-badge.pass { background: var(--pass-bg); color: var(--pass); }
   .cmp-badge.fail { background: var(--fail-bg); color: var(--fail); }
   .cmp-meta {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     flex-wrap: wrap;
     font-size: 11px;
     color: var(--text-sub);
-    margin-top: 4px;
   }
-  .cmp-foot { font-size: 11px; color: var(--text-sub); margin-top: 8px; line-height: 1.6; }
+  .cmp-meta .status-pill { font-size: 10.5px; padding: 1px 7px; }
+  .cmp-when { font-size: 11px; color: var(--text-sub); }
+  .cmp-reason { font-size: 11px; color: var(--text-sub); }
+  .cmp-reason.fail { color: var(--fail); font-weight: 700; }
+  .cmp-empty {
+    grid-column: 1 / -1;
+    font-size: 12.5px;
+    color: var(--text-sub);
+    padding: 18px 14px;
+    text-align: center;
+    line-height: 1.7;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    background: var(--surface-sub);
+    word-break: keep-all;
+  }
+  .cmp-empty b { color: var(--text); }
+  .cmp-more {
+    display: block;
+    width: 100%;
+    margin: 10px 0 0;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--primary);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cmp-more:hover, .cmp-more:focus-visible { border-color: var(--primary); background: var(--primary-soft); }
+  .cmp-more:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+  .cmp-more[hidden] { display: none; }
+  .cmp-foot { font-size: 11px; color: var(--text-sub); margin-top: 10px; line-height: 1.6; }
   details a { color: var(--primary); font-weight: 600; }
 
   .field { margin-top: 14px; }
@@ -691,8 +782,12 @@
   details table { border-collapse: collapse; width: 100%; font-size: 11.5px; }
   details th, details td { border: 1px solid var(--border); padding: 4px 6px; text-align: right; white-space: nowrap; }
   details th:first-child, details td:first-child { text-align: left; }
+  @media (max-width: 819px) {
+    .cmp-wrap { padding: 0 16px; }
+  }
   @media (max-width: 520px) {
     main { padding: 12px; gap: 12px; }
+    .cmp-wrap { padding: 0 12px; }
     .status-strip { margin: 10px 12px 0; padding: 9px 12px; font-size: 12px; }
     .card { padding: 14px; border-radius: 14px; }
     h1 { font-size: 17px; }
@@ -1059,20 +1154,28 @@
       </details>
     </div>
 
-    <div class="card" style="margin-top:16px;">
-      <h2 class="card-title">
-        <span>내 조건으로 신청 가능한 공고</span>
-        <span class="hint" id="cmpCount"></span>
-      </h2>
-      <div class="cmp-sum" id="cmpFilterNote"></div>
-      <div class="cmp-list" id="cmpList"></div>
-      <div class="cmp-foot">
-        공고를 누르면 위 진단 결과와 기준표가 그 공고로 바뀝니다. 입력값을 바꾸면 이 목록도 바로 다시 계산됩니다.<br>
-        가구원 수가 공고의 최소·최대와 다르면 가까운 값으로 맞춰 판정합니다(예: 청년매입 3순위는 본인 1인 기준). 출산 자녀 소득 가산(+10~20%p)은 자산·자동차에만 반영했습니다.
-      </div>
-    </div>
   </section>
 </main>
+
+<div class="cmp-wrap">
+  <section class="card cmp-section" id="cmpSection" aria-labelledby="cmpTitle">
+    <h2 class="card-title" id="cmpTitle">
+      <span>내 조건으로 신청 가능한 공고</span>
+      <span class="cmp-count" id="cmpCount"></span>
+    </h2>
+    <div class="cmp-controls" id="cmpControls" role="group" aria-label="공고 목록 보기 설정">
+      <button type="button" class="cmp-toggle" id="cmpPassOnly" aria-pressed="true" onclick="toggleCmpFilter('pass')">신청 가능만</button>
+      <button type="button" class="cmp-toggle" id="cmpHideClosed" aria-pressed="true" onclick="toggleCmpFilter('closed')">마감 제외</button>
+    </div>
+    <div class="cmp-sum" id="cmpFilterNote"></div>
+    <div class="cmp-list" id="cmpList"></div>
+    <button type="button" class="cmp-more" id="cmpMoreBtn" onclick="toggleCmpMore()" aria-expanded="false" aria-controls="cmpList" hidden></button>
+    <div class="cmp-foot">
+      기본으로는 지금 조건으로 신청 가능하고 접수가 마감되지 않은 공고만 보여 줍니다(접수 중 → 접수 예정 순, 마감 임박·시작 빠른 순). 공고를 누르면 위 진단 결과와 기준표가 그 공고로 바뀌고, 입력값을 바꾸면 이 목록도 바로 다시 계산됩니다.<br>
+      가구원 수가 공고의 최소·최대와 다르면 가까운 값으로 맞춰 판정합니다(예: 청년매입 3순위는 본인 1인 기준). 출산 자녀 소득 가산(+10~20%p)은 자산·자동차에만 반영했습니다.
+    </div>
+  </section>
+</div>
 
 <section class="faq" id="faq" aria-labelledby="faqTitle">
   <h2 id="faqTitle">자주 묻는 질문</h2>
@@ -1294,6 +1397,7 @@ function paintPicker() {
 
 function setFilter(kind, val) {
   FILTER[kind] = val;
+  CMP.expanded = false;
   const vis = visibleKeys();
   if (vis.length && vis.indexOf(state.type) < 0) {
     state.type = vis[0];
@@ -1308,6 +1412,7 @@ function resetFilter() {
   FILTER.region = "all";
   FILTER.audience = "all";
   FILTER.agency = "all";
+  CMP.expanded = false;
   paintPicker();
   syncUI();
   track("filter_notices", { kind: "reset", value: "all" });
@@ -1886,36 +1991,213 @@ function evalNotice(key) {
   return { rule: rule, size: size, ok: fails.length === 0, fails: fails };
 }
 
+/* ── 내 조건으로 신청 가능한 공고: 기본은 신청 가능 + 마감 제외만, 상위 N개 + 더 보기 ── */
+const CMP = { passOnly: true, hideClosed: true, expanded: false };
+let cmpLastLimit = 0;
+
+/* 화면 폭에 맞춘 기본 표시 개수: 3열(≥960) 9개 · 2열(≥640) 8개 · 1열 6개 */
+function cmpLimit() {
+  const w = window.innerWidth || 1024;
+  return w >= 960 ? 9 : w >= 640 ? 8 : 6;
+}
+
+/* 마감 상태 구분: open(접수 중) · upcoming(접수 예정) · closed(마감) */
+function cmpState(info) {
+  if (!info || info.closed) return "closed";
+  return info.beforeStart ? "upcoming" : "open";
+}
+
+/* 목록 정렬 기준: 접수 중(마감 임박순) → 접수 예정(시작 빠른순) → 마감(최근 마감순) */
+function cmpSortMeta(info) {
+  const st = cmpState(info);
+  const group = st === "open" ? 0 : st === "upcoming" ? 1 : 2;
+  let key = 0;
+  if (info) {
+    if (st === "upcoming") {
+      const sp = info.startIso ? parseStart(info.startIso) : null;
+      key = sp ? sp.start.getTime() : 0;
+    } else {
+      const p = parseDeadline(info.iso);
+      key = p ? p.end.getTime() : 0;
+    }
+  }
+  return { st: st, group: group, key: key };
+}
+
+/* 카드에 붙는 짧은 상태 배지 */
+function cmpStatusPill(info) {
+  const st = cmpState(info);
+  if (st === "closed") return { cls: "", text: "마감" };
+  if (st === "upcoming") return { cls: " upcoming", text: "접수 예정" };
+  if (info.days === 0) return { cls: " urgent", text: "오늘 마감" };
+  return { cls: info.days <= 3 ? " urgent" : " open", text: "D-" + info.days };
+}
+
+function toggleCmpFilter(which) {
+  if (which === "pass") CMP.passOnly = !CMP.passOnly;
+  else CMP.hideClosed = !CMP.hideClosed;
+  CMP.expanded = false;
+  renderCmp();
+  track("cmp_toggle", { pass_only: CMP.passOnly, hide_closed: CMP.hideClosed });
+}
+
+function toggleCmpMore() {
+  CMP.expanded = !CMP.expanded;
+  renderCmp();
+  if (!CMP.expanded) {
+    /* 접었을 때는 목록 머리글이 다시 보이도록 섹션 위쪽으로 이동한다 */
+    const sec = document.getElementById("cmpSection");
+    if (sec) {
+      const nav = document.querySelector(".site-nav");
+      const head = document.querySelector("header");
+      const navH = nav ? nav.offsetHeight : 0;
+      const headH = head && getComputedStyle(head).position === "sticky" ? head.offsetHeight : 0;
+      const top = sec.getBoundingClientRect().top + window.scrollY - navH - headH - 8;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }
+  }
+  track("cmp_more", { expanded: CMP.expanded });
+}
+
 /* 현재 조건으로 신청 가능한 공고 목록 (필터 연동) */
 function renderCmp() {
   const listEl = document.getElementById("cmpList");
   if (!listEl) return;
+
+  const passBtn = document.getElementById("cmpPassOnly");
+  const closedBtn = document.getElementById("cmpHideClosed");
+  if (passBtn) passBtn.setAttribute("aria-pressed", CMP.passOnly ? "true" : "false");
+  if (closedBtn) closedBtn.setAttribute("aria-pressed", CMP.hideClosed ? "true" : "false");
+
   const vis = visibleKeys();
-  const rows = vis.map(k => ({ k: k, ev: evalNotice(k) }));
-  const pass = rows.filter(r => r.ev.ok).length;
-  document.getElementById("cmpCount").textContent = vis.length ? vis.length + "개 중 " + pass + "개" : "";
+  const rows = vis.map((k, idx) => {
+    const ev = evalNotice(k);
+    const info = deadlineInfo(ev.rule.deadline, ev.rule.applyFrom);
+    return { k: k, idx: idx, ev: ev, info: info, sm: cmpSortMeta(info) };
+  });
+
+  /* 상태별 건수: 신청 가능(접수 중·접수 예정·마감) / 조건 초과(접수 중·접수 예정·마감) */
+  const c = { passOpen: 0, passUp: 0, passClosed: 0, failOpen: 0, failUp: 0, failClosed: 0 };
+  rows.forEach(r => {
+    const slot = (r.ev.ok ? "pass" : "fail") + (r.sm.st === "open" ? "Open" : r.sm.st === "upcoming" ? "Up" : "Closed");
+    c[slot]++;
+  });
+  c.passNotClosed = c.passOpen + c.passUp;
+  c.passTotal = c.passNotClosed + c.passClosed;
+  c.failNotClosed = c.failOpen + c.failUp;
+  c.failTotal = c.failNotClosed + c.failClosed;
+  c.closedTotal = c.passClosed + c.failClosed;
+  const visibleCount = (passOnly, hideClosed) => {
+    let n = c.passOpen + c.passUp;
+    if (!hideClosed) n += c.passClosed;
+    if (!passOnly) { n += c.failOpen + c.failUp; if (!hideClosed) n += c.failClosed; }
+    return n;
+  };
+
+  /* 제목 옆 배지: 지금 목록에 반영된 조건의 신청 가능 건수 */
+  let headline = "";
+  if (vis.length) {
+    headline = CMP.hideClosed
+      ? "신청 가능 " + c.passNotClosed + "건"
+      : "신청 가능 " + c.passTotal + "건" + (c.passClosed ? " (마감 " + c.passClosed + "건 포함)" : "");
+    if (!CMP.passOnly) headline += " · 조건 초과 " + (CMP.hideClosed ? c.failNotClosed : c.failTotal) + "건";
+  }
+  document.getElementById("cmpCount").textContent = headline;
+
+  /* 필터·건수 안내 */
   const parts = [];
   if (FILTER.region !== "all") parts.push("지역 " + regionLabel(FILTER.region));
   if (FILTER.audience !== "all") parts.push(audienceLabel(FILTER.audience));
   if (FILTER.agency !== "all") parts.push(FILTER.agency);
-  document.getElementById("cmpFilterNote").textContent = parts.length
-    ? "필터 적용: " + parts.join(" · ") + " (아래는 이 조건의 공고만 비교합니다)"
-    : "전체 공고 기준으로 비교합니다";
+  const base = parts.length
+    ? "필터 적용: " + parts.join(" · ") + " (" + vis.length + "개 공고 비교)"
+    : "전체 공고 " + vis.length + "건 비교";
+  const segs = [];
+  if (c.passOpen) segs.push("접수 중 " + c.passOpen + "건");
+  if (c.passUp) segs.push("접수 예정 " + c.passUp + "건");
+  if (c.failNotClosed) segs.push("조건 초과 " + c.failNotClosed + "건");
+  if (c.closedTotal) segs.push("마감 " + c.closedTotal + "건");
+  document.getElementById("cmpFilterNote").textContent = vis.length ? base + (segs.length ? " · " + segs.join(" · ") : "") : "";
 
-  if (!rows.length) {
-    listEl.innerHTML = '<div class="ncard-empty">조건에 맞는 공고가 없습니다.</div>';
+  const moreBtn = document.getElementById("cmpMoreBtn");
+
+  if (!vis.length) {
+    listEl.innerHTML = '<div class="cmp-empty"><b>조건에 맞는 공고가 없습니다.</b><br>위의 지역·대상·기관 필터를 바꾸거나 <button type="button" class="fchip" onclick="resetFilter()">필터 해제</button>를 눌러 보세요.</div>';
+    if (moreBtn) { moreBtn.hidden = true; moreBtn.setAttribute("aria-expanded", "false"); }
     return;
   }
-  rows.sort((a, b) => (b.ev.ok ? 1 : 0) - (a.ev.ok ? 1 : 0));
-  listEl.innerHTML = rows.map(({ k, ev }) => {
-    const r = ev.rule;
-    const tab = r.tab || { name: r.name };
-    const reason = ev.ok ? ev.size + "인 기준 충족" : ev.fails.join(" · ");
-    return `<button type="button" class="cmp-row${k === state.type ? " is-on" : ""}" onclick="selectType('${k}')">
-          <span class="cmp-top"><span class="badge-ag ${esc(r.agency)}">${esc(r.agency)}</span><span class="cmp-name">${esc(tab.name)}</span><span class="cmp-badge ${ev.ok ? "pass" : "fail"}">${ev.ok ? "신청 가능" : "조건 초과"}</span></span>
-          <span class="cmp-meta"><span>${esc(reason)}</span><span class="tag region-tag" data-region="${esc(r.regionCode)}">${esc(regionLabel(r.regionCode))}</span><span class="tag">${esc(audienceLabel(r.audience))}</span><span>${esc(statusText(deadlineInfo(r.deadline, r.applyFrom), true))}</span></span>
+
+  /* 표시할 공고 거르기: 기본은 신청 가능 + 마감 제외 */
+  const filtered = rows.filter(r => {
+    if (CMP.passOnly && !r.ev.ok) return false;
+    if (CMP.hideClosed && r.sm.group === 2) return false;
+    return true;
+  });
+
+  if (!filtered.length) {
+    const msg = [];
+    if (CMP.passOnly) {
+      if (c.passNotClosed === 0 && c.passClosed > 0) msg.push("<b>지금 조건으로 신청 가능한 공고 " + c.passClosed + "건은 모두 접수가 마감됐습니다.</b>");
+      else msg.push("<b>지금 조건으로 신청 가능한 공고가 없습니다.</b>");
+    } else {
+      msg.push(CMP.hideClosed ? "<b>접수 중이거나 접수 예정인 공고가 없습니다.</b>" : "<b>조건에 맞는 공고가 없습니다.</b>");
+    }
+    const cur = visibleCount(CMP.passOnly, CMP.hideClosed);
+    const hints = [];
+    if (CMP.passOnly) {
+      const alt = visibleCount(false, CMP.hideClosed);
+      if (alt > cur) hints.push("‘신청 가능만’을 끄면 조건 초과 공고 " + (alt - cur) + "건을 함께 볼 수 있습니다.");
+    }
+    if (CMP.hideClosed) {
+      const alt = visibleCount(CMP.passOnly, false);
+      if (alt > cur) hints.push("‘마감 제외’를 끄면 마감된 공고 " + (alt - cur) + "건을 함께 볼 수 있습니다.");
+    }
+    listEl.innerHTML = '<div class="cmp-empty">' + msg.join(" ") + (hints.length ? "<br>" + hints.join(" ") : "") + "</div>";
+    if (moreBtn) { moreBtn.hidden = true; moreBtn.setAttribute("aria-expanded", "false"); }
+    return;
+  }
+
+  /* 정렬: 신청 가능 먼저 → 접수 중(마감 임박순) → 접수 예정(시작 빠른순) → 마감(최근 마감순) */
+  filtered.sort((a, b) => {
+    if (a.ev.ok !== b.ev.ok) return a.ev.ok ? -1 : 1;
+    if (a.sm.group !== b.sm.group) return a.sm.group - b.sm.group;
+    if (a.sm.key !== b.sm.key) return a.sm.group === 2 ? b.sm.key - a.sm.key : a.sm.key - b.sm.key;
+    return a.idx - b.idx;
+  });
+
+  const limit = cmpLimit();
+  cmpLastLimit = limit;
+  const shown = CMP.expanded ? filtered : filtered.slice(0, limit);
+
+  listEl.innerHTML = shown.map(r => {
+    const rule = r.ev.rule;
+    const tab = rule.tab || { name: rule.name };
+    const ok = r.ev.ok;
+    const reason = ok ? r.ev.size + "인 기준 충족" : r.ev.fails.join(" · ");
+    const pill = cmpStatusPill(r.info);
+    const when = r.info
+      ? (r.sm.st === "upcoming" ? startLabel(r.info) + " ~ " + deadlineLabel(r.info)
+        : r.sm.st === "open" ? "~ " + deadlineLabel(r.info) : deadlineLabel(r.info))
+      : "";
+    return `<button type="button" class="cmp-row${r.k === state.type ? " is-on" : ""}" onclick="selectType('${r.k}')" aria-pressed="${r.k === state.type ? "true" : "false"}">
+          <span class="cmp-top"><span class="badge-ag ${esc(rule.agency)}">${esc(rule.agency)}</span><span class="cmp-name">${esc(tab.name)}</span><span class="cmp-badge ${ok ? "pass" : "fail"}">${ok ? "신청 가능" : "조건 초과"}</span></span>
+          <span class="cmp-meta"><span class="status-pill${pill.cls}">${esc(pill.text)}</span><span class="tag region-tag" data-region="${esc(rule.regionCode)}">${esc(regionLabel(rule.regionCode))}</span><span class="tag">${esc(audienceLabel(rule.audience))}</span>${when ? `<span class="cmp-when num">${esc(when)}</span>` : ""}</span>
+          <span class="cmp-reason${ok ? "" : " fail"}">${esc(reason)}</span>
         </button>`;
   }).join("");
+
+  if (moreBtn) {
+    const rest = filtered.length - limit;
+    if (rest > 0) {
+      moreBtn.hidden = false;
+      moreBtn.setAttribute("aria-expanded", CMP.expanded ? "true" : "false");
+      moreBtn.textContent = CMP.expanded ? "접기" : "전체 보기 (+" + rest + "건)";
+    } else {
+      moreBtn.hidden = true;
+      moreBtn.setAttribute("aria-expanded", "false");
+      if (CMP.expanded) CMP.expanded = false;
+    }
+  }
 }
 
 function calc() {
@@ -2058,6 +2340,11 @@ function toggleSummary() {
 }
 
 init();
+
+/* 화면 폭이 바뀌어 기본 표시 개수(열 수)가 달라지면 목록을 다시 그린다 */
+window.addEventListener("resize", function () {
+  if (cmpLimit() !== cmpLastLimit) renderCmp();
+});
 </script>
 <script>
 /* 주택 위치 지도 탭 미리 받기: 지도 탭에 마우스·터치·포커스가 닿거나 페이지가 유휴 상태가 되면

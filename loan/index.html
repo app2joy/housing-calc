@@ -371,15 +371,197 @@
     margin: 0 auto;
     padding: 16px;
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
-  main > div, main > section { min-width: 0; }
+  main > * { min-width: 0; }
   .top-notice { grid-column: 1 / -1; }
-  .col { display: grid; gap: 16px; align-content: start; min-width: 0; }
   @media (min-width: 820px) {
-    main { grid-template-columns: 1.05fr 0.95fr; align-items: start; padding: 22px 20px; }
+    main { padding: 22px 20px; gap: 18px; }
   }
+
+  /* ---------- 사용 순서 안내 + 3단계 바로가기 · 단계별 구획 ---------- */
+  :root {
+    --step-bg: #edf2f8;
+    --step-border: #d8e1ee;
+  }
+  :root[data-theme="dark"] {
+    --step-bg: #0f1622;
+    --step-border: #24314a;
+  }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  .usage-guide {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .usage-guide-title { margin: 0 0 5px; font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+  .usage-guide-list { margin: 0; padding-left: 18px; font-size: 12px; line-height: 1.65; word-break: keep-all; }
+  .usage-guide-list li { margin: 1px 0; }
+  .usage-guide-key {
+    margin: 8px 0 0;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+  .step-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .step-jump a {
+    flex: 1 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 8px 10px;
+    border: 1px solid var(--primary-line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .step-jump a:hover { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+  .step-jump a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+  .step-section {
+    background: var(--step-bg);
+    border: 1px solid var(--step-border);
+    border-top: 3px solid var(--primary);
+    border-radius: 18px;
+    padding: 16px;
+    scroll-margin-top: calc(var(--site-nav-h) + env(safe-area-inset-top) + 12px);
+  }
+  .step-head { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 12px; }
+  .step-badge {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    white-space: nowrap;
+  }
+  .step-head-text { flex: 1; min-width: 0; }
+  .step-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+  .step-desc { margin: 2px 0 0; font-size: 12px; color: var(--text-sub); line-height: 1.55; word-break: keep-all; }
+  .step-sync-badge {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-line);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .step-example { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; }
+  .example-btn {
+    flex: none;
+    min-height: 34px;
+    padding: 6px 13px;
+    border: 1px solid var(--primary);
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .example-btn:hover, .example-btn:focus-visible { background: var(--primary); color: var(--on-primary); }
+  .example-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+  .step-flow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .step-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.45;
+    text-align: center;
+    word-break: keep-all;
+  }
+  .step-next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 10px;
+    margin-top: 2px;
+    padding: 8px 12px;
+    border: 1px solid var(--primary-line);
+    border-radius: 10px;
+    background: var(--primary-soft);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .step-next a { color: var(--primary); font-weight: 800; text-decoration: none; white-space: nowrap; }
+  .step-next a:hover, .step-next a:focus-visible { text-decoration: underline; }
+  @media (min-width: 900px) {
+    .step-flow { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 14px; align-items: start; }
+    .step-connector { display: none; }
+    .step-next { grid-column: 1 / -1; }
+  }
+
+  .ct-left { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+  .card-tag {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+  .card-tag.tag-in { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-line); }
+  .card-tag.tag-out { background: var(--pass-bg); color: var(--pass); border: 1px solid var(--pass-line); }
+
+  .sub-block { min-width: 0; }
+  .sub-title {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+  }
+  .sub-desc { margin: 0; font-size: 11.5px; color: var(--text-sub); line-height: 1.6; word-break: keep-all; }
+  .sub-divider { border: 0; border-top: 1px solid var(--border); margin: 16px 0 14px; }
+  #bResultTitle { scroll-margin-top: calc(var(--site-nav-h) + env(safe-area-inset-top) + 16px); }
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -676,7 +858,8 @@
   details.guide a { color: var(--primary); font-weight: 600; }
 
   /* FAQ */
-  .faq { max-width: 1040px; margin: 0 auto; padding: 4px 16px 0; }
+  .faq { position: relative; max-width: 1040px; margin: 10px auto 0; padding: 16px 16px 0; }
+  .faq::before { content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 1px; background: var(--border); }
   .faq h2 { font-size: 15px; font-weight: 800; margin: 4px 0 2px; letter-spacing: -0.01em; }
   .faq-sub { margin: 0; font-size: 11.5px; color: var(--text-sub); }
   .faq details { border: 1px solid var(--border); border-radius: 10px; background: var(--surface); margin-top: 8px; }
@@ -701,7 +884,11 @@
     .card { padding: 15px 14px; }
     .cmp-table { font-size: 11.5px; }
     .cmp-table th, .cmp-table td { padding: 7px 4px; }
-    .faq { padding: 4px 12px 0; }
+    .step-section { padding: 13px 12px; border-radius: 16px; }
+    .step-title { font-size: 16px; }
+    .usage-guide { padding: 12px 13px; }
+    .faq { padding: 14px 12px 0; }
+    .faq::before { left: 12px; right: 12px; }
     footer { padding: 4px 14px 8px; }
   }
 </style>
@@ -732,15 +919,43 @@
 </header>
 
 <main>
+  <nav class="usage-guide" aria-label="사용 순서와 단계 바로가기">
+    <p class="usage-guide-title">이렇게 사용하세요</p>
+    <ol class="usage-guide-list">
+      <li><b>1단계</b>에 기본 보증금·월세·전환이율을 입력하면 전환 후 보증금과 월세가 계산됩니다.</li>
+      <li>그 결과가 <b>2단계</b> 보증금으로 자동 연동되어 전세대출 이자와 월 총 주거비를 계산합니다.</li>
+      <li><b>3단계</b>에서 지역·가구 유형·소득·순자산을 넣으면 대출 상품별 가능 여부와 한도를 비교합니다.</li>
+    </ol>
+    <p class="usage-guide-key">1단계 결과는 2·3단계 보증금으로 자동 연동됩니다. 전환 후 보증금을 이미 알면 2단계에서 직접 입력해도 됩니다.</p>
+    <div class="step-jump" role="group" aria-label="단계 바로가기">
+      <a href="#step1">1. 상호전환</a>
+      <a href="#step2">2. 대출·월 주거비</a>
+      <a href="#step3">3. 상품별 한도 비교</a>
+    </div>
+  </nav>
+
   <div class="top-notice notice notice-ref" role="note">
     <span class="notice-title">참고용 안내</span>
     이 페이지의 상호전환·대출 계산은 모두 <b>참고용 단순 시뮬레이션</b>입니다. 실제 상호전환 금액·전환이율·절사 규칙은 해당 SH·LH 입주자모집공고문을, 대출 한도·금리·가능 여부는 주택도시기금(nhuf.molit.go.kr)과 취급 은행 심사 결과를 확인하세요. 입력한 금액은 브라우저 안에서만 계산되며 서버로 전송되거나 저장되지 않습니다.
   </div>
 
-  <!-- ───────────── A. 상호전환 계산 ───────────── -->
-  <div class="col">
-    <div class="card" aria-labelledby="aTitle">
-      <h2 class="card-title" id="aTitle">A. 상호전환 계산 <span class="hint">보증금 ↔ 월세</span></h2>
+  <!-- ───────────── 1단계 · 상호전환 계산 ───────────── -->
+  <section class="step-section" id="step1" aria-labelledby="step1Title">
+    <div class="step-head">
+      <span class="step-badge">1단계</span>
+      <div class="step-head-text">
+        <h2 class="step-title" id="step1Title">상호전환 계산</h2>
+        <p class="step-desc">내 공고의 기본 보증금·월세와 전환이율을 입력하면 전환 후 보증금과 월세를 바로 계산합니다.</p>
+        <div class="step-example">
+          <button type="button" class="example-btn" id="exampleBtn">예시로 해보기</button>
+          <span class="hint">보증금 10,000만 · 월세 50만 · 비율 50% · 전환이율 6.0% 자동 입력</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-flow">
+      <div class="card" aria-labelledby="aTitle">
+        <h3 class="card-title" id="aTitle"><span class="ct-left"><span class="card-tag tag-in">입력</span> 상호전환 조건</span><span class="hint">보증금 ↔ 월세</span></h3>
 
       <div class="field">
         <div class="field-head"><label class="field-label" for="baseDeposit">기본 보증금</label></div>
@@ -831,8 +1046,10 @@
       <div class="notice notice-warn" id="aWarnings" role="status" hidden></div>
     </div>
 
+    <div class="step-connector">↓ 입력하면 아래 전환 결과에 바로 반영됩니다</div>
+
     <div class="card" aria-labelledby="aResultTitle">
-      <h2 class="card-title" id="aResultTitle">전환 결과</h2>
+      <h3 class="card-title" id="aResultTitle"><span class="ct-left"><span class="card-tag tag-out">결과</span> 전환 결과</span><span class="hint">전환 후 보증금·월세</span></h3>
       <div id="aResultEmpty" class="empty-state">보증금·월세·전환 비율(또는 전환 금액)·전환이율을 입력하면 전환 결과가 바로 표시됩니다.</div>
       <div id="aResultBody" aria-live="polite" hidden>
         <div class="sum-chips" id="aSummary"></div>
@@ -843,12 +1060,28 @@
         <div class="notice notice-info" id="aRoundNote" hidden></div>
       </div>
     </div>
-  </div>
 
-  <!-- ───────────── B. 전세대출·월 총 주거비 시뮬레이터 ───────────── -->
-  <div class="col">
-    <div class="card" aria-labelledby="bTitle">
-      <h2 class="card-title" id="bTitle">B. 전세대출·월 총 주거비 시뮬레이터 <span class="hint">참고용</span></h2>
+    <div class="step-next">
+      <span>↓ 2단계 대출 계산으로 자동 연동됩니다.</span>
+      <a href="#step2">2단계 보기 ↓</a>
+    </div>
+  </div>
+</section>
+
+  <!-- ───────────── 2단계 · 전세대출·월 총 주거비 ───────────── -->
+  <section class="step-section" id="step2" aria-labelledby="step2Title">
+    <div class="step-head">
+      <span class="step-badge">2단계</span>
+      <div class="step-head-text">
+        <h2 class="step-title" id="step2Title">전세대출·월 총 주거비</h2>
+        <p class="step-desc">전환 후 보증금·자기자본·대출 금리를 넣으면 필요 대출 원금, 월 예상 이자, 월 총 주거비를 계산합니다.</p>
+        <span class="step-sync-badge">1단계 결과 자동 연동 · 보증금 직접 입력 가능</span>
+      </div>
+    </div>
+
+    <div class="step-flow">
+      <div class="card" aria-labelledby="bTitle">
+        <h3 class="card-title" id="bTitle"><span class="ct-left"><span class="card-tag tag-in">입력</span> 대출 조건</span><span class="hint">참고용</span></h3>
 
       <div class="notice notice-ref" role="note">
         <span class="notice-title">참고용 안내</span>
@@ -858,11 +1091,11 @@
       <div class="field">
         <div class="field-head"><label class="field-label" for="loanDeposit">전환 후 보증금</label></div>
         <div class="input-row">
-          <input type="text" id="loanDeposit" class="num" inputmode="numeric" autocomplete="off" placeholder="A 결과 자동 연동" aria-label="전환 후 보증금 (만 원)">
+          <input type="text" id="loanDeposit" class="num" inputmode="numeric" autocomplete="off" placeholder="1단계 결과 자동 연동" aria-label="전환 후 보증금 (만 원)">
           <span class="unit">만 원</span>
         </div>
         <div class="resync-row" id="resyncRow" hidden>직접 수정한 보증금입니다. <button type="button" id="resyncBtn">상호전환 결과와 다시 연동</button></div>
-        <p class="field-note">A. 상호전환 계산 결과의 전환 후 보증금이 자동으로 들어옵니다. 다른 금액으로 시험해 보려면 직접 수정해도 됩니다.</p>
+        <p class="field-note">1단계 상호전환 계산 결과의 전환 후 보증금이 자동으로 들어옵니다. 다른 금액으로 시험해 보려면 직접 수정해도 됩니다.</p>
       </div>
 
       <div class="field">
@@ -913,26 +1146,44 @@
       <div class="notice notice-err" id="bErrors" role="alert" hidden></div>
     </div>
 
+    <div class="step-connector">↓ 입력하면 아래 대출 시뮬레이션 결과에 바로 반영됩니다</div>
+
     <div class="card" aria-labelledby="bResultTitle">
-      <h2 class="card-title" id="bResultTitle">대출 시뮬레이션 결과 <span class="hint">참고용</span></h2>
-      <div id="bResultEmpty" class="empty-state">A. 상호전환 계산을 먼저 완료하면 전환 후 보증금이 자동으로 연동되고 대출 시뮬레이션이 표시됩니다.</div>
+      <h3 class="card-title" id="bResultTitle"><span class="ct-left"><span class="card-tag tag-out">결과</span> 대출 시뮬레이션 결과</span><span class="hint">참고용</span></h3>
+      <div id="bResultEmpty" class="empty-state">1단계 상호전환 계산을 먼저 완료하면 전환 후 보증금이 자동으로 연동되고 대출 시뮬레이션이 표시됩니다.</div>
       <div id="bResultBody" aria-live="polite" hidden></div>
       <div class="notice notice-ref" role="note" style="margin-top:12px;">
         <span class="notice-title">참고용 안내</span>
         ※ 대출 한도·금리·월 이자 계산은 단순 시뮬레이션 참고용입니다. 실제 대출 가능 여부, 한도, 적용 금리는 개인 소득·신용점수·자산·주택 유형·공고 조건 및 취급 은행 심사에 따라 크게 달라질 수 있습니다.
       </div>
     </div>
+
+    <div class="step-next">
+      <span>↓ 3단계에서 내 조건(소득·순자산)을 더해 상품별 한도를 비교합니다.</span>
+      <a href="#step3">3단계 상품별 한도 비교 ↓</a>
+    </div>
   </div>
+</section>
 
-  <!-- ───────────── B-2. 대출 상품별 가능 여부·한도 비교 (참고용) ───────────── -->
-  <section class="card elig-panel" id="eligPanel" aria-labelledby="eligTitle">
-    <h2 class="card-title" id="eligTitle">대출 상품별 가능 여부·한도 비교 <span class="hint">참고용 · 2027-01-02 기준</span></h2>
+  <!-- ───────────── 3단계 · 대출 상품별 가능 여부·한도 비교 (참고용) ───────────── -->
+  <section class="step-section" id="step3" aria-labelledby="eligTitle">
+    <div class="step-head">
+      <span class="step-badge">3단계</span>
+      <div class="step-head-text">
+        <h2 class="step-title" id="eligTitle">대출 상품별 가능 여부·한도 비교</h2>
+        <p class="step-desc">2단계의 보증금·자기자본에 내 조건(지역·가구 유형·소득·순자산)을 더해 5개 전세대출 상품의 가능 여부와 최대 한도를 비교합니다.</p>
+      </div>
+    </div>
 
-    <div class="notice notice-info elig-banner" role="note">
+    <div class="card elig-panel" id="eligPanel">
+      <div class="notice notice-info elig-banner" role="note">
       <span class="notice-title">주담대 안내</span>
       주택담보대출(주담대)은 매매·분양(소유권 취득)용이라 공공임대 보증금에는 사용할 수 없어요. 임대보증금은 전세자금대출(버팀목·은행 전세대출)로 확인하세요.
     </div>
 
+    <div class="sub-block">
+      <h3 class="sub-title">내 조건 입력</h3>
+      <p class="sub-desc">지역·가구 유형을 고르고 소득·순자산을 입력하면 아래 비교 결과가 바로 바뀝니다. (소득·순자산은 선택 입력)</p>
     <div class="elig-form">
       <div class="field">
         <div class="field-head"><span class="field-label" id="eligRegionLabel">주택 소재 지역</span><span class="hint">보증금 상한·한도·지방 금리 0.2%p 인하에 반영</span></div>
@@ -967,12 +1218,18 @@
           </div>
         </div>
       </div>
-      <p class="field-note">보증금은 위 B의 <b>전환 후 보증금</b>, 자기자본은 <b>자기자본(보유 현금)</b> 입력값을 그대로 사용합니다. 소득·순자산은 선택 입력이고 비워 두면 <b>미입력(자격 확인 필요)</b>으로 표시됩니다. (예: 연소득 4,000만 원 → 4000, 순자산 2억 원 → 20000)<br><b>순자산 기준</b>: 2027-01-01 이후 신규 접수분은 3억 7,400만 원 이하, 2026-12-31 이전 접수분은 3억 4,500만 원 이하입니다(주택도시기금 공지 2026-12-15).</p>
+      <p class="field-note">보증금은 위 2단계의 <b>전환 후 보증금</b>, 자기자본은 <b>자기자본(보유 현금)</b> 입력값을 그대로 사용합니다. 소득·순자산은 선택 입력이고 비워 두면 <b>미입력(자격 확인 필요)</b>으로 표시됩니다. (예: 연소득 4,000만 원 → 4000, 순자산 2억 원 → 20000)<br><b>순자산 기준</b>: 2027-01-01 이후 신규 접수분은 3억 7,400만 원 이하, 2026-12-31 이전 접수분은 3억 4,500만 원 이하입니다(주택도시기금 공지 2026-12-15).</p>
+    </div>
     </div>
 
+    <hr class="sub-divider">
+
+    <div class="sub-block">
+      <h3 class="sub-title">상품별 비교 결과 <span class="hint">참고용 · 2027-01-02 기준</span></h3>
     <div class="sum-chips elig-summary" id="eligSummary" aria-live="polite"></div>
-    <div class="empty-state elig-empty" id="eligEmpty">전환 후 보증금을 입력하면(또는 A. 상호전환 계산을 완료하면) 상품별 가능 여부와 최대 한도가 여기에 표시됩니다.</div>
+    <div class="empty-state elig-empty" id="eligEmpty">1단계 상호전환 계산을 완료하거나 2단계에 전환 후 보증금을 입력하면 상품별 가능 여부와 최대 한도가 여기에 표시됩니다.</div>
     <div class="elig-list" id="eligList" hidden></div>
+    </div>
 
     <div class="notice notice-info elig-closed" role="note">
       <span class="notice-title">중소기업 취업청년 전월세보증금대출(중기청) — 신규 신청 종료</span>
@@ -998,6 +1255,7 @@
     <div class="notice notice-ref elig-disclaimer" role="note">
       <span class="notice-title">참고용 안내</span>
       공식 기준 요약 기반의 단순 참고용이며, 실제 승인·한도·금리는 개인 신용·DSR·재직기간·기존 대출·공고별 전세대출 가능 여부·은행/보증기관 심사에 따라 달라집니다. 확인일: 2027-01-02, 출처: 주택도시기금(nhuf.molit.go.kr)
+    </div>
     </div>
   </section>
 </main>
@@ -1454,7 +1712,7 @@
     $("aResultEmpty").hidden = true;
     $("aResultBody").hidden = false;
 
-    // B. 전환 후 보증금 자동 연동 (사용자가 직접 수정하지 않은 경우)
+    // 2단계: 전환 후 보증금 자동 연동 (사용자가 직접 수정하지 않은 경우)
     if (!bManual) $("loanDeposit").value = fmt(afterD);
     $("resyncRow").hidden = !bManual;
 
@@ -1722,7 +1980,7 @@
       listEl.hidden = true;
       listEl.innerHTML = "";
       $("eligEmpty").hidden = false;
-      $("eligEmpty").textContent = "전환 후 보증금을 입력하면(또는 A. 상호전환 계산을 완료하면) 상품별 가능 여부와 최대 한도가 여기에 표시됩니다.";
+      $("eligEmpty").textContent = "1단계 상호전환 계산을 완료하거나 2단계에 전환 후 보증금을 입력하면 상품별 가능 여부와 최대 한도가 여기에 표시됩니다.";
       return;
     }
     $("eligEmpty").hidden = true;
@@ -1748,7 +2006,7 @@
     if (!a || !a.valid) {
       setNotice($("bErrors"), "", []);
       $("bResultEmpty").hidden = false;
-      $("bResultEmpty").textContent = "A. 상호전환 계산을 먼저 완료하면 전환 후 보증금이 자동으로 연동되고 대출 시뮬레이션이 표시됩니다.";
+      $("bResultEmpty").textContent = "1단계 상호전환 계산을 먼저 완료하면 전환 후 보증금이 자동으로 연동되고 대출 시뮬레이션이 표시됩니다.";
       $("bResultBody").hidden = true;
       ["loanDeposit", "equity", "loanRate", "loanLimit"].forEach(function (id) { markInvalid(id, false); });
       updateEligibility();
@@ -1991,6 +2249,30 @@
     calcB();
     if (typeof gtag === "function") gtag("event", "loan_product_apply", { product: p.id, status: r.status });
   });
+
+  // '예시로 해보기': 개인정보 없는 일반 예시값을 1단계 입력칸에 넣고 기존 input 이벤트로 계산·연동을 그대로 태운다
+  var exampleBtn = $("exampleBtn");
+  if (exampleBtn) {
+    exampleBtn.addEventListener("click", function () {
+      dir = "increase";
+      updateDirUI();
+      mode = "percent";
+      $("modePercent").setAttribute("aria-pressed", "true");
+      $("modeAmount").setAttribute("aria-pressed", "false");
+      $("percentField").hidden = false;
+      $("amountField").hidden = true;
+      bManual = false;
+      $("baseDeposit").value = "10000";
+      $("baseRent").value = "50";
+      setPctValue(50);
+      $("rate").value = "6.0";
+      $("round100").checked = false;
+      ["baseDeposit", "baseRent", "convertPct", "rate"].forEach(function (id) {
+        $(id).dispatchEvent(new Event("input", { bubbles: true }));
+      });
+      calcA();
+    });
+  }
 
   updateDirUI();
   calcA();
